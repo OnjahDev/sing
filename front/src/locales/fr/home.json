@@ -1,0 +1,39 @@
+{
+  "pageHeading": "Pilotage VAS · {{salon}}",
+  "commercialTarget": {
+    "sectionTitle": "Objectif {{salon}}",
+    "revenueLabel": "CA VAS {{salon}}",
+    "targetLine": "Objectif de chiffre d'affaires :",
+    "progressLabel": "Progression",
+    "remainingLine": "Reste à générer : {{amount}}",
+    "progressToward": "Progression vers l'objectif",
+    "progressCaption": "{{current}} / {{target}}",
+    "progressAria": "Progression du CA VAS vers l'objectif commercial",
+    "targetAxisPrefix": "Objectif",
+    "perSalespersonToggle": "Objectif par commercial",
+    "perSalespersonLoading": "Chargement des objectifs par commercial…",
+    "perSalespersonError": "Erreur : {{message}}",
+    "perSalespersonEmpty": "Aucun commercial configuré.",
+    "perSalespersonName": "Commercial",
+    "perSalespersonTarget": "Objectif",
+    "perSalespersonAchieved": "Progression",
+    "perSalespersonAchievedCaption": "{{achieved}} / {{target}}",
+    "segmentOthers": "Autres",
+    "segmentAria": "Part du CA VAS réalisé : {{label}}",
+    "perSalespersonOpen": "Ouvrir la fiche de {{name}}"
+  },
+  "powerBiReport": {
+    "eyebrow": "Pilotage Power BI",
+    "title": "Tableau de bord VAS",
+    "loading": "Chargement du rapport…",
+    "errorTitle": "Le rapport Power BI ne peut pas être affiché",
+    "errorGeneric": "Impossible de charger le rapport Power BI. Voir les logs serveur pour le détail.",
+    "errorServiceUnavailable": "Le serveur est temporairement indisponible (502 reverse-proxy). Réessayez dans quelques instants.",
+    "errorUnauthorized": "Session expirée ou accès refusé. Reconnectez-vous.",
+    "errorMicrosoftRequired": "Le rapport Power BI nécessite une connexion avec Microsoft.",
+    "errorMicrosoftSignInFailed": "Impossible de lancer la connexion Microsoft.",
+    "signInMicrosoft": "Se connecter avec Microsoft",
+    "errorMeta": "Étape : {{step}} · HTTP {{status}} · Power BI : {{code}}",
+    "retry": "Réessayer"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Optimisez la visibilité de votre marque auprès des visiteurs avant leur arrivée grâce à cette bannière publicitaire placée sur la page de pré-enregistrement. Une solution idéale pour capter l’attention dès les premières étapes du parcours client et renforcer votre notoriété.",
+  "descriptionEn": "Enhance your brand visibility with this advertising banner on the visitor pre-registration page. Perfect for capturing attention early in the customer journey and boosting brand recognition.",
+  "confidence": "high",
+  "productCodes": [
+    "PUBWEB_020"
+  ],
+  "cachedAt": "2026-06-15T14:27:18.182Z",
+  "groupKey": "banniere-page-pre-enregistrement-visiteur",
+  "nameFr": "Bannière page pré-enregistrement visiteur",
+  "nameEn": "Banner on visitor pre-registration",
+  "primaryProductCode": "PUBWEB_020",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Business",
+  "sousSousFamille": "Campagnes digitales de Display",
+  "sortOrder": 0,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

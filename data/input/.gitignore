@@ -1,0 +1,14 @@
+# Données locales non versionnées (exports sensibles, tests manuels)
+local/
+*.md
+*.txt
+# Rapports d'import générés
+import-report-*.json
+
+# Cache de traduction EN de la taxonomie : pur cache runtime, réécrit au recalcul
+# (les libellés EN sont déjà dans taxonomy.json + en base) → non versionné.
+sessions/*/taxonomy-en-cache.json
+
+# Prompts d'initialisation versionnés (seed des nouvelles sessions)
+!prompts/
+!prompts/*.md

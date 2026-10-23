@@ -1,0 +1,8 @@
+query SessionRevenue($sessionId: ID!, $vasOnly: Boolean) {
+  sessionRevenue(sessionId: $sessionId, vasOnly: $vasOnly) {
+    session
+    revenueHt
+    currency
+    vasOnly
+  }
+}

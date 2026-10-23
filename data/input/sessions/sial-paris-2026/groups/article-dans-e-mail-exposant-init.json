@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Renforcez votre visibilité auprès des exposants en intégrant un article promotionnel dans les communications officielles par e-mail de SIAL Paris. Cette offre inclut un contenu personnalisé accompagné d'éléments visuels et interactifs pour maximiser l'impact de votre message. Idéal pour promouvoir vos produits ou services de manière ciblée et professionnelle.",
+  "descriptionEn": "Enhance your visibility among exhibitors by featuring a promotional article in SIAL Paris's official email communications. This offer includes customized content with visual and interactive elements to maximize the impact of your message. Perfect for targeted and professional promotion of your products or services.",
+  "confidence": "high",
+  "productCodes": [
+    "PUBWEB_017"
+  ],
+  "cachedAt": "2026-06-19T14:26:29.818Z",
+  "groupKey": "article-dans-e-mail-exposant",
+  "nameFr": "Article dans e-mail exposant",
+  "nameEn": "Article on exhibitor emailing",
+  "primaryProductCode": "PUBWEB_017",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Visibilité",
+  "sousSousFamille": "Campagnes Digitales de Contenu",
+  "sortOrder": 31,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

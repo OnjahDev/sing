@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Profitez d'une remise avantageuse sur des outils de communication dédiés au sponsoring, conçus pour renforcer la visibilité de votre marque auprès de votre audience cible. Idéal pour les entreprises souhaitant optimiser leur stratégie de partenariat et maximiser leur impact médiatique.",
+  "descriptionEn": "Benefit from a valuable discount on communication tools designed for sponsorship, aimed at enhancing your brand's visibility with your target audience. Perfect for businesses looking to optimize their partnership strategy and maximize media impact.",
+  "confidence": "high",
+  "productCodes": [
+    "REMSPON_001"
+  ],
+  "cachedAt": "2026-06-15T14:28:06.097Z",
+  "groupKey": "remise-sur-outils-de-communication-sponsoring",
+  "nameFr": "Remise sur Outils de Communication - Sponsoring",
+  "nameEn": "Discount on Communication tools - Sponsoring",
+  "primaryProductCode": "REMSPON_001",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Remise VAS",
+  "sousSousFamille": "",
+  "sortOrder": 13,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

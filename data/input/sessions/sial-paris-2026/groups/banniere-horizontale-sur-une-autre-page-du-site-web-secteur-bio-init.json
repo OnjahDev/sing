@@ -1,0 +1,22 @@
+{
+  "descriptionFr": "Offre de visibilité publicitaire sous forme de bannière horizontale sur des pages ciblées du site web, adaptée aux secteurs spécifiques comme le bio, l'innovation ou les programmes d'achat. Idéale pour renforcer la notoriété auprès d'une audience qualifiée, avec une mise en ligne rapide et une diffusion optimisée.",
+  "descriptionEn": "Advertising visibility offer through horizontal banners on targeted website pages, tailored for specific sectors such as organic products, innovation, or buyer programs. Perfect for enhancing brand awareness among a qualified audience, with quick implementation and optimized exposure.",
+  "confidence": "high",
+  "productCodes": [
+    "PUBWEB_010",
+    "PUBWEB_055",
+    "PUBWEB_056",
+    "PUBWEB_057"
+  ],
+  "cachedAt": "2026-06-19T14:25:03.740Z",
+  "groupKey": "banniere-horizontale-sur-une-autre-page-du-site-web-secteur-bio",
+  "nameFr": "Bannière horizontale  sur une autre page du site web (Secteur bio)",
+  "nameEn": "Horizontal banner on another page of the website (Organic sector)",
+  "primaryProductCode": "PUBWEB_010",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Business",
+  "sousSousFamille": "Campagnes digitales de Display",
+  "sortOrder": 10,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

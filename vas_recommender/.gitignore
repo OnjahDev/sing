@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Tests / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# Env local / staging / prod (secrets datalake) — sauf le template .env.example
+.env
+.env.staging
+.env.prod
+
+# Outils
+.mypy_cache/
+.ruff_cache/
+
+# IDE
+.idea/
+.vscode/
+
+# Données runtime du service (working dir + statut jobs + sorties versionnées)
+/data/

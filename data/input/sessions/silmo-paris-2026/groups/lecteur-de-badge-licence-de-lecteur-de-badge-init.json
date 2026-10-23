@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Ce groupe d'offres combine un lecteur de badges physique et une licence associée pour faciliter la gestion des visiteurs lors d'événements. Idéal pour les équipes d'accueil ou les espaces dédiés, il permet de scanner les badges, de qualifier les visiteurs via des questions personnalisées et d'accéder aux données en temps réel. Une solution pratique pour optimiser l'interaction et le suivi sur votre stand.",
+  "descriptionEn": "This offer group includes a physical badge reader and its associated license to streamline visitor management during events. Perfect for reception teams or dedicated areas, it enables badge scanning, visitor qualification through custom questions, and real-time data access. An efficient solution to enhance interaction and tracking at your booth.",
+  "confidence": "high",
+  "productCodes": [
+    "LENIAPP_001"
+  ],
+  "cachedAt": "2026-06-15T14:27:45.160Z",
+  "groupKey": "lecteur-de-badge-licence-de-lecteur-de-badge",
+  "nameFr": "Lecteur de badge + licence de lecteur de badge",
+  "nameEn": "Badge reader + badge reader licence",
+  "primaryProductCode": "LENIAPP_001",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "",
+  "sousSousFamille": "",
+  "sortOrder": 8,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

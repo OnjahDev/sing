@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Amplifiez votre visibilité auprès des visiteurs grâce à une publication intégrée dans un e-mail ciblé. Cette offre permet de mettre en avant votre actualité via un contenu éditorial accompagné d'éléments visuels et interactifs.",
+  "descriptionEn": "Enhance your visibility with a dedicated article featured in a targeted visitor email. This offer highlights your news through editorial content, supported by visuals and interactive elements.",
+  "confidence": "high",
+  "productCodes": [
+    "PUBWEB_016"
+  ],
+  "cachedAt": "2026-06-19T14:26:25.929Z",
+  "groupKey": "article-dans-e-mail-visiteur",
+  "nameFr": "Article dans e-mail visiteur",
+  "nameEn": "Article on visitor e-mailing",
+  "primaryProductCode": "PUBWEB_016",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Visibilité",
+  "sousSousFamille": "Campagnes Digitales de Contenu",
+  "sortOrder": 30,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

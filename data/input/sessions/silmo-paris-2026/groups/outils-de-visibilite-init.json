@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Optimisez votre présence en ligne avec nos solutions de visibilité conçues pour accroître la notoriété de votre marque ou activité. Ces outils ciblent efficacement votre audience et améliorent votre positionnement sur les plateformes numériques.",
+  "descriptionEn": "Enhance your online presence with our visibility solutions designed to boost your brand or business awareness. These tools effectively target your audience and improve your positioning on digital platforms.",
+  "confidence": "high",
+  "productCodes": [
+    "PRODSPEC_004"
+  ],
+  "cachedAt": "2026-06-15T14:27:55.027Z",
+  "groupKey": "outils-de-visibilite",
+  "nameFr": "Outils de visibilité",
+  "nameEn": "Visibility tools",
+  "primaryProductCode": "PRODSPEC_004",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Visibilité",
+  "sousSousFamille": "Partenaire Officiel (sur-mesure)",
+  "sortOrder": 10,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Maximisez votre visibilité auprès des exposants en intégrant une bannière publicitaire cliquable dans les communications par e-mail du SIAL Paris. Une solution ciblée pour promouvoir votre marque ou offre directement auprès des professionnels du secteur.",
+  "descriptionEn": "Enhance your visibility among exhibitors with a clickable advertising banner embedded in SIAL Paris email communications. A targeted solution to promote your brand or offer directly to industry professionals.",
+  "confidence": "high",
+  "productCodes": [
+    "PUBWEB_012"
+  ],
+  "cachedAt": "2026-06-19T14:24:43.093Z",
+  "groupKey": "banniere-dans-e-mail-exposant",
+  "nameFr": "Bannière dans e-mail exposant",
+  "nameEn": "Banner on exhibitor emailing",
+  "primaryProductCode": "PUBWEB_012",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Business",
+  "sousSousFamille": "Campagnes digitales de Display",
+  "sortOrder": 2,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

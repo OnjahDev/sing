@@ -1,0 +1,9 @@
+{
+  "descriptionFr": "Solution complète pour la lecture et la gestion des badges d'accès, incluant un lecteur dédié et une licence logicielle associée. Permet une intégration fluide avec les systèmes de contrôle d'accès existants pour une gestion centralisée et sécurisée des identifiants.",
+  "descriptionEn": "Complete solution for reading and managing access badges, including a dedicated reader and associated software license. Enables seamless integration with existing access control systems for centralized and secure management of credentials.",
+  "confidence": "low",
+  "productCodes": [
+    "LENIAPP_001"
+  ],
+  "cachedAt": "seed-from-enriched-csv"
+}

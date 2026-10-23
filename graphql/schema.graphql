@@ -1,0 +1,1383 @@
+scalar DateTime
+scalar JSON
+
+type Query {
+  health: String!
+  """Sessions salon × année gérées par l'app (admin/manager)."""
+  sessions(activeOnly: Boolean): [ExpoSession!]!
+  """Sessions disponibles dans le datalake (année courante et futures) — admin/manager."""
+  availableDatalakeSessions: [DatalakeSessionOption!]!
+  """Initialisations de session en cours (ou récemment terminées) — état partagé entre tous les utilisateurs du panneau de gestion."""
+  activeExpoSessionSetups: [ExpoSessionSetupState!]!
+  """Ce que produira l'autorisation de synchro Salesforce au prochain recalcul (compté en base, sans appel Salesforce) — admin/manager."""
+  sfTaskSyncPreview(sessionId: ID!): SfTaskSyncPreview!
+  """Inventaire des tâches Salesforce d'un salon avant suppression (interroge Salesforce) — ADMIN."""
+  sfTaskDeletionPreview(sessionId: ID!): SfTaskDeletionPreview!
+  """Suppressions de tâches Salesforce en cours ou récemment terminées — état partagé (admin/manager)."""
+  sfTaskDeletionJobs: [SfTaskDeletionJob!]!
+  """Salons retirés de l'app qui ont encore des tâches Salesforce vivantes — ADMIN."""
+  sessionsWithOrphanSfTasks: [SessionSfTaskSummary!]!
+  """Commerciaux affectés (principal ou secondaire) à au moins un exposant de la session (featured sur la page équipe et objectifs). Nom historique conservé."""
+  sessionSecondarySalespeople(sessionId: ID!): [Salesperson!]!
+  """Détail d'une session par son identifiant logique (slug)."""
+  session(id: ID!): ExpoSession!
+  """Résumé financier exposant (DataLake) pour une session donnée."""
+  exhibitorFinancialProfile(
+    sessionId: ID!
+    exhibitorId: ID!
+  ): ExhibitorFinancialProfile!
+  """Historique d’achat agrégé par session (DataLake), paginé."""
+  exhibitorSessionPurchaseRollups(
+    sessionId: ID!
+    exhibitorId: ID!
+    first: Int
+    after: String
+  ): ExhibitorSessionRollupConnection!
+  """Lignes d’achat pour une session (DataLake), paginé."""
+  exhibitorSessionLineItems(
+    sessionId: ID!
+    exhibitorId: ID!
+    """Label de session DataLake à filtrer (ex. « SILMO PARIS 2025 »). Absent = édition courante du tenant."""
+    session: String
+    vasFilter: VasLineFilter = ALL
+    first: Int
+    after: String
+  ): ExhibitorLineItemConnection!
+  """Bloc non-VAS édition courante + N-1 (DataLake)."""
+  exhibitorCurrentEditionNonVas(
+    sessionId: ID!
+    exhibitorId: ID!
+  ): ExhibitorNonVasEditionBlock!
+  """Segments audience produit VAS (import Postgres rollup par session)."""
+  productAudienceSegments(
+    sessionId: ID!
+    productId: ID!
+  ): [ProductAudienceSegment!]!
+  """CA commandé HT agrégé pour une session lake (`[SESSION]` dans mvp_ai_vas_ventes)."""
+  sessionRevenue(sessionId: ID!, vasOnly: Boolean = false): SessionRevenue!
+  """Taux de pénétration VAS (ratio 0–1 : exposants avec ligne VAS / exposants distincts)."""
+  sessionVasPenetration(sessionId: ID!): SessionVasPenetration!
+  """Panier moyen CA VAS parmi les exposants acheteurs VAS (moyenne par compte)."""
+  sessionVasAverageBasket(sessionId: ID!): SessionVasAverageBasket!
+  """Objectif commercial HT paramétré pour une session (admin)."""
+  sessionCommercialObjective(sessionId: ID!): SessionCommercialObjective!
+  """Objectifs commerciaux HT par commercial pour une session (admin)."""
+  salespersonCommercialObjectives(sessionId: ID!): [SalespersonCommercialObjective!]!
+  me: Me
+  products(sessionId: ID!, first: Int, after: String, search: String): ProductConnection!
+  product(sessionId: ID!, id: ID!): Product
+  """Arborescence catalogue VAS (catégorie → sous-familles → groupes/produits)."""
+  vasCatalogTree(
+    sessionId: ID!
+    category: String
+    subFamily: String
+    subSubFamily: String
+  ): [VasCatalogTreeCategory!]!
+  exhibitors(
+    sessionId: ID!
+    first: Int
+    after: String
+    search: String
+    """Tri SQL ; absent = rang prio import croissant (défaut)."""
+    sort: ExhibitorPrioritizedSortInput
+    filter: ExhibitorPrioritizedFilter
+  ): ExhibitorConnection!
+  exhibitor(sessionId: ID!, id: ID!): Exhibitor
+  exhibitorScoredProducts(
+    sessionId: ID!
+    exhibitorId: ID!
+    productScoreGenerationId: ID
+    first: Int
+    after: String
+    search: String
+  ): ExhibitorScoredProductConnection!
+  """Tous les produits recommandés (non paginé), pour regroupement par origine."""
+  exhibitorScoredProductsAll(
+    sessionId: ID!
+    exhibitorId: ID!
+    productScoreGenerationId: ID
+    search: String
+  ): ExhibitorScoredProductConnection!
+  """Produits recommandés regroupés par ProductGroup (même score dans une section)."""
+  exhibitorRecommendedItems(
+    sessionId: ID!
+    exhibitorId: ID!
+    productScoreGenerationId: ID
+    search: String
+  ): ExhibitorRecommendedItemsResult!
+  recommendationCart(sessionId: ID!, exhibitorId: ID!): RecommendationCart!
+  klipsoBasketExports(sessionId: ID!, exhibitorId: ID!): [KlipsoBasketExport!]!
+  commercialActionPlans(sessionId: ID!, exhibitorId: ID!): [CommercialActionPlan!]!
+  """Briefs 1 et 2 déjà générés pour l'exposant (lecture seule, sans appel LLM)."""
+  exhibitorBriefSet(sessionId: ID!, exhibitorId: ID!): ExhibitorBriefSet
+  """Jobs de calcul de recommandations (admin/manager)."""
+  recoJobs(sessionId: ID!, first: Int, after: String): RecoJobConnection!
+  """Catalogue produits pour paramétrage admin (manager/admin)."""
+  productCatalogAdmin(sessionId: ID!, first: Int, after: String, search: String): ProductCatalogAdminConnection!
+  sfTasks(sessionId: ID!, first: Int, after: String, search: String): SfTaskConnection!
+  salespeople(first: Int, after: String, search: String): SalespersonConnection!
+  salesperson(id: ID!): Salesperson
+  salespersonExhibitors(
+    sessionId: ID!
+    salespersonId: ID!
+    first: Int
+    after: String
+    search: String
+    sort: ExhibitorPrioritizedSortInput
+    filter: ExhibitorPrioritizedFilter
+  ): SalespersonExhibitorScoreConnection!
+  """Valeurs distinctes pour les filtres de colonnes (pays, etc.)."""
+  exhibitorFilterOptions(sessionId: ID!, salespersonId: ID): ExhibitorFilterOptions!
+  """Catalogue des prompts LLM et placeholders (admin/manager), lecture seule."""
+  prompts(sessionId: ID!): PromptCatalog!
+  """Placeholders disponibles dans les prompts (variables {clé}) — admin/manager."""
+  promptPlaceholders: [PromptPlaceholder!]!
+  """Valeurs des placeholders résolues pour un exposant donné (preview admin/manager)."""
+  promptPreviewVariables(exhibitorId: ID!): [PromptPreviewVariable!]!
+  """Prompts LLM persistés (admin/manager). Filtrable par type."""
+  appPrompts(sessionId: ID!, type: PromptType): [AppPrompt!]!
+  """Réglages applicatifs (admin/manager) : mode LLM global + prompts actifs par session."""
+  appSettings(sessionId: ID!): AppSettings!
+  """Résumé de l'état des artefacts d'initialisation d'une session (recommender, taxonomie, groupes)."""
+  sessionSetupStatus(sessionId: ID!): SessionSetupStatus!
+  """Pièces jointes LLM d'un salon (admin/manager). L'upload se fait via POST /api/admin/attachments."""
+  llmAttachments(sessionId: ID!): [LlmAttachment!]!
+}
+
+type Mutation {
+  """Crée une session salon × année (MANAGER ou ADMIN). Les identifiants Gaia (login / mot de passe / jeton) se posent ensuite via updateSession (ADMIN)."""
+  createSession(input: CreateExpoSessionInput!): ExpoSession!
+  """Met à jour une session (ADMIN)."""
+  updateSession(id: ID!, input: UpdateExpoSessionInput!): ExpoSession!
+  """Relance la découverte auto des sources fiables du secteur (ADMIN) : recherche large + curation LLM, écrit les domaines dans newsSearchDomains. Opération longue."""
+  rediscoverSectorSources(sessionId: ID!): ExpoSession!
+  """Active ou désactive une session dans l'app (ADMIN). Retirer révoque au passage l'autorisation de synchro Salesforce, sans supprimer les tâches déjà créées."""
+  setSessionActive(id: ID!, isActive: Boolean!): ExpoSession!
+  """
+  Autorise (ou non) ce salon à pousser des tâches Salesforce (ADMIN).
+  PURE PERMISSION : ne crée et ne supprime aucune tâche. Activer ouvre la synchro du
+  prochain recalcul (cron 5h UTC ou « Recalculer ») ; désactiver la referme.
+  """
+  setSessionSfTaskSyncEnabled(sessionId: ID!, enabled: Boolean!): ExpoSession!
+  """Démarre la suppression des tâches Salesforce d'un salon (ADMIN). Rend la main immédiatement ; suivre la progression via sfTaskDeletionJobs. Refusé tant que la synchro du salon est active."""
+  deleteSessionSfTasks(sessionId: ID!): SfTaskDeletionJob!
+  """Supprime une session (ADMIN). Échoue si des données y sont rattachées."""
+  deleteSession(id: ID!): Boolean!
+  """Provisionne une étape d'initialisation de session (recommender, taxonomie ou groupes)."""
+  ensureExpoSessionSetupStep(sessionId: ID!, step: SessionSetupStep!): SessionSetupStepResult!
+  """Déclenche un calcul de recommandations pour une session (admin/manager). Erreur 409 si un job est déjà en cours pour cette session."""
+  triggerRecoComputation(sessionId: ID!): RecoJob!
+  setRecommendationCart(sessionId: ID!, exhibitorId: ID!, items: [CartItemInput!]!): RecommendationCart!
+  """Le commercial a lu le message des produits retirés de la vente dans Klipso : il est effacé (#50)."""
+  dismissRecommendationCartWithdrawnProducts(sessionId: ID!, exhibitorId: ID!): RecommendationCart!
+  exportRecommendationCartToKlipso(
+    sessionId: ID!
+    exhibitorId: ID!
+    simulate: Boolean
+    """recreate = nouveau panier Gaia ; update = Entity/Save sur PanierLigne du dernier panier."""
+    exportStrategy: KlipsoBasketExportStrategy
+  ): KlipsoBasketExportResult!
+  """Exporte les produits d'un brief d'appel vers Klipso (panier lié au brief)."""
+  exportCommercialActionPlanToKlipso(
+    sessionId: ID!
+    planId: ID!
+    simulate: Boolean
+    exportStrategy: KlipsoBasketExportStrategy
+  ): KlipsoBasketExportResult!
+  """Génère un plan d'action commercial depuis le panier (LLM mocké pour l'instant)."""
+  generateCommercialActionPlan(sessionId: ID!, cartId: ID!): CommercialActionPlan!
+  """Renomme un plan d'action commercial. Vide ou null → réinitialise au libellé par défaut."""
+  renameCommercialActionPlan(sessionId: ID!, id: ID!, name: String): CommercialActionPlan!
+  """Génère le brouillon d'un mail de relance commercial à partir d'un brief d'appel généré. Non persisté."""
+  generateRelanceEmail(planId: ID!): RelanceEmailDraft!
+  """Génère (ou réutilise le cache) les briefs 1 et 2 d'un exposant. Idempotent. Si `force` est vrai, force la régénération des deux."""
+  ensureExhibitorBriefSet(sessionId: ID!, exhibitorId: ID!, force: Boolean): ExhibitorBriefSet!
+  """Génère (ou réutilise le cache) le brief 1 d'un exposant. Si `force` est vrai, force la régénération."""
+  ensureExhibitorBrief1(sessionId: ID!, exhibitorId: ID!, force: Boolean): ExhibitorBriefSet!
+  """Génère (ou réutilise le cache) le brief 2 d'un exposant. Si `force` est vrai, force la régénération."""
+  ensureExhibitorBrief2(sessionId: ID!, exhibitorId: ID!, force: Boolean): ExhibitorBriefSet!
+  deleteCommercialActionPlan(sessionId: ID!, id: ID!): Boolean!
+  updateProductCatalogSetting(
+    sessionId: ID!
+    productId: ID!
+    availableForAnalysis: Boolean
+    availableForSalonPriorities: Boolean
+  ): ProductCatalogAdmin!
+  """Paramètre l'objectif commercial HT pour une session (admin/manager)."""
+  upsertSessionCommercialObjective(
+    sessionId: ID!
+    revenueTargetHt: String!
+  ): SessionCommercialObjective!
+  """Paramètre l'objectif commercial HT d'un commercial pour une session (admin/manager)."""
+  upsertSalespersonCommercialObjective(
+    sessionId: ID!
+    salespersonId: ID!
+    revenueTargetHt: String!
+  ): SalespersonCommercialObjective!
+  """Crée un prompt LLM (ADMIN). Toujours non-default."""
+  createAppPrompt(
+    sessionId: ID!
+    type: PromptType!
+    name: String!
+    description: String
+    content: String!
+  ): AppPrompt!
+  """Modifie un prompt LLM (ADMIN). Default éditable, jamais supprimable. Scopé au salon."""
+  updateAppPrompt(
+    sessionId: ID!
+    id: ID!
+    name: String
+    description: String
+    content: String
+  ): AppPrompt!
+  """Supprime un prompt (ADMIN). Refusé si isDefault. Si actif, bascule sur le default. Scopé au salon."""
+  deleteAppPrompt(sessionId: ID!, id: ID!): Boolean!
+  """Sélectionne le prompt actif pour un type donné (ADMIN)."""
+  setActiveAppPrompt(sessionId: ID!, type: PromptType!, id: ID!): AppSettings!
+  """Bascule le mode LLM global MOCK ↔ LIVE (ADMIN)."""
+  setLlmMode(mode: LlmMode!, sessionId: ID!): AppSettings!
+  """
+  Met à jour les réglages LLM dynamiques (ADMIN) : palier de modèle, température
+  modèle (null = non définie, on n'envoie alors aucune température à l'API) et
+  température de l'agent de recherche web. Atomique (un seul Save côté UI).
+  """
+  setLlmModelSettings(
+    modelTier: LlmModelTier!
+    modelTemperature: Float
+    searchTemperature: Float!
+    sessionId: ID!
+  ): AppSettings!
+  """Active/désactive l'envoi d'une pièce jointe à l'appel LLM (admin/manager)."""
+  setLlmAttachmentEnabled(sessionId: ID!, id: ID!, enabled: Boolean!): LlmAttachment!
+  """Langue du contenu de la pièce jointe (FR/EN), pour l'aligner sur la génération LLM."""
+  setLlmAttachmentLanguage(sessionId: ID!, id: ID!, language: LlmAttachmentLanguage!): LlmAttachment!
+  """Supprime une pièce jointe (admin/manager), côté plateforme et côté Mistral."""
+  deleteLlmAttachment(sessionId: ID!, id: ID!): Boolean!
+}
+
+enum PromptType {
+  SYSTEM
+  USER_BRIEF1
+  USER_BRIEF2
+  USER_PITCH
+  USER_MAIL
+}
+
+enum LlmMode {
+  MOCK
+  LIVE
+}
+
+"""Brouillon de mail de relance commercial (objet + corps générés par IA), à composer dans la messagerie du commercial via mailto."""
+type RelanceEmailDraft {
+  """Locale de rédaction du mail (fr-FR / en-GB), déduite du pays exposant."""
+  locale: String!
+  subject: String!
+  body: String!
+  """Email du destinataire (null si l'exposant n'a pas de contact renseigné)."""
+  recipientEmail: String
+  recipientName: String!
+}
+
+"""Palier de modèle Mistral, mappé sur mistral-{small,medium,large}-latest."""
+enum LlmModelTier {
+  SMALL
+  MEDIUM
+  LARGE
+}
+
+enum LlmAttachmentLanguage {
+  FR
+  EN
+}
+
+type PromptCatalog {
+  prompts: [PromptTemplate!]!
+  placeholders: [PromptPlaceholder!]!
+}
+
+type PromptTemplate {
+  id: ID!
+  name: String!
+  description: String!
+  filename: String!
+  content: String!
+}
+
+type AppPrompt {
+  id: ID!
+  sessionId: ID!
+  type: PromptType!
+  name: String!
+  description: String
+  content: String!
+  """Prompt seedé depuis back/prompts/*.md : éditable, jamais supprimable."""
+  isDefault: Boolean!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type AppSettings {
+  llmMode: LlmMode!
+  activeSystemPromptId: ID!
+  activeUserBrief1PromptId: ID!
+  activeUserBrief2PromptId: ID!
+  activeUserPitchPromptId: ID!
+  activeUserMailPromptId: ID!
+  """Palier de modèle utilisé pour les appels LLM."""
+  modelTier: LlmModelTier!
+  """Température du modèle (chat principal). null = non définie (défaut API Mistral)."""
+  modelTemperature: Float
+  """Température de l'agent de recherche web."""
+  searchTemperature: Float!
+}
+
+type PromptPlaceholder {
+  key: String!
+  category: String!
+  description: String!
+}
+
+type PromptPreviewVariable {
+  key: String!
+  value: String!
+  resolved: Boolean!
+}
+
+"""Pièce jointe uploadée sur Mistral (Files API) et rattachée à la génération du plan."""
+type LlmAttachment {
+  id: ID!
+  filename: String!
+  mimetype: String
+  bytes: Int
+  """Si true, le fichier est attaché (document_url) à l'appel LLM de génération."""
+  enabled: Boolean!
+  """Vrai si la version OCR-isée est déjà en cache (téléchargement immédiat)."""
+  hasOcrCache: Boolean!
+  """Langue du contenu (FR/EN) — utilisée à la génération LLM, pas pour filtrer la liste admin."""
+  language: LlmAttachmentLanguage!
+  createdAt: DateTime!
+}
+
+type RecommendationCart {
+  id: ID!
+  salespersonId: ID!
+  exhibitorId: ID!
+  items: [RecommendationCartItem!]!
+  updatedAt: DateTime!
+  klipsoExportState: KlipsoExportState!
+  lastKlipsoExport: KlipsoBasketExport
+  """Produits retirés automatiquement car retirés de la vente dans Klipso (#50), jusqu'à ce que le commercial ferme le message."""
+  withdrawnProducts: [RecommendationCartWithdrawnProduct!]!
+}
+
+"""Produit retiré par l'import du matin parce que Klipso l'a retiré de la vente (invisible front + back)."""
+type RecommendationCartWithdrawnProduct {
+  productId: ID!
+  code: String!
+  nameFr: String!
+  nameEn: String!
+  """Quantité qui était au panier (0 si le produit n'était que dans un brief)."""
+  quantity: Int!
+  removedFromCart: Boolean!
+  """Nombre de briefs pas encore envoyés à Klipso dont le produit a été retiré."""
+  removedFromBriefCount: Int!
+  removedAt: DateTime!
+}
+
+enum KlipsoExportState {
+  NEVER_PUSHED
+  PUSHED
+  MODIFIED_SINCE_PUSH
+}
+
+enum KlipsoBasketExportStrategy {
+  RECREATE
+  UPDATE
+}
+
+type KlipsoBasketExportLine {
+  productId: ID!
+  gaiaLigneId: ID
+  code: String!
+  name: String!
+  basePrice: String!
+  currency: String!
+}
+
+"""Brief d'appel associé à un export Klipso."""
+type KlipsoBasketExportBriefLink {
+  id: ID!
+  name: String
+  createdAt: DateTime!
+}
+
+type KlipsoBasketExport {
+  id: ID!
+  gaiaPanierId: ID
+  noPanier: String
+  etat: String
+  simulated: Boolean!
+  exportedAt: DateTime!
+  salespersonName: String
+  totalAmount: String
+  currency: String
+  klipsoUrl: String
+  lines: [KlipsoBasketExportLine!]!
+  linkedBrief: KlipsoBasketExportBriefLink
+}
+
+type KlipsoBasketExportResult {
+  export: KlipsoBasketExport!
+  skipped: Boolean!
+  message: String
+}
+
+type RecommendationCartItem {
+  id: ID!
+  product: Product!
+  """Quantité de ce produit dans le panier (>= 1)."""
+  quantity: Int!
+}
+
+"""Ligne de panier envoyée lors de l'enregistrement : produit + quantité souhaitée."""
+input CartItemInput {
+  productId: ID!
+  quantity: Int!
+}
+
+type CommercialActionPlan {
+  id: ID!
+  salespersonId: ID!
+  exhibitorId: ID!
+  version: Int!
+  """Nom personnalisé du brief, éditable par l'utilisateur. `null` → libellé par défaut côté UI."""
+  name: String
+  content: CommercialActionPlanContent!
+  createdAt: DateTime!
+  products: [CommercialActionPlanProduct!]!
+  """Dernier export Klipso réussi lié à ce brief, ou null."""
+  klipsoExport: KlipsoBasketExport
+}
+
+type CommercialActionPlanContent {
+  schemaVersion: Int!
+  exhibitor: CommercialActionPlanParty!
+  salesperson: CommercialActionPlanParty!
+  generatedAt: DateTime!
+  locale: String!
+  brief1: String!
+  brief2: String!
+  brief3: CommercialActionPlanBrief3!
+}
+
+type CommercialActionPlanParty {
+  id: ID!
+  name: String!
+}
+
+type CommercialActionPlanBrief3 {
+  contact: String!
+  callAngle: String!
+  productPitches: [CommercialActionPlanProductPitch!]!
+}
+
+type CommercialActionPlanProductPitch {
+  productId: ID!
+  name: String!
+  argument: String!
+}
+
+type CommercialActionPlanProduct {
+  id: ID!
+  productId: ID!
+  nameFr: String!
+  nameEn: String!
+  """Code Klipso du produit pour affichage en complément du nom."""
+  code: String!
+}
+
+type ExhibitorBriefSet {
+  id: ID!
+  exhibitorId: ID!
+  brief1: String!
+  brief2: String!
+  generatedAt: DateTime!
+  locale: String!
+}
+
+type SessionRevenue {
+  session: String!
+  """Somme CA HT (chaîne décimale, ex. \"1234567.89\"), aligné catalogue produit."""
+  revenueHt: String!
+  currency: String!
+  """Vrai si le total ne inclut que les lignes avec code marketing VAS."""
+  vasOnly: Boolean!
+}
+
+type SessionVasPenetration {
+  session: String!
+  """Ratio 0–1 (ex. \"0.37500000\") pour affichage pourcentage côté client."""
+  penetrationRate: String!
+}
+
+type SessionVasAverageBasket {
+  session: String!
+  """Panier moyen HT (chaîne décimale)."""
+  averageBasketHt: String!
+  currency: String!
+}
+
+"""
+Objectif de CA commercial paramétré pour une session (`[SESSION]` du lake),
+persisté côté Postgres et configurable depuis l'onglet admin « Objectifs commerciaux ».
+"""
+type SessionCommercialObjective {
+  sessionId: ID!
+  """Libellé session lake (ex. SILMO PARIS 2026)."""
+  session: String!
+  """Objectif HT (chaîne décimale, alignée sur `SessionRevenue.revenueHt`)."""
+  revenueTargetHt: String!
+  currency: String!
+  updatedAt: DateTime!
+}
+
+"""
+Objectif de CA commercial paramétré pour un commercial et une session (`[SESSION]` du lake),
+persisté côté Postgres et configurable depuis l'onglet admin « Objectifs commerciaux ».
+"""
+type SalespersonCommercialObjective {
+  salesperson: Salesperson!
+  sessionId: ID!
+  session: String!
+  """Objectif HT (chaîne décimale, alignée sur `SessionRevenue.revenueHt`)."""
+  revenueTargetHt: String!
+  """CA VAS réalisé HT sur le portefeuille du commercial (session courante)."""
+  revenueAchievedHt: String!
+  currency: String!
+  updatedAt: DateTime!
+}
+
+enum AppRole {
+  MANAGER
+  SALES
+  ADMIN
+}
+
+type Me {
+  id: ID!
+  email: String!
+  name: String!
+  role: AppRole
+  salesperson: Salesperson
+}
+
+enum ProductType {
+  STAND
+  SPONSORSHIP
+  SERVICE
+  MEDIA
+  OTHER
+}
+
+type Image {
+  id: ID!
+  storageKey: String!
+  url: String!
+}
+
+type ProductGroup {
+  id: ID!
+  key: String!
+  nameFr: String!
+  nameEn: String
+  descriptionFr: String
+  descriptionEn: String
+  familyShort: String
+  sousFamille: String
+  sousSousFamille: String
+  image: Image
+  products: [Product!]!
+}
+
+type Product {
+  id: ID!
+  code: String!
+  nameFr: String!
+  nameEn: String!
+  descriptionFr: String
+  descriptionEn: String
+  basePrice: String!
+  currency: String!
+  type: ProductType!
+  """Famille catalogue SILMO (ex. « Communication et Promotion »)."""
+  familyShort: String
+  """Stock total recensé (null = non géré)."""
+  stock: Int
+  """Stock disponible = stock - ventes de l'édition (null = illimité / non géré)."""
+  stockDisponible: Int
+  """Quantité maximale commandable par ligne (Klipso produit.QteMaxi ; null = pas de plafond)."""
+  qteMaxi: Int
+  """Date limite de commande VAS, ISO « YYYY-MM-DD » (Klipso x_DatelimitecommandeVAS)."""
+  dateLimiteCommandeVas: String
+  """KPI digitaux VAS, texte libre (Klipso x_KPIdigitaux)."""
+  kpiDigitaux: String
+  """Marge interne VAS, texte libre (Klipso x_MargeinterneVAS)."""
+  margeInterneVas: String
+  primaryImageUrl: String
+  image: Image
+  productGroup: ProductGroup
+}
+
+type ProductEdge {
+  cursor: String!
+  node: Product!
+}
+
+type VasCatalogTreeCategory {
+  familyShort: String!
+  subFamilies: [VasCatalogTreeSubFamily!]!
+  productCount: Int!
+  groupCount: Int!
+}
+
+type VasCatalogTreeSubFamily {
+  name: String!
+  subSubFamilies: [VasCatalogTreeSubSubFamily!]!
+  productCount: Int!
+}
+
+type VasCatalogTreeSubSubFamily {
+  name: String!
+  items: [VasCatalogTreeItem!]!
+}
+
+union VasCatalogTreeItem = ProductGroup | Product
+
+type ProductCatalogAdmin {
+  id: ID!
+  code: String!
+  nameFr: String!
+  nameEn: String!
+  """Sous-famille (métadonnées reco, dernière génération de scores)."""
+  sousFamille: String
+  """Sous-sous-famille (métadonnées reco, dernière génération de scores)."""
+  sousSousFamille: String
+  availableForAnalysis: Boolean!
+  availableForSalonPriorities: Boolean!
+  """Stock disponible (null = illimité)."""
+  stockDisponible: Int
+}
+
+type ProductCatalogAdminEdge {
+  cursor: String!
+  node: ProductCatalogAdmin!
+}
+
+type ProductCatalogAdminConnection {
+  edges: [ProductCatalogAdminEdge!]!
+  pageInfo: PageInfo!
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  endCursor: String
+}
+
+type ProductConnection {
+  edges: [ProductEdge!]!
+  pageInfo: PageInfo!
+}
+
+enum ExhibitorFidelity {
+  ULTRA_LOYAL
+  NEW
+  LOYAL_FORMER_EXHIBITOR
+  CHURNED
+}
+
+"""Statut VAS Salesforce."""
+enum ExhibitorSfStatus {
+  NOT_CONTACTED
+  CONTACTED_NO_RESPONSE
+  CONTACTED_NO_DECISION
+  INTEREST
+  INTENTION
+  OPTION
+  WAITLIST
+  VAS_PURCHASED
+  """Refus de la VAS par l'exposant."""
+  REFUSED
+  """Exposant désisté."""
+  WITHDRAWN
+  """Statut Salesforce indisponible."""
+  NA
+}
+
+"""
+État de prospection Salesforce : avancement de l'inscription du compte au salon.
+Distinct du « Statut VAS » même si les libellés prospect coïncident. `INSCRIT_ENREGISTRE`
+est le seul état « inscrit » ; les sept autres sont des états « prospect ».
+"""
+enum ProspectionState {
+  NOT_CONTACTED
+  CONTACTED_NO_RESPONSE
+  CONTACTED_NO_DECISION
+  INTEREST
+  INTENTION
+  OPTION
+  WAITLIST
+  INSCRIT_ENREGISTRE
+}
+
+"""Filtre prospect/inscrit du catalogue comptes (onglets Tout / Prospects / Inscrits)."""
+enum ProspectScope {
+  ALL
+  PROSPECTS
+  INSCRITS
+}
+
+enum TaxonomyDimension {
+  IMPLANTATION
+  ACTIVITY_CATEGORY
+  ACTIVITY_DOMAIN
+}
+
+type TaxonomyTerm {
+  id: ID!
+  sessionId: ID!
+  dimension: TaxonomyDimension!
+  code: String!
+  labelFr: String!
+  labelEn: String!
+  sortOrder: Int!
+  isActive: Boolean!
+  needsReview: Boolean!
+}
+
+enum SortDirection {
+  ASC
+  DESC
+}
+
+"""Colonne triable du tableau exposants priorisés (hors colonne rang affiché)."""
+enum ExhibitorPrioritizedSortField {
+  COMPANY_NAME
+  COUNTRY
+  SF_STATUS
+  PROSPECTION_STATE
+  INCREMENT_VAS
+  CA_HORS_VAS
+  CA_VAS
+  SURFACE_STAND_NU
+  SURFACE_STAND_NU_PREC
+  SURFACE_DELTA
+  CA_HORS_VAS_PREC
+  CA_VAS_PREC
+  ANNEE_PARTICIPATION_PREC
+  POTENTIEL_VAS
+}
+
+input ExhibitorPrioritizedSortInput {
+  field: ExhibitorPrioritizedSortField!
+  direction: SortDirection!
+}
+
+input ExhibitorPrioritizedFilter {
+  """Codes pays ISO 3166-1 alpha-2 (affilié prioritaire) ; OR entre valeurs."""
+  countries: [String!]
+  """Statuts VAS Salesforce ; `NA` = statut non renseigné."""
+  sfStatuses: [ExhibitorSfStatus!]
+  """États de prospection Salesforce ; OR entre valeurs."""
+  prospectionStates: [ProspectionState!]
+  """
+  Périmètre prospect/inscrit (filtre serveur). `ALL`/absent = aucun filtre.
+  Tant que l'état de prospection n'est pas importé (null), un compte est traité
+  comme inscrit (le catalogue ne contient aujourd'hui que des comptes inscrits).
+  """
+  prospectScope: ProspectScope
+  minIncrementVas: String
+  maxIncrementVas: String
+  minCaHorsVas: String
+  maxCaHorsVas: String
+  minCaVas: String
+  maxCaVas: String
+  minSurfaceStandNu: String
+  maxSurfaceStandNu: String
+  minSurfaceStandNuPrec: String
+  maxSurfaceStandNuPrec: String
+  """Seuil minimal (décimal sérialisé, m²)."""
+  minSurfaceDelta: String
+  """Seuil maximal (décimal sérialisé, m²)."""
+  maxSurfaceDelta: String
+  minCaHorsVasPrec: String
+  maxCaHorsVasPrec: String
+  minCaVasPrec: String
+  maxCaVasPrec: String
+  minAnneeParticipationPrec: Int
+  maxAnneeParticipationPrec: Int
+  minPotentielVas: String
+  maxPotentielVas: String
+}
+
+type ExhibitorFilterOptions {
+  """Codes pays ISO 3166-1 alpha-2 distincts (affilié prioritaire)."""
+  countries: [String!]!
+}
+
+type Exhibitor {
+  id: ID!
+  companyName: String!
+  fidelity: ExhibitorFidelity!
+  """Nombre d'éditions Silmo distinctes (historique ventes lake)."""
+  nbEditions: Int
+  """Commercial assigné (identifiant interne)."""
+  salespersonId: ID
+  salesRepEmail: String
+  salesRepName: String
+  registrationDate: String
+  implantationSectors: [String!]!
+  activityCategory: String
+  activityDomain: String
+  """Code pays ISO 3166-1 alpha-2 (compte Salesforce / lake)."""
+  country: String
+  """Pays affilié (affichage prioritaire si renseigné)."""
+  affiliatedCountry: String
+  """Contact exposant (prénom) — import `exposants_cible.csv`."""
+  contactFirstName: String
+  """Contact exposant (nom) — import `exposants_cible.csv`."""
+  contactLastName: String
+  """Contact exposant (email) — import `exposants_cible.csv`."""
+  contactEmail: String
+  """Contact exposant (fonction) — import `exposants_cible.csv`."""
+  contactJobTitle: String
+  """Identifiant dossier Calypso (V3EVT_DossierExp) — import `exposants_cible.csv`."""
+  calypsoDossierId: String
+  """Compte géré par régie/agent (owner externe ou commercial secondaire renseigné)."""
+  managedByAgency: Boolean!
+  """Nom du propriétaire opportunité SF (commercial régie si applicable)."""
+  opportunityOwnerName: String
+  """Email du propriétaire opportunité SF (owner réel, distinct du commercial applicatif)."""
+  opportunityOwnerEmail: String
+  """Statut VAS."""
+  sfStatus: ExhibitorSfStatus
+  """État de prospection SF courant (avancement inscription salon). Null si indisponible (lake/import)."""
+  prospectionState: ProspectionState
+  """Surface de stand demandée (m², décimal sérialisé) — champ SF « Surface demandée ». Null si absent."""
+  requestedSurfaceSqm: String
+  """Rang d’import priorisation exposants (0-based, tri incrément VAS décroissant) pour la session courante."""
+  prioRank: Int
+  """CA commandé HT SILMO 2026 hors produits VAS (sérialisé)."""
+  caHorsVas: String
+  """CA VAS HT SILMO 2026 (sérialisé)."""
+  caVas: String
+  """Surface stand nu SILMO 2026 en m² (sérialisé)."""
+  surfaceStandNu: String
+  """Surface stand nu dernière participation historique en m² (sérialisé)."""
+  surfaceStandNuPrec: String
+  """CA hors VAS dernière participation historique (sérialisé)."""
+  caHorsVasPrec: String
+  """CA VAS dernière participation historique (sérialisé)."""
+  caVasPrec: String
+  """Année de la dernière participation historique."""
+  anneeParticipationPrec: Int
+  """Potentiel VAS estimé (sérialisé)."""
+  potentielVas: String
+  """Marge de progression VAS = potentiel − CA VAS actuel (sérialisé)."""
+  incrementVas: String
+  """Écart de surface stand nu (m²), édition courante − précédente."""
+  surfaceDelta: String
+}
+
+type ExhibitorEdge {
+  cursor: String!
+  node: Exhibitor!
+  """Position 1-based dans la liste triée (priorité import puis sans prio)."""
+  rank: Int!
+}
+
+type ExhibitorConnection {
+  edges: [ExhibitorEdge!]!
+  pageInfo: PageInfo!
+}
+
+type Salesperson {
+  id: ID!
+  email: String!
+  name: String!
+  assignedExhibitorCount: Int!
+  """Commercial Comexposium (e-mail @comexposium.com) ; faux pour une régie (Promosalons, Salonifrancesi, IEC…)."""
+  isComexposium: Boolean!
+}
+
+type SalespersonEdge {
+  cursor: String!
+  node: Salesperson!
+}
+
+type SalespersonConnection {
+  edges: [SalespersonEdge!]!
+  pageInfo: PageInfo!
+}
+
+type SalespersonExhibitorScoreEdge {
+  cursor: String!
+  """Position 1-based dans la liste triée (priorité import puis sans prio)."""
+  rank: Int!
+  score: Float!
+  exhibitor: Exhibitor!
+}
+
+type SalespersonExhibitorScoreConnection {
+  edges: [SalespersonExhibitorScoreEdge!]!
+  pageInfo: PageInfo!
+  maxScore: Float!
+}
+
+type ExhibitorScoredProductEdge {
+  cursor: String!
+  score: Float!
+  codeMarketingEnriched: String!
+  frequency: Float
+  recency: Int
+  logic: String!
+  sousFamille: String
+  sousSousFamille: String
+  product: Product!
+}
+
+type ExhibitorScoredProductConnection {
+  edges: [ExhibitorScoredProductEdge!]!
+  pageInfo: PageInfo!
+  maxScore: Float!
+}
+
+type ExhibitorRecommendedItemsResult {
+  maxScore: Float!
+  items: [ExhibitorRecommendedItem!]!
+}
+
+union ExhibitorRecommendedItem =
+    ExhibitorRecommendedProductItem
+  | ExhibitorRecommendedGroupItem
+
+type ExhibitorRecommendedProductItem {
+  rank: Int!
+  score: Float!
+  logic: String!
+  """Grande catégorie catalogue (famille courte SILMO)."""
+  familyShort: String
+  sousFamille: String
+  sousSousFamille: String
+  product: Product!
+}
+
+type ExhibitorRecommendedGroupItem {
+  rank: Int!
+  score: Float!
+  logic: String!
+  """Grande catégorie catalogue (famille courte SILMO)."""
+  familyShort: String
+  sousFamille: String
+  sousSousFamille: String
+  group: ProductGroup!
+  scoredProductIds: [ID!]!
+}
+
+type ProductScoreGeneration {
+  id: ID!
+  createdAt: DateTime!
+  sessionId: ID!
+  """Libellé session lake (ex. SILMO PARIS 2026)."""
+  dataLakeSession: String!
+  recommendationCount: Int!
+  exhibitorCount: Int!
+}
+
+type ProductScoreGenerationEdge {
+  cursor: String!
+  node: ProductScoreGeneration!
+}
+
+type ProductScoreGenerationConnection {
+  edges: [ProductScoreGenerationEdge!]!
+  pageInfo: PageInfo!
+}
+
+"""Job de calcul de recommandations (déclenché par cron ou action admin)."""
+type RecoJob {
+  id: ID!
+  sessionId: ID!
+  """PENDING | RUNNING | DONE | ERROR"""
+  status: String!
+  """CRON | ADMIN"""
+  triggeredBy: String!
+  phase: String
+  percent: Int!
+  message: String
+  error: String
+  createdAt: DateTime!
+  startedAt: DateTime
+  finishedAt: DateTime
+  importedAt: DateTime
+  productScoreGenerationId: ID
+  exhibitorCount: Int
+  recommendationCount: Int
+  """URL de téléchargement du CSV recommandations (si DONE)."""
+  recommendationsDownloadUrl: String
+  """URL de téléchargement du CSV priorisation (si DONE)."""
+  priorisationDownloadUrl: String
+  """PENDING | RUNNING | DONE | ERROR | SKIPPED — sync tâches SF post-import."""
+  sfSyncStatus: String
+  sfSyncMessage: String
+  sfSyncStartedAt: DateTime
+  sfSyncFinishedAt: DateTime
+  sfTasksCreated: Int
+  sfTasksUpdated: Int
+  sfTasksSkipped: Int
+}
+
+type RecoJobEdge {
+  cursor: String!
+  node: RecoJob!
+}
+
+type RecoJobConnection {
+  edges: [RecoJobEdge!]!
+  pageInfo: PageInfo!
+}
+
+type SfTask {
+  id: ID!
+  sfTaskId: ID!
+  sfTaskUrl: String
+  status: String!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  exhibitor: Exhibitor!
+  salesperson: Salesperson
+  lastProductScoreGenerationId: ID!
+  """Date de la dernière génération de scores reflétée sur la tâche."""
+  lastProductScoreGenerationAt: DateTime!
+}
+
+type SfTaskEdge {
+  cursor: String!
+  node: SfTask!
+}
+
+type SfTaskConnection {
+  edges: [SfTaskEdge!]!
+  pageInfo: PageInfo!
+}
+
+# --- Multi-tenant : sessions salon × année ---
+
+type ExpoSession {
+  id: ID!
+  dataLakeSessionLabel: String!
+  codeAnalytique: String!
+  salonName: String!
+  year: Int!
+  displayName: String!
+  isActive: Boolean!
+  previousSessionId: ID
+  """Secteur / marché du salon, injecté dans les prompts via {salon.secteur}."""
+  sector: String
+  """Brief 2 — presse pro ciblée pour la recherche d'actualités (allowlist par salon)."""
+  newsSearchDomains: [String!]!
+  """Brief 2 — fenêtre de fraîcheur des articles, en jours."""
+  newsMaxAgeDays: Int!
+  """Brief 2 — nombre maximum d'actualités retenues par brief."""
+  newsMaxArticles: Int!
+  """Brief 2 — stopwords additionnels du salon (sectoriels), ajoutés au socle universel global."""
+  newsNameStopwords: [String!]!
+  """Brief 2 — seuil de confiance minimal du classifieur de pertinence (0–1)."""
+  newsMinConfidence: Float!
+  """Site web officiel du salon (ex. https://www.silmoparis.com) — dérive le User-Agent du bot de recherche d'actus."""
+  salonWebsiteUrl: String
+  """URL de base Calypso des dossiers exposants (chemin propre au salon). Null → lien Calypso masqué."""
+  calypsoDossierBaseUrl: String
+  """Instance Gaia/Klipso (ex. cmxpsilmo) — construit l'URL API Gaia."""
+  klipsoInstance: String
+  """GUID X-GAIA-EventId (header X-GAIA-EventId sur les appels Gaia)."""
+  gaiaEventId: String
+  """Indique si un jeton Basic Gaia est configuré pour ce salon (le secret n'est jamais renvoyé)."""
+  klipsoBasicTokenConfigured: Boolean!
+  """Palier de modèle LLM dédié au Brief 2 (override du palier global). Null → MEDIUM."""
+  newsModelTier: LlmModelTier
+  """Brief 2 — horodatage de la dernière tentative de découverte auto des sources du secteur. Non nul = déjà tenté (le bouton « relancer la découverte » devient visible)."""
+  sectorSourcesDiscoveredAt: DateTime
+  """Ce salon est-il autorisé à pousser des tâches Salesforce ? Pure permission : ne déclenche rien par elle-même, elle ouvre la synchro du prochain recalcul."""
+  sfTaskSyncEnabled: Boolean!
+  """Horodatage de la dernière bascule de l'autorisation ci-dessus."""
+  sfTaskSyncEnabledAt: DateTime
+  """E-mail de l'administrateur qui a effectué cette dernière bascule."""
+  sfTaskSyncEnabledBy: String
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+"""Ce que l'autorisation de synchro produira au prochain recalcul (compté en base)."""
+type SfTaskSyncPreview {
+  sessionId: ID!
+  enabled: Boolean!
+  """Faux en dev/CI : la synchro ne pousserait rien même autorisée."""
+  salesforceConfigured: Boolean!
+  """Exposants du dernier calcul ayant un commercial rattaché — le périmètre de la synchro."""
+  eligibleExhibitorCount: Int!
+  """Tâches qui seront CRÉÉES au prochain recalcul. C'est le chiffre à annoncer avant d'activer."""
+  tasksToCreate: Int!
+  """Tâches qui seront mises à jour (exposant ayant déjà une tâche)."""
+  tasksToUpdate: Int!
+  """Toutes les tâches connues pour ce salon, éligibles ou non."""
+  existingTaskCount: Int!
+}
+
+type SfTaskStatusCount {
+  status: String!
+  count: Int!
+}
+
+"""Inventaire réel côté Salesforce avant suppression."""
+type SfTaskDeletionPreview {
+  sessionId: ID!
+  salesforceConfigured: Boolean!
+  """SF_TASK_SYNC_DRY_RUN actif (staging) : la suppression sera simulée, rien ne partira de l'org Salesforce."""
+  dryRun: Boolean!
+  """La suppression est refusée tant que c'est vrai (le prochain recalcul recréerait tout)."""
+  syncEnabled: Boolean!
+  """Tâches connues en base pour ce salon (hors tâches simulées en dry-run)."""
+  localTaskCount: Int!
+  presentInSalesforce: Int!
+  """Connues en base mais absentes de Salesforce (déjà supprimées à la main)."""
+  alreadyAbsent: Int!
+  """Supprimables : créées par l'utilisateur d'intégration VAS."""
+  deletable: Int!
+  """Créées par quelqu'un d'autre : jamais supprimées."""
+  foreign: Int!
+  """Parmi les supprimables, celles qu'un commercial a déjà travaillées."""
+  handledBySalesRep: Int!
+  byStatus: [SfTaskStatusCount!]!
+}
+
+"""Progression d'une suppression de tâches Salesforce (état partagé, pollé par le front)."""
+type SfTaskDeletionJob {
+  id: ID!
+  sessionId: ID!
+  """RUNNING, DONE ou ERROR."""
+  status: String!
+  """Simulation : `deleted` compte ce qui AURAIT été supprimé, rien ne l'a été."""
+  dryRun: Boolean!
+  processed: Int!
+  total: Int!
+  deleted: Int!
+  """Tâches conservées : créées par un humain, ou refusées par Salesforce."""
+  skipped: Int!
+  error: String
+  startedAt: DateTime!
+  finishedAt: DateTime
+}
+
+"""Salon retiré de l'app conservant des tâches Salesforce vivantes."""
+type SessionSfTaskSummary {
+  sessionId: ID!
+  displayName: String!
+  taskCount: Int!
+}
+
+input CreateExpoSessionInput {
+  """Slug logique ; si absent, dérivé du libellé datalake."""
+  id: ID
+  dataLakeSessionLabel: String!
+  codeAnalytique: String!
+  salonName: String!
+  year: Int!
+  displayName: String!
+  isActive: Boolean
+  previousSessionId: ID
+  sector: String
+  newsSearchDomains: [String!]
+  newsMaxAgeDays: Int
+  newsMaxArticles: Int
+  newsNameStopwords: [String!]
+  newsMinConfidence: Float
+  salonWebsiteUrl: String
+  calypsoDossierBaseUrl: String
+  klipsoInstance: String
+  gaiaEventId: String
+  newsModelTier: LlmModelTier
+}
+
+input UpdateExpoSessionInput {
+  dataLakeSessionLabel: String
+  codeAnalytique: String
+  salonName: String
+  year: Int
+  displayName: String
+  isActive: Boolean
+  previousSessionId: ID
+  sector: String
+  newsSearchDomains: [String!]
+  newsMaxAgeDays: Int
+  newsMaxArticles: Int
+  newsNameStopwords: [String!]
+  newsMinConfidence: Float
+  salonWebsiteUrl: String
+  calypsoDossierBaseUrl: String
+  klipsoInstance: String
+  gaiaEventId: String
+  """Jeton HTTP Basic Gaia (base64 login:password). Écriture seule — jamais renvoyé en lecture."""
+  klipsoBasicToken: String
+  """Login Gaia en clair. Écriture seule — le backend encode login:password en jeton Basic."""
+  klipsoBasicLogin: String
+  """Mot de passe Gaia en clair. Écriture seule — jamais renvoyé en lecture."""
+  klipsoBasicPassword: String
+  newsModelTier: LlmModelTier
+}
+
+enum SessionSetupStep {
+  RECO
+  IMPORT
+  TAXONOMY
+  GROUPS
+}
+
+enum SessionSetupStepStatus {
+  PENDING
+  SKIPPED
+  RUNNING
+  COMPLETED
+  FAILED
+}
+
+type SessionSetupStatus {
+  recommender: Boolean!
+  taxonomy: Boolean!
+  groups: Boolean!
+}
+
+type SessionSetupStepResult {
+  step: SessionSetupStep!
+  status: SessionSetupStepStatus!
+  message: String
+  """Progression live de l'étape (0-100), surtout pour le calcul des recommandations."""
+  percent: Float
+}
+
+"""
+État d'initialisation d'une session partagé entre tous les utilisateurs : dérivé du
+RecoJob (source de vérité serveur), donc identique quel que soit l'utilisateur qui a
+déclenché l'ajout.
+"""
+type ExpoSessionSetupState {
+  sessionId: ID!
+  displayName: String!
+  """Vrai tant que le calcul/import est en cours (job PENDING/RUNNING)."""
+  running: Boolean!
+  steps: [SessionSetupStepResult!]!
+}
+
+type DatalakeSessionOption {
+  dataLakeSessionLabel: String!
+  displayName: String!
+  salonName: String!
+  year: Int!
+  suggestedCodeAnalytique: String
+  isManaged: Boolean!
+  managedSessionId: ID
+}
+
+# --- Ticket #8 : DataLake exposant / produit ---
+
+enum BudgetTier {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum VasLineFilter {
+  ALL
+  VAS_ONLY
+  NON_VAS_ONLY
+}
+
+type ExhibitorFinancialProfile {
+  exhibitorId: ID!
+  """Fidélité lue sur la session courante dans le lake (sinon valeur par défaut)."""
+  fidelity: ExhibitorFidelity!
+  distinctSessionCount: Int!
+  """CA HT cumulé toutes sessions (décimal en chaîne)."""
+  totalRevenueHt: String!
+  budgetTierCurrentEdition: BudgetTier!
+  hasHistoricalVasPurchase: Boolean!
+  """
+  Objectif de participation déclaré par l'exposant sur la demande de participation
+  pour la session courante (colonne `[Objectif participation]` de `mvp_ai_vas_ventes`).
+  Valeur libre : `Business`, `Visibilité`, `Expérience` ou combinaisons.
+  `null` si non renseigné.
+  """
+  participationObjective: String
+}
+
+type ExhibitorSessionRollup {
+  session: String!
+  lineCount: Int!
+  revenueHt: String!
+  """CA HT VAS pour la session (lignes avec code marketing)."""
+  vasRevenueHt: String!
+  """CA HT non-VAS pour la session (lignes sans code marketing)."""
+  nonVasRevenueHt: String!
+  vasLineCount: Int!
+  nonVasLineCount: Int!
+  """Surface de stand nu (m²) achetée pour la session (codes BOS01/BOS02). null si aucun stand."""
+  standSurfaceSqm: String
+}
+
+type ExhibitorSessionRollupEdge {
+  cursor: String!
+  node: ExhibitorSessionRollup!
+}
+
+type ExhibitorSessionRollupConnection {
+  edges: [ExhibitorSessionRollupEdge!]!
+  pageInfo: PageInfo!
+}
+
+type ExhibitorLineItem {
+  productName: String!
+  """Quantité commandée (lake `[Quantité commandée]`)."""
+  orderedQuantity: Int!
+  unitPrice: String
+  orderDate: String
+  revenueHt: String!
+  isVas: Boolean!
+  marketingCode: String
+}
+
+type ExhibitorLineItemEdge {
+  cursor: String!
+  node: ExhibitorLineItem!
+}
+
+type ExhibitorLineItemConnection {
+  edges: [ExhibitorLineItemEdge!]!
+  pageInfo: PageInfo!
+}
+
+type ExhibitorNonVasEditionBlock {
+  sessionCurrent: String!
+  nonVasLineCount: Int!
+  nonVasRevenueHt: String!
+  previousSession: String
+  nonVasRevenueHtPrevious: String
+  """null si pas de N-1 ou CA précédent nul."""
+  revenueYoYRatio: Float
+}
+
+type ProductAudienceSegment {
+  budgetTier: BudgetTier!
+  fidelity: ExhibitorFidelity!
+  segmentRevenueHt: String!
+  rankInSegment: Int!
+}

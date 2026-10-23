@@ -1,0 +1,23 @@
+{
+  "title": "Connexion",
+  "description": "Compte e-mail / mot de passe ou SSO Comexposium.",
+  "ssoButton": "SSO Comexposium",
+  "ssoPending": "Redirection vers Microsoft…",
+  "ssoFailureFallback": "Connexion Microsoft impossible (vérifiez la configuration serveur).",
+  "separator": "Ou continuer avec",
+  "emailLabel": "E-mail",
+  "emailPlaceholder": "vous@exemple.com",
+  "passwordLabel": "Mot de passe",
+  "forgotPassword": "Mot de passe oublié ?",
+  "submit": "Se connecter",
+  "submitPending": "Connexion…",
+  "toastSuccess": "Connexion réussie",
+  "toastFailureFallback": "Échec de la connexion",
+  "toastNetworkError": "Erreur réseau ou serveur",
+  "legalNotice": "En continuant, vous acceptez les conditions d’utilisation et la politique de confidentialité de votre organisation.",
+  "accessDeniedTitle": "Accès refusé",
+  "accessDeniedDescription": "Votre compte n’a pas accès à cette application. Contactez un administrateur pour obtenir un accès.",
+  "accessDeniedDescriptionWithEmail": "Le compte {{email}} n’a pas accès à cette application. Contactez un administrateur pour obtenir un accès.",
+  "accessDeniedSignOut": "Se déconnecter",
+  "accessDeniedSignOutPending": "Déconnexion…"
+}

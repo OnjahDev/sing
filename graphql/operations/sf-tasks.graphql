@@ -1,0 +1,30 @@
+query SfTasks($sessionId: ID!, $first: Int, $after: String, $search: String) {
+  sfTasks(sessionId: $sessionId, first: $first, after: $after, search: $search) {
+    edges {
+      cursor
+      node {
+        id
+        sfTaskId
+        sfTaskUrl
+        status
+        createdAt
+        updatedAt
+        lastProductScoreGenerationId
+        lastProductScoreGenerationAt
+        exhibitor {
+          id
+          companyName
+          salesRepName
+        }
+        salesperson {
+          id
+          name
+        }
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}

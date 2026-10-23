@@ -1,0 +1,16 @@
+groupKey,nameFr,nameEn,productCodes,primaryProductCode,familyShort,sousFamille,sousSousFamille,descriptionFr,descriptionEn,descriptionSource,sortOrder,needsReview
+guide-de-visite,Guide de visite,Visitor guide,PUBEDIT_004;PUBEDIT_005;PUBEDIT_006;PUBEDIT_007;PUBEDIT_008;PUBEDIT_009,PUBEDIT_004,Communication et Promotion,Visibilité,Catalogues et guides,,,,0,false
+banniere-page-pre-enregistrement-visiteur,Bannière page pré-enregistrement visiteur,Banner on visitor pre-registration,PUBWEB_020,PUBWEB_020,Communication et Promotion,Business,Campagnes digitales de Display,,,,1,false
+banniere-pages-generales,BANNIERE PAGES GENERALES,GENERAL PAGE BANNER,PUBWEB_016,PUBWEB_016,Communication et Promotion,Business,Campagnes digitales de Display,,,,2,false
+campagne-emailing-votre-banniere-personnalisee-cliquable-dans-1-email-avec-lien-de-redirection,CAMPAGNE EMAILING: Votre bannière personnalisée cliquable dans 1 email ​avec lien de redirection.​,EMAILING CAMPAIGN : Your personalised clickable banner in 1 email with redirection link,PUBWEB_017,PUBWEB_017,Communication et Promotion,Visibilité,Campagnes Digitales de Contenu,,,,3,false
+droit-de-deambulation,DROIT DE DEAMBULATION,AISLE WALKING ADVERTISING RIGHTS,PUBOBJ_002,PUBOBJ_002,Communication et Promotion,Visibilité,Opération de promotion sur salon,,,,4,false
+echantillonnage,Echantillonnage,Distribution of flyers and samples,PUBOBJ_001,PUBOBJ_001,Communication et Promotion,Visibilité,Opération de promotion sur salon,,,,5,false
+kakemono-au-dessus-du-stand,Kakémono au dessus du stand,Kakemono above the stand (12m x 2m),PUBSIGNAL_001;PUBSIGNAL_002;PUBSIGNAL_003,PUBSIGNAL_001,Communication et Promotion,Business,Signalétique d'orientation intérieure,,,,6,false
+lecteur-de-badge-licence-de-lecteur-de-badge,Lecteur de badge + licence de lecteur de badge,,LENIAPP_001,LENIAPP_001,Communication et Promotion,,,,,,7,true
+licence-exhilead-lecteur-de-badge,Licence Exhilead lecteur de badge,,LENI_LEC01,LENI_LEC01,Communication et Promotion,,,,,,8,true
+outils-de-visibilite,Outils de visibilité,Visibility tools,PRODSPEC_004,PRODSPEC_004,Communication et Promotion,Visibilité,Partenaire Officiel (sur-mesure),,,,9,false
+plan-de-visite,Plan de visite,Show map : Back,PUBEDIT_010;PUBEDIT_011,PUBEDIT_010,Communication et Promotion,Business,Signalétique d'orientation intérieure,,,,10,false
+raison-sociale-en-gras-sur-guide-de-visite-catalogue-en-ligne,Raison sociale en gras (sur guide de visite + catalogue en ligne),Company name in bold type (on visitor guide and online catalog),WEBEDIT_001,WEBEDIT_001,Communication et Promotion,Business,Catalogue digital,,,,11,false
+remise-sur-outils-de-communication-sponsoring,Remise sur Outils de Communication - Sponsoring,Discount on Communication tools - Sponsoring,REMSPON_001,REMSPON_001,Communication et Promotion,Remise VAS,,,,,12,false
+remise-sur-outils-de-communication-promotion-on-line,Remise sur Outils de Communication Promotion on-line,Discount on Communication tools - Online,REMWEB_001,REMWEB_001,Communication et Promotion,Remise VAS,,,,,13,false
+soiree,Soirée,Private event on your stand until 21:00,PRODSPEC_001;PRODSPEC_003;PRODSPEC_005;PUBWEB_019,PRODSPEC_001,Communication et Promotion,Expérience,Organisation d’évènements,,,,14,false

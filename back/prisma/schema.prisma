@@ -1,0 +1,1127 @@
+// Schéma Better Auth (généré / synchronisé via `npx @better-auth/cli generate`).
+// Modèles métier salons / catalogue : préfixe de tables `expo_*` pour éviter les collisions SQL.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// --- Better Auth (tables existantes) ---
+
+model User {
+  id            String          @id
+  name          String
+  email         String
+  emailVerified Boolean         @default(false)
+  image         String?
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+  roleGrant     EmailRoleGrant?
+  salesperson   Salesperson?
+
+  @@unique([email])
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+// --- Domaine exposition / recommandation ---
+
+/// Session salon × année gérée par l'app (multi-tenant). `id` = slug logique (ex. `silmo-paris-2026`).
+model ExpoSession {
+  id                              String                           @id
+  dataLakeSessionLabel            String                           @unique @map("data_lake_session_label")
+  codeAnalytique                  String                           @map("code_analytique")
+  salonName                       String                           @map("salon_name")
+  year                            Int
+  displayName                     String                           @map("display_name")
+  /// Secteur / marché du salon, injecté dans les prompts via `{salon.secteur}` (ex. « mondial de l'optique »).
+  sector                          String?                          @map("sector")
+  isActive                        Boolean                          @default(true) @map("is_active")
+  previousSessionId               String?                          @map("previous_session_id")
+  /// Brief 2 — allowlist de presse pro ciblée pour la recherche d'actualités (par salon, éditable en /admin). Vide = passe désactivée.
+  newsSearchDomains               String[]                         @map("news_search_domains")
+  /// Brief 2 — fenêtre de fraîcheur des articles, en jours (défaut 365 pour un salon annuel).
+  newsMaxAgeDays                  Int                              @default(365) @map("news_max_age_days")
+  /// Brief 2 — nombre maximum d'actualités retenues par brief.
+  newsMaxArticles                 Int                              @default(3) @map("news_max_articles")
+  /// Brief 2 — stopwords ADDITIONNELS du salon (sectoriels), ajoutés au socle universel global (brief2-news-defaults.json). Ne peuvent pas réduire le socle.
+  newsNameStopwords               String[]                         @map("news_name_stopwords")
+  /// Brief 2 — seuil de confiance minimal du classifieur de pertinence (0–1).
+  newsMinConfidence               Float                            @default(0.5) @map("news_min_confidence")
+  /// Bloc F — site web officiel du salon (ex. https://www.silmoparis.com). Sert à dériver le User-Agent du bot de recherche d'actus Brief 2 (sinon User-Agent neutre).
+  salonWebsiteUrl                 String?                          @map("salon_website_url")
+  /// Bloc F — URL de base Calypso des dossiers exposants (chemin propre au salon, ex. …/cmxpsilmo/SILMO26/commerciaux/dossiers.htm). Null → lien Calypso masqué.
+  calypsoDossierBaseUrl           String?                          @map("calypso_dossier_base_url")
+  /// Instance Gaia/Klipso (ex. cmxpsilmo) — résolue depuis klipso.x_sites_bo_V4 via code analytique.
+  klipsoInstance                  String?                          @map("klipso_instance")
+  /// GUID X-GAIA-EventId — klipso.evenement.Id (jointure x_sites_bo_V4.x_GUIDEVT).
+  gaiaEventId                     String?                          @map("gaia_event_id")
+  /// Jeton HTTP Basic Gaia (base64 login:password) — propre au salon, jamais exposé en GraphQL.
+  klipsoBasicToken                String?                          @map("klipso_basic_token")
+  /// Devise de facturation Gaia (`DevFact`) — klipso.evenement.DevisesFact, résolue par
+  /// le même enrichissement datalake que `klipsoInstance` / `gaiaEventId`. Null → repli EUR,
+  /// comportement confirmé par LENI (ticket #50738) : Gaia facture en euros sans DevisesFact.
+  klipsoDevise                    String?                          @map("klipso_devise")
+  /// Bloc F — palier de modèle LLM dédié au Brief 2 (override du palier global). Valeurs SMALL/MEDIUM/LARGE (validées via l'enum GraphQL). Null → MEDIUM.
+  newsModelTier                   String?                          @map("news_model_tier")
+  /// Brief 2 — horodatage de la dernière tentative de découverte auto des sources sectorielles. Non nul = déjà tenté (même si rien trouvé) → pas de re-recherche auto. Nettoyer (ou bouton « relancer ») pour relancer.
+  sectorSourcesDiscoveredAt       DateTime?                        @map("sector_sources_discovered_at")
+  /// Autorisation de pousser des tâches Salesforce pour ce salon. PURE PERMISSION : la basculer
+  /// ne crée et ne supprime rien, elle ouvre seulement la synchro du PROCHAIN recalcul (cron 5h UTC,
+  /// « Recalculer », webhook moteur). Défaut `false` pour qu'ajouter ou réactiver un salon ne puisse
+  /// jamais pousser de tâches sans décision explicite — cf. incident GOURMET SELECTION 2027 (6285
+  /// tâches créées par un simple clic « Ajouter » le 28/07/2026).
+  sfTaskSyncEnabled               Boolean                          @default(false) @map("sf_task_sync_enabled")
+  /// Audit : dernière bascule du drapeau ci-dessus (activation comme désactivation).
+  sfTaskSyncEnabledAt             DateTime?                        @map("sf_task_sync_enabled_at")
+  /// Audit : e-mail de l'administrateur qui a effectué cette dernière bascule.
+  sfTaskSyncEnabledBy             String?                          @map("sf_task_sync_enabled_by")
+  previousSession                 ExpoSession?                     @relation("ExpoSessionPrev", fields: [previousSessionId], references: [id], onDelete: SetNull)
+  nextSessions                    ExpoSession[]                    @relation("ExpoSessionPrev")
+  createdAt                       DateTime                         @default(now()) @map("created_at")
+  updatedAt                       DateTime                         @updatedAt @map("updated_at")
+  exhibitors                      Exhibitor[]
+  exhibitorPrios                  ExhibitorPrio[]
+  products                        Product[]
+  productGroups                   ProductGroup[]
+  productCatalogSettings          ProductCatalogSetting[]
+  productScoreGenerations         ProductScoreGeneration[]
+  sessionCommercialObjective      SessionCommercialObjective?
+  salespersonCommercialObjectives SalespersonCommercialObjective[]
+  sfTaskSyncRuns                  SfTaskSyncRun[]
+  vasBudgetTierProductRollups     VasBudgetTierProductRollup[]
+  vasBudgetTierFidelityStats      VasBudgetTierFidelityStat[]
+  recoJobs                        RecoJob[]
+  taxonomyTerms                   TaxonomyTerm[]
+  prompts                         Prompt[]
+  llmAttachments                  LlmAttachment[]
+  klipsoBasketExports             KlipsoBasketExport[]
+  klipsoExportLock                KlipsoExportLock?
+
+  @@map("expo_session")
+}
+
+enum Industry {
+  AGRICULTURE
+  EDUCATION
+  TECH
+  HEALTH
+  OTHER
+}
+
+enum ProductType {
+  STAND
+  SPONSORSHIP
+  SERVICE
+  MEDIA
+  OTHER
+}
+
+enum OrderStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+enum RecommendationSource {
+  RULE_BASED
+  BAYESIAN
+  ML_MODEL
+}
+
+enum ExhibitorFidelity {
+  ULTRA_LOYAL
+  NEW
+  LOYAL_FORMER_EXHIBITOR
+  CHURNED
+}
+
+/// Statut VAS Salesforce (sync locale).
+enum ExhibitorSfStatus {
+  NOT_CONTACTED
+  CONTACTED_NO_RESPONSE
+  CONTACTED_NO_DECISION
+  INTEREST
+  INTENTION
+  OPTION
+  WAITLIST
+  VAS_PURCHASED
+  /// Refus de la VAS par l'exposant.
+  REFUSED
+  /// Exposant désisté.
+  WITHDRAWN
+  /// Statut Salesforce indisponible (non renseigné ou erreur de sync).
+  NA
+}
+
+/// État de prospection Salesforce (vue `[dwh].[mvp_ai_vas_prospection].[Etat de prospection]`),
+/// c.-à-d. l'avancement de l'inscription du compte au salon. Distinct de `ExhibitorSfStatus`
+/// (Statut VAS) même si les libellés des états prospect coïncident. `INSCRIT_ENREGISTRE` est le
+/// seul état « inscrit » ; les sept autres sont des états « prospect ».
+enum ProspectionState {
+  NOT_CONTACTED
+  CONTACTED_NO_RESPONSE
+  CONTACTED_NO_DECISION
+  INTEREST
+  INTENTION
+  OPTION
+  WAITLIST
+  INSCRIT_ENREGISTRE
+}
+
+enum TaxonomyDimension {
+  IMPLANTATION
+  ACTIVITY_CATEGORY
+  ACTIVITY_DOMAIN
+}
+
+/// Terme de taxonomie exposant (secteur, catégorie, domaine) — scope session.
+model TaxonomyTerm {
+  id          String            @id @default(cuid())
+  sessionId   String            @map("session_id")
+  session     ExpoSession       @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  dimension   TaxonomyDimension
+  code        String
+  labelFr     String            @map("label_fr")
+  labelEn     String            @map("label_en")
+  sortOrder   Int               @default(0) @map("sort_order")
+  isActive    Boolean           @default(true) @map("is_active")
+  source      String?
+  needsReview Boolean           @default(false) @map("needs_review")
+  createdAt   DateTime          @default(now()) @map("created_at")
+  updatedAt   DateTime          @updatedAt @map("updated_at")
+
+  @@unique([sessionId, dimension, code])
+  @@index([sessionId, dimension])
+  @@map("expo_taxonomy_term")
+}
+
+/// Rôle applicatif. Affecté par l’admin via EmailRoleGrant ; non porté par le SSO.
+enum AppRole {
+  MANAGER
+  SALES
+  ADMIN
+}
+
+/// Type de prompt LLM utilisé pour la génération du plan d’action commercial.
+enum PromptType {
+  SYSTEM
+  USER_BRIEF1
+  USER_BRIEF2
+  USER_PITCH
+  USER_MAIL
+}
+
+/// Prompt LLM persistant, éditable par un ADMIN, rattaché à une session salon. Un prompt
+/// par défaut (isDefault=true) existe pour chaque type, seedé depuis back/prompts/*.md ; il
+/// est éditable mais jamais supprimable. L’admin peut créer/éditer/supprimer d’autres prompts
+/// et choisir lequel est actif (cf. Setting `activeSystemPromptId` / `activeUserBrief1PromptId` /
+/// `activeUserBrief2PromptId` / `activeUserPitchPromptId` / `activeUserMailPromptId`).
+model Prompt {
+  id          String      @id @default(cuid())
+  sessionId   String      @map("session_id")
+  session     ExpoSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  type        PromptType
+  name        String
+  description String?
+  content     String
+  isDefault   Boolean     @default(false)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@index([sessionId, type])
+  @@map("expo_prompt")
+}
+
+/// Réglages applicatifs globaux (K/V). Clés actuelles :
+/// - `llmMode` : `"MOCK"` | `"LIVE"`
+/// - `activeSystemPromptId` : id du Prompt SYSTEM actif
+/// - `activeUserBrief1PromptId` : id du Prompt USER_BRIEF1 actif (brief 1)
+/// - `activeUserBrief2PromptId` : id du Prompt USER_BRIEF2 actif (brief 2)
+/// - `activeUserPitchPromptId` : id du Prompt USER_PITCH actif (brief 3)
+/// - `activeUserMailPromptId` : id du Prompt USER_MAIL actif (mail de relance)
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+
+  @@map("expo_setting")
+}
+
+/// Langue du contenu d'une pièce jointe LLM (alignée sur la locale de génération fr/en).
+enum LlmAttachmentLanguage {
+  FR
+  EN
+}
+
+/// Pièce jointe LLM : fichier uploadé sur l'orga Mistral (Files API, purpose=ocr) et
+/// rattaché à la feature de génération du plan commercial. Cette table est le registre
+/// d'état applicatif que l'API Mistral ne porte pas : `enabled` (envoyé ou non à l'appel
+/// LLM) + scoping projet (seuls les fichiers uploadés via l'app apparaissent). `ocrMarkdown`
+/// est un cache de la sortie OCR (rempli paresseusement au premier téléchargement).
+model LlmAttachment {
+  id            String                @id @default(cuid())
+  /// Salon propriétaire : une pièce jointe n'est visible et injectée que pour sa session.
+  sessionId     String                @map("session_id")
+  session       ExpoSession           @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  mistralFileId String                @unique
+  filename      String
+  mimetype      String?
+  bytes         Int?
+  enabled       Boolean               @default(false)
+  language      LlmAttachmentLanguage @default(FR)
+  ocrMarkdown   String?               @db.Text
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+
+  @@index([sessionId])
+  @@map("expo_llm_attachment")
+}
+
+/// Pré-affectation d’un rôle applicatif à un email (avant ou après création du User).
+/// userId est résolu à la première connexion (backfill) ; salespersonId est résolu si l’email
+/// correspond à un Salesperson existant.
+model EmailRoleGrant {
+  id            String       @id @default(cuid())
+  email         String       @unique
+  role          AppRole
+  userId        String?      @unique
+  user          User?        @relation(fields: [userId], references: [id], onDelete: SetNull)
+  salespersonId String?      @unique
+  salesperson   Salesperson? @relation(fields: [salespersonId], references: [id], onDelete: SetNull)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  @@map("expo_email_role_grant")
+}
+
+model Salesperson {
+  id                    String                           @id @default(cuid())
+  email                 String                           @unique
+  name                  String
+  userId                String?                          @unique
+  user                  User?                            @relation(fields: [userId], references: [id], onDelete: SetNull)
+  createdAt             DateTime                         @default(now())
+  updatedAt             DateTime                         @updatedAt
+  exhibitors            Exhibitor[]                      @relation("ExhibitorPrimarySalesperson")
+  secondaryExhibitors   Exhibitor[]                      @relation("ExhibitorSecondarySalesperson")
+  roleGrant             EmailRoleGrant?
+  recommendationCarts   RecommendationCart[]
+  commercialActionPlans CommercialActionPlan[]
+  salespersonObjectives SalespersonCommercialObjective[]
+  klipsoBasketExports   KlipsoBasketExport[]
+
+  @@map("expo_salesperson")
+}
+
+model Exhibitor {
+  id                       String                   @id
+  sessionId                String                   @map("session_id")
+  session                  ExpoSession              @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  /// Clé naturelle scopée session : `ID SF compte` (cible) ou GUID Klipso legacy (liste).
+  /// Le PK `id` est global (id scopé `${sessionId}:${sfAccountId}` pour les lignes neuves,
+  /// brut pour les lignes historiques) ; l'unicité métier est portée par `@@unique([sessionId, sfAccountId])`
+  /// pour qu'un même compte SF puisse coexister sur plusieurs éditions (cf. modèle Product).
+  sfAccountId              String                   @map("sf_account_id")
+  companyName              String
+  fidelity                 ExhibitorFidelity
+  salesRepEmail            String?
+  salesRepName             String?
+  salespersonId            String?
+  salesperson              Salesperson?             @relation("ExhibitorPrimarySalesperson", fields: [salespersonId], references: [id], onDelete: SetNull)
+  /// Commercial secondaire SF — même portefeuille app que le commercial principal.
+  secondarySalespersonId   String?                  @map("secondarySalespersonId")
+  secondarySalesperson     Salesperson?             @relation("ExhibitorSecondarySalesperson", fields: [secondarySalespersonId], references: [id], onDelete: SetNull)
+  /// Email propriétaire opportunité SF (owner réel) — import `exposants_cible.csv`.
+  opportunityOwnerEmail    String?                  @map("opportunity_owner_email")
+  /// Nom propriétaire opportunité SF — affichage régie / tâches SF.
+  opportunityOwnerName     String?                  @map("opportunity_owner_name")
+  /// User SF (`005…`) du propriétaire opportunité.
+  opportunityOwnerSfUserId String?                  @map("opportunity_owner_sf_user_id")
+  /// Opportunité SF (`006…`) — import `exposants_cible.csv` ; sert de `WhatId` sur la tâche VAS.
+  sfOpportunityId          String?                  @map("sf_opportunity_id")
+  /// Compte géré par régie/agent (secondaire renseigné ou owner externe).
+  managedByAgency          Boolean                  @default(false) @map("managed_by_agency")
+  /// Soft delete : compte ou contact SF marqué « à supprimer » côté datalake
+  /// (`Compte a supprimer` / `Contact a supprimer` — voir vas_recommender/extract.py).
+  /// Écrit par l'import (jamais par un vrai DELETE) pour préserver panier/tâche SF/briefs ;
+  /// repasse à `false` automatiquement si l'exposant réapparaît dans une génération suivante.
+  deleted                  Boolean                  @default(false)
+  registrationDate         DateTime?
+  implantationSectors      String[]
+  activityCategory         String?
+  activityDomain           String?
+  /// Code pays compte (ex. FR) — import `exposants_cible.csv`.
+  country                  String?
+  /// Pays affilié (prioritaire pour les prompts « pays exposant »).
+  affiliatedCountry        String?                  @map("affiliated_country")
+  /// Contact exposant (prénom) — import `exposants_cible.csv`.
+  contactFirstName         String?                  @map("contact_first_name")
+  /// Contact exposant (nom) — import `exposants_cible.csv`.
+  contactLastName          String?                  @map("contact_last_name")
+  /// Contact exposant (email) — import `exposants_cible.csv`.
+  contactEmail             String?                  @map("contact_email")
+  /// Contact exposant (fonction) — import `exposants_cible.csv`.
+  contactJobTitle          String?                  @map("contact_job_title")
+  /// UUID dossier Klipso/Calypso (V3EVT_DossierExp) — import `exposants_cible.csv` (vas_recommender).
+  calypsoDossierId         String?                  @map("calypso_dossier_id")
+  /// GUID société facturée Klipso — import datalake klipso.dossier_exp.IdSociete.
+  klipsoSocieteId          String?                  @map("klipso_societe_id")
+  /// GUID responsable participation Klipso — import datalake klipso.dossier_exp.IdContactParticipation.
+  klipsoIndividuId         String?                  @map("klipso_individu_id")
+  /// Nombre d'éditions Silmo distinctes — import `exposants_cible.csv` (vas_recommender).
+  nbEditions               Int?                     @map("nb_editions")
+  /// Statut VAS Salesforce (sync locale).
+  sfStatus                 ExhibitorSfStatus?       @map("sf_status")
+  /// État de prospection SF courant (avancement inscription salon) — import `exposants_cible.csv`
+  /// (vas_recommender). Nullable : la donnée peut être absente du lake (dégradation gracieuse).
+  prospectionState         ProspectionState?        @map("prospection_state")
+  /// Surface de stand demandée (m²) — champ SF « Surface demandée », import `exposants_cible.csv`.
+  /// Nullable : champ pas toujours exposé par SF aujourd'hui (dégradation gracieuse).
+  requestedSurfaceSqm      Decimal?                 @map("requested_surface_sqm") @db.Decimal(18, 4)
+  /// Plein texte (FR+EN via taxonomie) — alimenté à l’import, non exposé GraphQL métier.
+  searchDocument           Unsupported("tsvector")? @map("search_document")
+  createdAt                DateTime                 @default(now())
+  updatedAt                DateTime                 @updatedAt
+  productScores            ExhibitorProductScore[]
+  exhibitorPrios           ExhibitorPrio[]
+  tacheSf                  TacheSF?
+  recommendationCarts      RecommendationCart[]
+  commercialActionPlans    CommercialActionPlan[]
+  briefSets                ExhibitorBriefSet[]
+  klipsoBasketExports      KlipsoBasketExport[]
+
+  @@unique([sessionId, sfAccountId])
+  @@index([sessionId])
+  @@index([salespersonId])
+  @@index([secondarySalespersonId])
+  @@map("expo_exhibitor")
+}
+
+/// Briefs 1+2 (contexte exposant) générés indépendamment du panier, réutilisables entre plans.
+model ExhibitorBriefSet {
+  id                       String                 @id @default(cuid())
+  exhibitorId              String
+  locale                   String
+  brief1                   String
+  brief2                   String
+  sourceSystemPromptId     String
+  sourceUserBrief1PromptId String
+  sourceUserBrief2PromptId String
+  generatedAt              DateTime               @default(now())
+  updatedAt                DateTime               @updatedAt
+  exhibitor                Exhibitor              @relation(fields: [exhibitorId], references: [id], onDelete: Cascade)
+  commercialActionPlans    CommercialActionPlan[]
+
+  @@unique([exhibitorId, locale])
+  @@index([exhibitorId])
+  @@map("expo_exhibitor_brief_set")
+}
+
+/// Priorisation exposants (import CSV prio) — clé métier session + nom compte.
+model ExhibitorPrio {
+  id                     String      @id @default(cuid())
+  sessionId              String      @map("session_id")
+  session                ExpoSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  companyName            String
+  exhibitorId            String?
+  exhibitor              Exhibitor?  @relation(fields: [exhibitorId], references: [id], onDelete: SetNull)
+  /// Rang 0-based : tri décroissant `incrementVas` à l’import.
+  rank                   Int
+  caHorsVas              Decimal     @db.Decimal(18, 4)
+  caVas                  Decimal     @db.Decimal(18, 4)
+  surfaceStandNu         Decimal     @db.Decimal(18, 4)
+  surfaceStandNuPrec     Decimal     @db.Decimal(18, 4)
+  caHorsVasPrec          Decimal     @db.Decimal(18, 4)
+  caVasPrec              Decimal     @db.Decimal(18, 4)
+  anneeParticipationPrec Int?
+  potentielVas           Decimal     @db.Decimal(18, 4)
+  incrementVas           Decimal     @db.Decimal(18, 4)
+  /// Segment VAS issu de la priorisation : "acheteur_vas" | "non_acheteur_vas".
+  segmentVas             String?     @map("segment_vas")
+  /// Écart surface stand nu (édition courante − dernière participation), en m².
+  surfaceDelta           Decimal     @map("surface_delta") @db.Decimal(18, 4)
+  createdAt              DateTime    @default(now())
+  updatedAt              DateTime    @updatedAt
+
+  @@unique([sessionId, companyName])
+  @@index([sessionId, exhibitorId])
+  @@index([sessionId, surfaceDelta(sort: Desc)])
+  @@map("expo_exhibitor_prio")
+}
+
+model Client {
+  id              String           @id @default(uuid())
+  name            String
+  industry        Industry
+  size            Int?
+  country         String?
+  city            String?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  orders          Order[]
+  recommendations Recommendation[]
+
+  @@map("expo_client")
+}
+
+model Event {
+  id              String           @id @default(uuid())
+  name            String
+  slug            String           @unique
+  location        String
+  startDate       DateTime
+  endDate         DateTime
+  industry        Industry
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  orders          Order[]
+  recommendations Recommendation[]
+
+  @@map("expo_event")
+}
+
+model ProductCategory {
+  id        String            @id @default(uuid())
+  name      String
+  parentId  String?
+  parent    ProductCategory?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children  ProductCategory[] @relation("CategoryTree")
+  createdAt DateTime          @default(now())
+  products  Product[]
+
+  @@map("expo_product_category")
+}
+
+/// Pot commun d’images (partagées entre produits et groupes catalogue).
+model Image {
+  id         String         @id @default(uuid())
+  storageKey String         @unique
+  createdAt  DateTime       @default(now())
+  products   Product[]
+  groups     ProductGroup[]
+
+  @@map("expo_image")
+}
+
+/// Groupe catalogue (variantes d’une même offre, ex. kakémonos).
+model ProductGroup {
+  id                String      @id @default(uuid())
+  sessionId         String      @map("session_id")
+  session           ExpoSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  key               String
+  nameFr            String
+  nameEn            String?
+  descriptionFr     String?     @db.Text
+  descriptionEn     String?     @db.Text
+  descriptionSource String?
+  familyShort       String?
+  sousFamille       String?
+  sousSousFamille   String?
+  sortOrder         Int         @default(0)
+  isActive          Boolean     @default(true)
+  imageId           String?
+  image             Image?      @relation(fields: [imageId], references: [id], onDelete: SetNull)
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  products          Product[]
+
+  @@unique([sessionId, key])
+  @@index([sessionId])
+  @@map("expo_product_group")
+}
+
+model Product {
+  id                           String                        @id
+  sessionId                    String                        @map("session_id")
+  session                      ExpoSession                   @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  code                         String
+  /// GUID produit Klipso (`produit_id_kli`) — distinct du PK `id` (scopé
+  /// `${sessionId}:${guid}` pour les produits neufs, GUID brut pour les lignes
+  /// historiques). Envoyé à Gaia comme `IdProduit`.
+  klipsoProduitId              String?                       @map("klipso_produit_id")
+  nameFr                       String
+  nameEn                       String
+  descriptionFr                String?                       @db.Text
+  descriptionEn                String?                       @db.Text
+  familyShort                  String?
+  categoryPath                 String?
+  basePrice                    Decimal                       @db.Decimal(14, 2)
+  currency                     String                        @default("EUR")
+  type                         ProductType                   @default(OTHER)
+  isActive                     Boolean                       @default(true)
+  hiddenInBackOffice           Boolean                       @default(false)
+  stock                        Int?
+  stockDisponible              Int?
+  /// Quantité maximale commandable par ligne (Klipso `produit.QteMaxi`, arrondie à
+  /// l'entier inférieur). Null = aucune limite déclarée côté Klipso — c'est le cas de
+  /// la grande majorité des produits. Alimentée par l'enrichissement datalake, distincte
+  /// de `stockDisponible` qui reste la donnée reco/catalogue existante.
+  qteMaxi                      Int?                          @map("qte_maxi")
+  /// Date limite de commande VAS (Klipso `x_DatelimitecommandeVAS`).
+  dateLimiteCommandeVas        DateTime?                     @map("date_limite_commande_vas") @db.Date
+  /// KPI digitaux VAS, texte libre (Klipso `x_KPIdigitaux`).
+  kpiDigitaux                  String?                       @map("kpi_digitaux") @db.Text
+  /// Marge interne VAS, texte libre (Klipso `x_MargeinterneVAS`).
+  margeInterneVas              String?                       @map("marge_interne_vas") @db.Text
+  createdAt                    DateTime                      @default(now())
+  updatedAt                    DateTime                      @updatedAt
+  categoryId                   String?
+  category                     ProductCategory?              @relation(fields: [categoryId], references: [id])
+  imageId                      String?
+  image                        Image?                        @relation(fields: [imageId], references: [id], onDelete: SetNull)
+  productGroupId               String?
+  productGroup                 ProductGroup?                 @relation(fields: [productGroupId], references: [id], onDelete: SetNull)
+  orderItems                   OrderItem[]
+  recommendations              Recommendation[]
+  exhibitorScores              ExhibitorProductScore[]
+  recommendationCartItems      RecommendationCartItem[]
+  commercialActionPlanProducts CommercialActionPlanProduct[]
+  catalogSetting               ProductCatalogSetting?
+
+  @@unique([sessionId, code])
+  @@index([sessionId])
+  @@index([sessionId, klipsoProduitId])
+  @@index([categoryId])
+  @@index([imageId])
+  @@index([productGroupId])
+  @@map("expo_product")
+}
+
+/// Paramètres admin catalogue (disponibilité analyse VAS / priorités salon).
+model ProductCatalogSetting {
+  productId                   String      @id
+  sessionId                   String      @map("session_id")
+  session                     ExpoSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  availableForAnalysis        Boolean     @default(false)
+  availableForSalonPriorities Boolean     @default(false)
+  updatedAt                   DateTime    @updatedAt
+  product                     Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@map("expo_product_catalog_setting")
+}
+
+/// Objectif de CA commercial par session, paramétré côté admin.
+model SessionCommercialObjective {
+  sessionId       String      @id @map("session_id")
+  session         ExpoSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  revenueTargetHt Decimal     @db.Decimal(18, 4)
+  updatedAt       DateTime    @updatedAt
+
+  @@map("expo_session_commercial_objective")
+}
+
+/// Objectif de CA commercial par commercial et session, paramétré côté admin.
+model SalespersonCommercialObjective {
+  sessionId       String      @map("session_id")
+  session         ExpoSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  salespersonId   String
+  revenueTargetHt Decimal     @db.Decimal(18, 4)
+  updatedAt       DateTime    @updatedAt
+  salesperson     Salesperson @relation(fields: [salespersonId], references: [id], onDelete: Cascade)
+
+  @@id([sessionId, salespersonId])
+  @@index([salespersonId])
+  @@map("expo_salesperson_commercial_objective")
+}
+
+/// Panier de recommandation : un seul par couple commercial × exposant.
+model RecommendationCart {
+  id            String                   @id @default(cuid())
+  salespersonId String
+  exhibitorId   String
+  createdAt     DateTime                 @default(now())
+  updatedAt     DateTime                 @updatedAt
+  /// Produits retirés automatiquement par l'import du matin parce que Klipso les a
+  /// retirés de la vente (invisibles front + back, ticket #50) : du panier, ou d'un
+  /// brief pas encore envoyé à Klipso. Liste JSON lue par `parseWithdrawnProductsNotice`,
+  /// montrée au commercial jusqu'à ce qu'il la ferme. Null = rien à signaler.
+  withdrawnProductsNotice Json?          @map("withdrawn_products_notice")
+  salesperson   Salesperson              @relation(fields: [salespersonId], references: [id], onDelete: Cascade)
+  exhibitor     Exhibitor                @relation(fields: [exhibitorId], references: [id], onDelete: Cascade)
+  items         RecommendationCartItem[]
+  klipsoExports KlipsoBasketExport[]
+
+  @@unique([salespersonId, exhibitorId])
+  @@index([exhibitorId])
+  @@map("expo_recommendation_cart")
+}
+
+model RecommendationCartItem {
+  id        String             @id @default(cuid())
+  cartId    String
+  productId String
+  /// Quantité de ce produit dans le panier (>= 1). Saisie par le commercial.
+  quantity  Int                @default(1)
+  createdAt DateTime           @default(now())
+  cart      RecommendationCart @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product   Product            @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([cartId, productId])
+  @@map("expo_recommendation_cart_item")
+}
+
+enum KlipsoBasketExportStatus {
+  SUCCESS
+  FAILED
+  SKIPPED
+}
+
+/// Historique immuable d'un export panier VAS vers Klipso/Gaia (snapshot auto-suffisant).
+model KlipsoBasketExport {
+  id                   String                   @id @default(cuid())
+  sessionId            String?                  @map("session_id")
+  session              ExpoSession?             @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+  exhibitorId          String?                  @map("exhibitor_id")
+  exhibitor            Exhibitor?               @relation(fields: [exhibitorId], references: [id], onDelete: SetNull)
+  salespersonId        String?                  @map("salesperson_id")
+  salesperson          Salesperson?             @relation(fields: [salespersonId], references: [id], onDelete: SetNull)
+  cartId               String?                  @map("cart_id")
+  cart                 RecommendationCart?      @relation(fields: [cartId], references: [id], onDelete: SetNull)
+  commercialActionPlanId String?                @map("commercial_action_plan_id")
+  commercialActionPlan CommercialActionPlan?    @relation(fields: [commercialActionPlanId], references: [id], onDelete: SetNull)
+  status               KlipsoBasketExportStatus
+  lines                Json
+  idSocieteFact         String?                  @map("id_societe_fact")
+  idIndividu            String?                  @map("id_individu")
+  idDossierExp          String?                  @map("id_dossier_exp")
+  gaiaPanierId          String?                  @map("gaia_panier_id")
+  noPanier              String?                  @map("no_panier")
+  etat                  String?
+  simulated             Boolean                  @default(false)
+  contentHash           String                   @map("content_hash")
+  totalAmount           Decimal?                 @db.Decimal(18, 4) @map("total_amount")
+  currency              String?
+  requestPayload        Json?                    @map("request_payload")
+  responsePayload       Json?                    @map("response_payload")
+  errorMessage          String?                  @map("error_message")
+  exportedAt            DateTime                 @default(now()) @map("exported_at")
+  supersededByExportId  String?                  @map("superseded_by_export_id")
+
+  @@index([sessionId, exhibitorId, salespersonId, exportedAt(sort: Desc)])
+  @@index([cartId])
+  @@index([commercialActionPlanId])
+  @@index([gaiaPanierId])
+  @@map("expo_klipso_basket_export")
+}
+
+/// Verrou d'exclusion mutuelle des exports Klipso, un par salon. La ligne n'existe que
+/// pendant un export : elle sérialise les écritures vers Gaia, ce qui rend fiables le
+/// dédoublonnage par `contentHash` et le décompte des devis déjà engagés.
+model KlipsoExportLock {
+  sessionId  String      @id @map("session_id")
+  session    ExpoSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  /// Identifiant de la prise en cours : seul son détenteur peut relâcher le verrou, ce
+  /// qui empêche une requête tardive de libérer celui repris par une autre.
+  owner      String
+  /// Ce qui est en cours d'export. Sans rôle fonctionnel : sert à savoir ce qui tournait
+  /// quand on tombe sur un verrou figé.
+  holder     String?
+  acquiredAt DateTime    @default(now()) @map("acquired_at")
+  /// Péremption. Elle ne borne pas un export lent, elle rattrape un processus mort en
+  /// plein vol : sans elle, un redémarrage au mauvais moment bloquerait définitivement
+  /// tout export du salon.
+  expiresAt  DateTime    @map("expires_at")
+
+  @@map("expo_klipso_export_lock")
+}
+
+/// Plan d’action commerciale généré depuis le panier (plusieurs par couple commercial × exposant).
+model CommercialActionPlan {
+  id            String                        @id @default(cuid())
+  salespersonId String
+  exhibitorId   String
+  briefSetId    String?
+  version       Int                           @default(1)
+  /// Nom personnalisé du brief (édité par l'utilisateur). Null → libellé par défaut côté UI.
+  name          String?
+  content       Json
+  createdAt     DateTime                      @default(now())
+  updatedAt     DateTime                      @updatedAt
+  salesperson   Salesperson                   @relation(fields: [salespersonId], references: [id], onDelete: Cascade)
+  exhibitor     Exhibitor                     @relation(fields: [exhibitorId], references: [id], onDelete: Cascade)
+  briefSet      ExhibitorBriefSet?            @relation(fields: [briefSetId], references: [id], onDelete: SetNull)
+  products      CommercialActionPlanProduct[]
+  klipsoExports KlipsoBasketExport[]
+
+  @@index([exhibitorId, salespersonId, createdAt(sort: Desc)])
+  @@index([briefSetId])
+  @@map("expo_commercial_action_plan")
+}
+
+model CommercialActionPlanProduct {
+  id        String               @id @default(cuid())
+  planId    String
+  productId String
+  nameFr    String
+  nameEn    String
+  /// Quantité figée au moment de la génération du brief (>= 1), reprise du panier.
+  quantity  Int                  @default(1)
+  plan      CommercialActionPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  product   Product              @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([planId])
+  @@map("expo_commercial_action_plan_product")
+}
+
+/// Vague d’import des scores produit×exposant (historisation pour comparaison / tâches SF).
+model ProductScoreGeneration {
+  id                  String                  @id @default(cuid())
+  createdAt           DateTime                @default(now())
+  sessionId           String                  @map("session_id")
+  session             ExpoSession             @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  recommendationCount Int
+  exhibitorCount      Int
+  scores              ExhibitorProductScore[]
+  tachesAsFirst       TacheSF[]               @relation("TacheSFFirstGeneration")
+  tachesAsLast        TacheSF[]               @relation("TacheSFLastGeneration")
+  recoJobs            RecoJob[]
+
+  @@index([sessionId])
+  @@index([createdAt(sort: Desc)])
+  @@map("expo_product_score_generation")
+}
+
+/// Job de recalcul des recommandations (orchestration moteur reco externe).
+model RecoJob {
+  id                       String                  @id @default(cuid())
+  sessionId                String                  @map("session_id")
+  session                  ExpoSession             @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  engineJobId              String?
+  status                   String                  @default("PENDING")
+  triggeredBy              String
+  triggeredByUserId        String?
+  phase                    String?
+  percent                  Int                     @default(0)
+  message                  String?
+  error                    String?
+  recommendationsPath      String?
+  priorisationPath         String?
+  productScoreGenerationId String?
+  exhibitorCount           Int?
+  recommendationCount      Int?
+  sfSyncStatus             String?
+  sfSyncMessage            String?
+  sfSyncStartedAt          DateTime?
+  sfSyncFinishedAt         DateTime?
+  sfTasksCreated           Int?
+  sfTasksUpdated           Int?
+  sfTasksSkipped           Int?
+  createdAt                DateTime                @default(now())
+  startedAt                DateTime?
+  finishedAt               DateTime?
+  importedAt               DateTime?
+  updatedAt                DateTime                @updatedAt
+  productScoreGeneration   ProductScoreGeneration? @relation(fields: [productScoreGenerationId], references: [id], onDelete: SetNull)
+
+  @@index([sessionId])
+  @@index([status])
+  @@index([createdAt(sort: Desc)])
+  @@map("expo_reco_job")
+}
+
+/// Score de recommandation produit par exposant (import recommendations CSV).
+model ExhibitorProductScore {
+  productScoreGenerationId String
+  exhibitorId              String
+  productId                String
+  score                    Float
+  /// Code article catalogue SILMO (colonne CSV « Code »).
+  productCode              String
+  codeMarketingEnriched    String
+  frequency                Float?
+  recency                  Int?
+  logic                    String
+  /// Catégorisation produit (colonne CSV `sous_famille`).
+  sousFamille              String?
+  /// Catégorisation produit (colonne CSV `sous_sous_famille`).
+  sousSousFamille          String?
+  createdAt                DateTime               @default(now())
+  updatedAt                DateTime               @updatedAt
+  productScoreGeneration   ProductScoreGeneration @relation(fields: [productScoreGenerationId], references: [id], onDelete: Cascade)
+  exhibitor                Exhibitor              @relation(fields: [exhibitorId], references: [id], onDelete: Cascade)
+  product                  Product                @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@id([productScoreGenerationId, exhibitorId, productId])
+  @@index([productScoreGenerationId, exhibitorId, score(sort: Desc), productId])
+  /// Sert la cascade `ON DELETE` de `Exhibitor` : sans index menant sur
+  /// `exhibitorId`, chaque exposant supprimé déclenche un balayage séquentiel
+  /// de toute la table (plusieurs Go en production).
+  @@index([exhibitorId])
+  @@map("expo_exhibitor_product_score")
+}
+
+/// Suivi local d’une tâche Salesforce VAS par exposant.
+model TacheSF {
+  id                            String                 @id @default(cuid())
+  exhibitorId                   String                 @unique
+  sfTaskId                      String                 @unique
+  status                        String
+  firstProductScoreGenerationId String
+  lastProductScoreGenerationId  String
+  /// Dernière valeur écrite dans Score__c (= rank + 1).
+  lastVasScore                  Int?
+  /// Dernière valeur écrite dans Potentiel_VAS__c.
+  lastVasPotentiel              Decimal?               @db.Decimal(18, 4)
+  /// Dernière valeur écrite dans CA_VAS_Y__c.
+  lastVasCaY                    Decimal?               @db.Decimal(18, 4)
+  /// Dernière valeur écrite dans CA_VAS_Y_1__c.
+  lastVasCaYMinus1              Decimal?               @db.Decimal(18, 4)
+  createdAt                     DateTime               @default(now())
+  updatedAt                     DateTime               @updatedAt
+  exhibitor                     Exhibitor              @relation(fields: [exhibitorId], references: [id], onDelete: Cascade)
+  firstProductScoreGeneration   ProductScoreGeneration @relation("TacheSFFirstGeneration", fields: [firstProductScoreGenerationId], references: [id], onDelete: Restrict)
+  lastProductScoreGeneration    ProductScoreGeneration @relation("TacheSFLastGeneration", fields: [lastProductScoreGenerationId], references: [id], onDelete: Restrict)
+
+  @@map("expo_tache_sf")
+}
+
+/// En-tête d'un run touchant les tâches Salesforce d'un salon.
+/// Couvre l'auto-sync post-recalcul (lié à un RecoJob), la CLI `task:update-sf` et la
+/// suppression manuelle depuis /manage-sessions.
+///
+/// Les runs de synchro sont écrits a posteriori (une seule ligne, déjà terminée) ; les runs
+/// de suppression sont écrits AU DÉMARRAGE puis mis à jour, car ils portent la progression
+/// lue par le front. `status` / `finishedAt` distinguent les deux cas.
+model SfTaskSyncRun {
+  id                       String              @id @default(cuid())
+  /// Origine : CRON (auto-sync nocturne), AUTO (post-import manuel), CLI (npm run task:update-sf), MANUAL (suppression depuis l'UI).
+  trigger                  String
+  /// SYNC (cycle de vie création/màj) ou DELETE (suppression des tâches d'un salon).
+  operation                String              @default("SYNC")
+  /// RUNNING, DONE ou ERROR. Les runs de synchro historiques sont tous DONE (écrits une fois terminés).
+  status                   String              @default("DONE")
+  /// RecoJob déclencheur (auto-sync) ; null pour les runs CLI. Scalaire volontaire (log découplé).
+  recoJobId                String?
+  productScoreGenerationId String?
+  sessionId                String              @map("session_id")
+  session                  ExpoSession         @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  dryRun                   Boolean             @default(false)
+  exhibitorCount           Int                 @default(0)
+  created                  Int                 @default(0)
+  updated                  Int                 @default(0)
+  unchanged                Int                 @default(0)
+  skipped                  Int                 @default(0)
+  /// Tâches réellement supprimées côté Salesforce (opération DELETE).
+  deleted                  Int                 @default(0)
+  /// Progression live d'un run DELETE : `processed` sur `total` tâches traitées.
+  processed                Int                 @default(0)
+  total                    Int                 @default(0)
+  /// Message d'erreur d'un run interrompu ou échoué.
+  error                    String?
+  /// E-mail de l'administrateur à l'origine d'un run manuel.
+  triggeredByEmail         String?             @map("triggered_by_email")
+  startedAt                DateTime            @default(now())
+  finishedAt               DateTime?
+  items                    SfTaskSyncRunItem[]
+
+  @@index([sessionId])
+  @@index([startedAt(sort: Desc)])
+  @@index([recoJobId])
+  @@index([status])
+  @@map("expo_sf_task_sync_run")
+}
+
+/// Détail par exposant d'un run de synchronisation des tâches Salesforce.
+/// Permet un rapport a posteriori (diff VAS + payload SF) sans accès à Salesforce.
+model SfTaskSyncRunItem {
+  id               String        @id @default(cuid())
+  runId            String
+  exhibitorId      String
+  companyName      String
+  /// created | updated | unchanged | skipped.
+  action           String
+  reason           String?
+  sfTaskId         String?
+  /// Email du commercial owner résolu pour la tâche.
+  ownerEmail       String?
+  /// Statut VAS (Statut_VAS__c) observé sur SF — avant ce run (= dernier statut synchronisé).
+  statutBefore     String?
+  /// Statut VAS (Statut_VAS__c) observé sur SF — après ce run (statut courant lu).
+  statutAfter      String?
+  prevGenerationId String?
+  curGenerationId  String?
+  /// Valeurs VAS avant écriture (lues sur TacheSF.lastVas*).
+  scoreBefore      Int?
+  potentielBefore  Decimal?      @db.Decimal(18, 4)
+  caYBefore        Decimal?      @db.Decimal(18, 4)
+  caYMinus1Before  Decimal?      @db.Decimal(18, 4)
+  /// Valeurs VAS après (issues de la priorisation courante).
+  scoreAfter       Int?
+  potentielAfter   Decimal?      @db.Decimal(18, 4)
+  caYAfter         Decimal?      @db.Decimal(18, 4)
+  caYMinus1After   Decimal?      @db.Decimal(18, 4)
+  /// Payload exact transmis à Salesforce (patch update ou payload création) ; null si aucun écrit.
+  sfPayload        Json?
+  durationMs       Int?
+  createdAt        DateTime      @default(now())
+  run              SfTaskSyncRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@index([runId])
+  @@index([exhibitorId])
+  @@index([companyName])
+  @@map("expo_sf_task_sync_run_item")
+}
+
+model Order {
+  id        String      @id @default(uuid())
+  status    OrderStatus @default(CONFIRMED)
+  clientId  String
+  client    Client      @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  eventId   String
+  event     Event       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  items     OrderItem[]
+
+  @@index([clientId])
+  @@index([eventId])
+  @@map("expo_order")
+}
+
+model OrderItem {
+  id                  String      @id @default(uuid())
+  orderId             String
+  order               Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId           String
+  product             Product     @relation(fields: [productId], references: [id], onDelete: Restrict)
+  quantity            Int         @default(1)
+  productNameSnapshot String
+  productTypeSnapshot ProductType
+  priceSnapshot       Decimal     @db.Decimal(14, 2)
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+
+  @@unique([orderId, productId])
+  @@index([productId])
+  @@index([orderId])
+  @@map("expo_order_item")
+}
+
+model Recommendation {
+  id                   String               @id @default(uuid())
+  clientId             String
+  client               Client               @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  productId            String
+  product              Product              @relation(fields: [productId], references: [id], onDelete: Cascade)
+  eventId              String
+  event                Event                @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  score                Float
+  rank                 Int?
+  source               RecommendationSource
+  reason               String?
+  batchId              String
+  exportedToSalesforce Boolean              @default(false)
+  exportedAt           DateTime?
+  createdAt            DateTime             @default(now())
+  updatedAt            DateTime             @updatedAt
+
+  @@unique([clientId, productId, eventId, batchId])
+  @@index([clientId])
+  @@index([eventId])
+  @@index([batchId])
+  @@map("expo_recommendation")
+}
+
+/// CA VAS par tier de budget (NTILE sur CA non-VAS), fidélité datalake et produit — import CSV `docs/analyses`.
+model VasBudgetTierProductRollup {
+  id                  String      @id @default(cuid())
+  sessionId           String      @map("session_id")
+  session             ExpoSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  budgetTier          String
+  fidelityLabel       String
+  marketingCode       String
+  productName         String      @db.Text
+  /// Identifiant produit catalogue (ex. `Identifiant` SILMO) rapatrié depuis `dim_article.tarif_id_kli` — optionnel selon l’export CSV.
+  catalogProductId    String?
+  buyerExhibitorCount Int
+  vasRevenueHt        Decimal     @db.Decimal(18, 4)
+  createdAt           DateTime    @default(now())
+
+  @@index([sessionId, budgetTier])
+  @@index([sessionId, marketingCode])
+  @@index([sessionId, catalogProductId])
+  @@map("expo_vas_budget_tier_product_rollup")
+}
+
+/// Moyennes CA par tier de budget et fidélité datalake — import CSV `docs/analyses`.
+model VasBudgetTierFidelityStat {
+  id               String      @id @default(cuid())
+  sessionId        String      @map("session_id")
+  session          ExpoSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  budgetTier       String
+  fidelityLabel    String
+  exhibitorCount   Int
+  avgTotalRevenue  Decimal     @db.Decimal(18, 4)
+  avgNonVasRevenue Decimal     @db.Decimal(18, 4)
+  avgVasRevenue    Decimal     @db.Decimal(18, 4)
+  createdAt        DateTime    @default(now())
+
+  @@unique([sessionId, budgetTier, fidelityLabel])
+  @@index([sessionId, budgetTier])
+  @@map("expo_vas_budget_tier_fidelity_stat")
+}
+
+/// Prédiction code marketing par nom de produit (sessions avant 2024) — import `data/input/prediction_codemarketing.csv`.
+model MarketingCodePrediction {
+  productName   String   @id @map("product_name")
+  marketingCode String   @map("marketing_code")
+  method        String?
+  vote          String?
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@map("marketing_code_predictions")
+}

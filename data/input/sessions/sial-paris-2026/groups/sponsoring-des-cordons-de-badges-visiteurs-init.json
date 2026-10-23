@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Offrez une visibilité maximale à votre marque en sponsorisant les cordons de badges distribués à tous les visiteurs d'un événement. Cette solution clé en main permet d’associer votre identité visuelle à un support indispensable, porté quotidiennement par les participants.",
+  "descriptionEn": "Enhance your brand’s visibility by sponsoring lanyards distributed to all event attendees. This turnkey solution ensures your visual identity is prominently displayed on an essential accessory worn daily by participants.",
+  "confidence": "high",
+  "productCodes": [
+    "PUBOBJ_011"
+  ],
+  "cachedAt": "2026-06-19T14:26:43.490Z",
+  "groupKey": "sponsoring-des-cordons-de-badges-visiteurs",
+  "nameFr": "Sponsoring des cordons de badges visiteurs",
+  "nameEn": "Lanyards Sponsoring",
+  "primaryProductCode": "PUBOBJ_011",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Visibilité",
+  "sousSousFamille": "Sponsoring et covering d'objets",
+  "sortOrder": 36,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

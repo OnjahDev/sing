@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Offrez à vos clients et prospects un accès simplifié à votre espace exposant grâce à des codes d’invitation électroniques. Ces codes, vendus par lots, permettent une diffusion flexible et ciblée pour maximiser votre visibilité.",
+  "descriptionEn": "Provide your customers and prospects with easy access to your exhibitor space using electronic invitation codes. Sold in batches, these codes enable flexible and targeted distribution to enhance your visibility.",
+  "confidence": "high",
+  "productCodes": [
+    "22EINVIT_001"
+  ],
+  "cachedAt": "2026-06-19T14:25:14.068Z",
+  "groupKey": "e-invitations-codes-par-lot-de-10",
+  "nameFr": "E-invitations codes (par lot de 10)",
+  "nameEn": "E-Invitation codes (batches of 10)",
+  "primaryProductCode": "22EINVIT_001",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Business",
+  "sousSousFamille": "Invitations",
+  "sortOrder": 13,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

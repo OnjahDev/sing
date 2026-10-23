@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Diffusez votre message auprès des visiteurs du SIAL Paris grâce à une campagne de flyers distribués dans les navettes reliant Paris et l’aéroport Roissy-Charles de Gaulle. Une visibilité optimale pendant les 5 jours de l’événement, partagée avec un maximum de 2 autres annonceurs.",
+  "descriptionEn": "Promote your brand to SIAL Paris attendees with flyers distributed in shuttles connecting Paris and Roissy-Charles de Gaulle Airport. Enjoy maximum visibility throughout the 5-day event, shared with up to 2 other advertisers.",
+  "confidence": "high",
+  "productCodes": [
+    "PUBOBJ_015"
+  ],
+  "cachedAt": "2026-06-19T14:27:33.246Z",
+  "groupKey": "1-flyer-dans-les-navettes-sial-paris",
+  "nameFr": "1 flyer dans les navettes SIAL Paris",
+  "nameEn": "1 flyer in the SIAL Paris shuttles",
+  "primaryProductCode": "PUBOBJ_015",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Visibilité",
+  "sousSousFamille": "Opération de promotion sur salon",
+  "sortOrder": 46,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

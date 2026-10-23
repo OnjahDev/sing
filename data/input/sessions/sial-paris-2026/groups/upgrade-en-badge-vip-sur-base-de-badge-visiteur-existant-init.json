@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Offrez-vous une expérience premium en transformant votre badge visiteur en badge VIP. Cette mise à niveau est idéale pour accéder à des avantages exclusifs tout en conservant votre accès initial.",
+  "descriptionEn": "Enhance your experience by upgrading your existing visitor badge to a VIP badge. This upgrade provides access to exclusive benefits while maintaining your initial entry privileges.",
+  "confidence": "high",
+  "productCodes": [
+    "EBADGE_003"
+  ],
+  "cachedAt": "2026-06-19T14:25:35.698Z",
+  "groupKey": "upgrade-en-badge-vip-sur-base-de-badge-visiteur-existant",
+  "nameFr": "Upgrade en Badge VIP (sur base de badge visiteur existant)",
+  "nameEn": "Upgrade to VIP Badge (based on existing visitor badge)",
+  "primaryProductCode": "EBADGE_003",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Expérience",
+  "sousSousFamille": "Accès et services privilégiés",
+  "sortOrder": 22,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

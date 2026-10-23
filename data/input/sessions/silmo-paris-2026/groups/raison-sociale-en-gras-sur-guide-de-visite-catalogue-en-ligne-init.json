@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Valorisez la visibilité de votre entreprise auprès des visiteurs en optant pour une mise en avant de votre raison sociale en caractères gras sur l'ensemble des supports du salon, incluant le guide de visite et le catalogue en ligne. Une solution idéale pour renforcer votre présence et capter l'attention des participants.",
+  "descriptionEn": "Enhance your company's visibility among visitors by highlighting your business name in bold across all event materials, including the visitor guide and online catalog. A strategic choice to strengthen your presence and attract attendees' attention.",
+  "confidence": "high",
+  "productCodes": [
+    "WEBEDIT_001"
+  ],
+  "cachedAt": "2026-06-15T14:28:01.510Z",
+  "groupKey": "raison-sociale-en-gras-sur-guide-de-visite-catalogue-en-ligne",
+  "nameFr": "Raison sociale en gras (sur guide de visite + catalogue en ligne)",
+  "nameEn": "Company name in bold type (on visitor guide and online catalog)",
+  "primaryProductCode": "WEBEDIT_001",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Business",
+  "sousSousFamille": "Catalogue digital",
+  "sortOrder": 12,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

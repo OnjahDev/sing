@@ -1,0 +1,23 @@
+{
+  "brand": {
+    "title": "Comexposium"
+  },
+  "nav": {
+    "cockpit": "Cockpit",
+    "myAccounts": "Comptes",
+    "vas": "VAS",
+    "salespeople": "Équipe commerciale",
+    "admin": "Admin"
+  },
+  "a11y": {
+    "expandNav": "Déplier",
+    "moreOptions": "Plus d’options"
+  },
+  "sessionSwitcher": {
+    "label": "Session",
+    "managedSessions": "Sessions gérées",
+    "manageSessions": "Gérer les sessions",
+    "empty": "Aucune session active",
+    "loading": "Chargement…"
+  }
+}

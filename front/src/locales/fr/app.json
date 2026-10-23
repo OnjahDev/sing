@@ -1,0 +1,13 @@
+{
+  "breadcrumb": {
+    "application": "Application",
+    "cockpit": "Cockpit",
+    "admin": "Admin",
+    "vasCatalog": "VAS",
+    "myAccounts": "Comptes",
+    "salespeopleCatalog": "Équipe commerciale"
+  },
+  "salesHome": {
+    "noSalespersonLinked": "Aucun commercial n’est associé à votre compte. Contactez un administrateur."
+  }
+}

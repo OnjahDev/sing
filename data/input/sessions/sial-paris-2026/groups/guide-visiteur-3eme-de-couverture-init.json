@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Renforcez la visibilité de votre marque grâce à une insertion stratégique dans le guide visiteur officiel du salon. Cette offre met en avant votre entreprise sur un emplacement premium, consulté par l’ensemble des participants pour une exposition maximale.",
+  "descriptionEn": "Enhance your brand's visibility with a strategic placement in the official visitors' guide of the event. This offer highlights your company in a premium location, ensuring maximum exposure to all attendees.",
+  "confidence": "high",
+  "productCodes": [
+    "PRODSPEC_051"
+  ],
+  "cachedAt": "2026-06-19T14:27:09.695Z",
+  "groupKey": "guide-visiteur-3eme-de-couverture",
+  "nameFr": "Guide visiteur : 3ème de couverture",
+  "nameEn": "Visitors Guide : Full Page inside backpage",
+  "primaryProductCode": "PRODSPEC_051",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Visibilité",
+  "sousSousFamille": "Catalogues et guides",
+  "sortOrder": 40,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

@@ -1,0 +1,13 @@
+budget_tier,Fidélité,nb_exposants,ca_total_moyen,ca_non_vas_moyen,ca_vas_moyen
+low_budg,Abandonniste,3,5417,5417,0
+low_budg,Fidèle (Ancien Exposant),21,4728.047619,4708.047619,20
+low_budg,Nouveau,34,5096.323529,5039.558823,56.764705
+low_budg,Ultra fidèle,95,5988.852631,5938.852631,50
+medium_budg,Abandonniste,1,9521,9451,70
+medium_budg,Fidèle (Ancien Exposant),22,10739.863636,10720.772727,19.090909
+medium_budg,Nouveau,10,10356,10258,98
+medium_budg,Ultra fidèle,120,11475.058666,11435.808666,39.25
+high_budg,Abandonniste,2,49890,49890,0
+high_budg,Fidèle (Ancien Exposant),12,35764.833333,35764.833333,0
+high_budg,Nouveau,4,24268.75,24268.75,0
+high_budg,Ultra fidèle,135,43809.220444,43455.961185,353.259259

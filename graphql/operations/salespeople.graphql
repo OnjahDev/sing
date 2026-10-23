@@ -1,0 +1,95 @@
+query SessionSecondarySalespeople($sessionId: ID!) {
+  sessionSecondarySalespeople(sessionId: $sessionId) {
+    id
+    email
+    name
+    assignedExhibitorCount
+    isComexposium
+  }
+}
+
+query VasSalespeople($first: Int, $after: String, $search: String) {
+  salespeople(first: $first, after: $after, search: $search) {
+    edges {
+      cursor
+      node {
+        id
+        email
+        name
+        assignedExhibitorCount
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+
+query VasSalesperson($id: ID!) {
+  salesperson(id: $id) {
+    id
+    email
+    name
+    assignedExhibitorCount
+  }
+}
+
+query SalespersonExhibitors(
+  $sessionId: ID!
+  $salespersonId: ID!
+  $first: Int
+  $after: String
+  $search: String
+  $sort: ExhibitorPrioritizedSortInput
+  $filter: ExhibitorPrioritizedFilter
+) {
+  salespersonExhibitors(
+    sessionId: $sessionId
+    salespersonId: $salespersonId
+    first: $first
+    after: $after
+    search: $search
+    sort: $sort
+    filter: $filter
+  ) {
+    maxScore
+    edges {
+      cursor
+      rank
+      score
+      exhibitor {
+        id
+        companyName
+        fidelity
+        nbEditions
+        salesRepEmail
+        salesRepName
+        registrationDate
+        implantationSectors
+        activityCategory
+        activityDomain
+        country
+        affiliatedCountry
+        sfStatus
+        prospectionState
+        requestedSurfaceSqm
+        prioRank
+        caHorsVas
+        caVas
+        surfaceStandNu
+        surfaceStandNuPrec
+        surfaceDelta
+        caHorsVasPrec
+        caVasPrec
+        anneeParticipationPrec
+        potentielVas
+        incrementVas
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}

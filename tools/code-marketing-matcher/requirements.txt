@@ -1,0 +1,7 @@
+pandas>=2.0
+requests>=2.31
+python-dotenv>=1.0
+openpyxl>=3.1
+rapidfuzz>=3.0
+# pyodbc n'est requis que pour --datalake (pas nécessaire avec --input)
+pyodbc>=5.0 ; sys_platform != "emscripten"

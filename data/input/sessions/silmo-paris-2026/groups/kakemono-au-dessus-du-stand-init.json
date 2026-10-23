@@ -1,0 +1,21 @@
+{
+  "descriptionFr": "Optimisez la visibilité de votre stand en salon avec un kakémono suspendu en hauteur, mettant en avant votre logo et le nom de votre entreprise ou marque. Cette signalétique aérienne, réservée aux espaces d'exposition de 96 m² et plus, attire l'attention des visiteurs depuis tous les angles.",
+  "descriptionEn": "Enhance your booth's visibility at trade shows with a high-hanging kakemono, prominently displaying your logo and company or brand name. This overhead signage, available for exhibition spaces of 96 sqm or larger, ensures maximum exposure from all directions.",
+  "confidence": "high",
+  "productCodes": [
+    "PUBSIGNAL_001",
+    "PUBSIGNAL_002",
+    "PUBSIGNAL_003"
+  ],
+  "cachedAt": "2026-06-15T14:27:42.150Z",
+  "groupKey": "kakemono-au-dessus-du-stand",
+  "nameFr": "Kakémono au dessus du stand",
+  "nameEn": "Kakemono above the stand (12m x 2m)",
+  "primaryProductCode": "PUBSIGNAL_001",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Business",
+  "sousSousFamille": "Signalétique d'orientation intérieure",
+  "sortOrder": 7,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

@@ -1,0 +1,11 @@
+Colonne	Définition
+Compte	Nom de l'exposant
+ca_hors_vas	CA commandé HT sur SILMO 2026, hors produits VAS (= stand nu + autres)
+ca_vas	CA VAS déjà acheté sur SILMO 2026
+surface_stand_nu	Surface du stand nu commandée sur SILMO 2026 (en m², code BOS01)
+surface_stand_nu_prec	Surface du stand nu lors de la dernière participation historique (hors 2026)
+ca_hors_vas_prec	CA hors VAS lors de la dernière participation historique
+ca_vas_prec	CA VAS lors de la dernière participation historique
+annee_participation_prec	Année de cette dernière participation
+potentiel_vas	Potentiel VAS estimé = max(médiane, historique ajusté, actuel)
+increment_vas	Marge de progression = potentiel_vas − ca_vas

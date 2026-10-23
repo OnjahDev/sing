@@ -1,0 +1,9 @@
+{
+  "descriptionFr": "Ce groupe d'offres permet aux entreprises de promouvoir leur marque et leurs produits directement auprès du public dans les allées des halls d'exposition. L'accès est réservé à un nombre limité de collaborateurs, sans autorisation de distribution de documents ou d'échantillons.",
+  "descriptionEn": "This group of offers enables companies to promote their brand and products directly to the public in exhibition hall aisles. Access is limited to a small number of staff members, with no distribution of documents or samples permitted.",
+  "confidence": "high",
+  "productCodes": [
+    "PUBOBJ_002"
+  ],
+  "cachedAt": "seed-from-enriched-csv"
+}

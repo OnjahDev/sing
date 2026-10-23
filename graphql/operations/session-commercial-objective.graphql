@@ -1,0 +1,25 @@
+query SessionCommercialObjective($sessionId: ID!) {
+  sessionCommercialObjective(sessionId: $sessionId) {
+    sessionId
+    session
+    revenueTargetHt
+    currency
+    updatedAt
+  }
+}
+
+mutation UpsertSessionCommercialObjective(
+  $sessionId: ID!
+  $revenueTargetHt: String!
+) {
+  upsertSessionCommercialObjective(
+    sessionId: $sessionId
+    revenueTargetHt: $revenueTargetHt
+  ) {
+    sessionId
+    session
+    revenueTargetHt
+    currency
+    updatedAt
+  }
+}

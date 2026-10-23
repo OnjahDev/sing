@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Profitez d'une remise sur une sélection d'outils de communication en ligne pour renforcer votre visibilité et promouvoir vos offres de manière ciblée. Idéal pour optimiser vos campagnes digitales tout en maîtrisant votre budget.",
+  "descriptionEn": "Benefit from a discount on a range of online communication tools to enhance your visibility and promote your offers in a targeted way. Perfect for optimizing your digital campaigns while controlling costs.",
+  "confidence": "high",
+  "productCodes": [
+    "REMWEB_001"
+  ],
+  "cachedAt": "2026-06-15T14:28:09.245Z",
+  "groupKey": "remise-sur-outils-de-communication-promotion-on-line",
+  "nameFr": "Remise sur Outils de Communication Promotion on-line",
+  "nameEn": "Discount on Communication tools - Online",
+  "primaryProductCode": "REMWEB_001",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Remise VAS",
+  "sousSousFamille": "",
+  "sortOrder": 14,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

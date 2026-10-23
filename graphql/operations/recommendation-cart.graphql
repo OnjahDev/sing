@@ -1,0 +1,152 @@
+query RecommendationCart($sessionId: ID!, $exhibitorId: ID!) {
+  recommendationCart(sessionId: $sessionId, exhibitorId: $exhibitorId) {
+    id
+    salespersonId
+    exhibitorId
+    updatedAt
+    klipsoExportState
+    withdrawnProducts {
+      productId
+      code
+      nameFr
+      nameEn
+      quantity
+      removedFromCart
+      removedFromBriefCount
+      removedAt
+    }
+    lastKlipsoExport {
+      id
+      gaiaPanierId
+      noPanier
+      etat
+      simulated
+      exportedAt
+      totalAmount
+      currency
+    }
+    items {
+      id
+      quantity
+      product {
+        id
+        code
+        nameFr
+        nameEn
+        descriptionFr
+        descriptionEn
+        basePrice
+        currency
+        type
+        stockDisponible
+        qteMaxi
+      }
+    }
+  }
+}
+
+mutation SetRecommendationCart($sessionId: ID!, $exhibitorId: ID!, $items: [CartItemInput!]!) {
+  setRecommendationCart(sessionId: $sessionId, exhibitorId: $exhibitorId, items: $items) {
+    id
+    updatedAt
+    klipsoExportState
+    lastKlipsoExport {
+      id
+      gaiaPanierId
+      noPanier
+      etat
+      simulated
+      exportedAt
+      totalAmount
+      currency
+    }
+    items {
+      id
+      quantity
+      product {
+        id
+        code
+        nameFr
+        nameEn
+        descriptionFr
+        descriptionEn
+        basePrice
+        currency
+        type
+        stockDisponible
+        qteMaxi
+      }
+    }
+  }
+}
+
+mutation ExportRecommendationCartToKlipso(
+  $sessionId: ID!
+  $exhibitorId: ID!
+  $simulate: Boolean
+  $exportStrategy: KlipsoBasketExportStrategy
+) {
+  exportRecommendationCartToKlipso(
+    sessionId: $sessionId
+    exhibitorId: $exhibitorId
+    simulate: $simulate
+    exportStrategy: $exportStrategy
+  ) {
+    skipped
+    message
+    export {
+      id
+      gaiaPanierId
+      noPanier
+      etat
+      simulated
+      exportedAt
+      totalAmount
+      currency
+      klipsoUrl
+      lines {
+        productId
+        code
+        name
+        basePrice
+        currency
+      }
+    }
+  }
+}
+
+query KlipsoBasketExports($sessionId: ID!, $exhibitorId: ID!) {
+  klipsoBasketExports(sessionId: $sessionId, exhibitorId: $exhibitorId) {
+    id
+    gaiaPanierId
+    noPanier
+    etat
+    simulated
+    exportedAt
+    salespersonName
+    totalAmount
+    currency
+    klipsoUrl
+    linkedBrief {
+      id
+      name
+      createdAt
+    }
+    lines {
+      productId
+      code
+      name
+      basePrice
+      currency
+    }
+  }
+}
+
+mutation DismissRecommendationCartWithdrawnProducts($sessionId: ID!, $exhibitorId: ID!) {
+  dismissRecommendationCartWithdrawnProducts(sessionId: $sessionId, exhibitorId: $exhibitorId) {
+    id
+    withdrawnProducts {
+      productId
+    }
+  }
+}

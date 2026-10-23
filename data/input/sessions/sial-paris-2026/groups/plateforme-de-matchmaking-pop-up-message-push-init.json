@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Optimisez votre visibilité sur la plateforme de matchmaking grâce à des messages push pop-up ciblés. Cette offre permet d'attirer l'attention des participants et de les inciter à découvrir votre entreprise pendant la période de prise de rendez-vous.",
+  "descriptionEn": "Enhance your visibility on the matchmaking platform with targeted pop-up push messages. This offer helps capture participants' attention and encourages them to explore your company during the meeting request period.",
+  "confidence": "high",
+  "productCodes": [
+    "PUBWEB_062"
+  ],
+  "cachedAt": "2026-06-19T14:24:55.458Z",
+  "groupKey": "plateforme-de-matchmaking-pop-up-message-push",
+  "nameFr": "Plateforme de Matchmaking : Pop-up message push",
+  "nameEn": "Matchmaking Platform: Pop-up push message",
+  "primaryProductCode": "PUBWEB_062",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Business",
+  "sousSousFamille": "Campagnes digitales de Display",
+  "sortOrder": 7,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

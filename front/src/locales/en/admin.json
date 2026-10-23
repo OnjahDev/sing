@@ -1,0 +1,244 @@
+{
+  "eyebrow": "Administration",
+  "tabs": {
+    "settings": "Exhibitions",
+    "commercialObjectives": "Commercial objectives",
+    "scoreGenerations": "Score generations",
+    "productCatalog": "Product catalog settings",
+    "prompts": "Prompts"
+  },
+  "commercialObjectives": {
+    "title": "Commercial objectives",
+    "description": "Sets the VAS revenue target for the pilot session. Drives the cockpit progress bar.",
+    "sessionLabel": "Session",
+    "targetLabel": "{{salon}} target (excl. VAT)",
+    "save": "Save",
+    "saving": "Saving…",
+    "error": "Error: {{message}}",
+    "toasts": {
+      "saved": "Commercial objective saved",
+      "genericError": "Something went wrong"
+    },
+    "salespersonTitle": "Targets by salesperson",
+    "salespersonDescription": "Sets the VAS revenue target for each salesperson. By default, each target is €0: only salespeople with a target set appear in the cockpit.",
+    "salespersonLoading": "Loading salesperson targets…",
+    "salespersonEmpty": "No salesperson configured.",
+    "salespersonName": "Salesperson",
+    "salespersonTarget": "Target (excl. VAT)",
+    "salespersonToasts": {
+      "saved": "Salesperson target saved",
+      "genericError": "Something went wrong"
+    }
+  },
+  "prompts": {
+    "loading": "Loading prompts…",
+    "error": "Error: {{message}}",
+    "sidebarPromptsHeader": "Prompts",
+    "sidebarPlaceholdersItem": "Available placeholders",
+    "sidebarAttachmentsItem": "Attachments",
+    "toggleNav": "Show or hide prompts navigation",
+    "copy": "Copy",
+    "copied": "Copied",
+    "simulate": {
+      "button": "Simulate…",
+      "searchPlaceholder": "Search for an exhibitor…",
+      "empty": "No exhibitor found",
+      "loading": "Loading…",
+      "loadMore": "Loading…",
+      "clear": "Clear simulation",
+      "unresolved": "Not simulable for this exhibitor"
+    },
+    "sectionTitles": {
+      "SYSTEM": "System prompts",
+      "USER_BRIEF1": "User prompts — Brief 1",
+      "USER_BRIEF2": "User prompts — Brief 2",
+      "USER_PITCH": "User prompts — Pitch",
+      "USER_MAIL": "User prompts — Mail"
+    },
+    "badges": {
+      "active": "Active",
+      "default": "Default"
+    },
+    "llmMode": {
+      "title": "LLM mode",
+      "description": "Mockup: hardcoded output. LLM: model call (coming soon, falls back to mock for now).",
+      "options": {
+        "MOCK": "Mockup",
+        "LIVE": "LLM"
+      }
+    },
+    "types": {
+      "SYSTEM": "System prompt",
+      "USER_BRIEF1": "User prompt — Brief 1",
+      "USER_BRIEF2": "User prompt — Brief 2",
+      "USER_PITCH": "User prompt — Pitch",
+      "USER_MAIL": "User prompt — Mail"
+    },
+    "manageVersions": "Manage versions",
+    "actions": {
+      "new": "New prompt",
+      "edit": "Edit",
+      "cancel": "Cancel",
+      "setActive": "Set active",
+      "save": "Save",
+      "create": "Create",
+      "delete": "Delete"
+    },
+    "versions": {
+      "title": "Versions — {{slot}}",
+      "heading": "Versions",
+      "activeBadge": "Active",
+      "setActive": "Set as active",
+      "showDiff": "Compare with active",
+      "empty": "No versions"
+    },
+    "editor": {
+      "name": "Name",
+      "description": "Description",
+      "descriptionPlaceholder": "Short description (optional)",
+      "content": "Content",
+      "newTitle": {
+        "SYSTEM": "New system prompt",
+        "USER_BRIEF1": "New brief 1 prompt",
+        "USER_BRIEF2": "New brief 2 prompt",
+        "USER_PITCH": "New pitch prompt",
+        "USER_MAIL": "New mail prompt"
+      }
+    },
+    "deleteConfirm": {
+      "title": "Delete prompt?",
+      "description": "Permanently delete \"{{name}}\"? If active, the default will become active again.",
+      "cancel": "Cancel",
+      "confirm": "Delete"
+    },
+    "toasts": {
+      "saved": "Prompt saved",
+      "created": "Prompt created",
+      "deleted": "Prompt deleted",
+      "activeUpdated": "Active prompt updated",
+      "versionCreated": "New version created and set active",
+      "llmModeUpdated": "LLM mode updated",
+      "genericError": "Something went wrong",
+      "llmSettingsSaved": "LLM settings saved"
+    },
+    "placeholdersTable": {
+      "category": "Category",
+      "key": "Key",
+      "description": "Description",
+      "simulatedValue": "Simulated value"
+    },
+    "categories": {
+      "salon": "Salon",
+      "exposant": "Exhibitor",
+      "algo": "Algo",
+      "sales": "Sales",
+      "catalogue": "Catalog",
+      "sortie": "Output",
+      "briefs": "Briefs"
+    },
+    "attachments": {
+      "loading": "Loading attachments…",
+      "empty": "No attachments.",
+      "table": {
+        "name": "Name",
+        "language": "Language",
+        "attachedToLlm": "Sent to agent",
+        "attachedToLlmAria": "Send {{name}} to agent"
+      },
+      "language": {
+        "FR": "French",
+        "EN": "English",
+        "aria": "Language: {{language}}"
+      },
+      "actions": {
+        "add": "Add attachment",
+        "viewText": "View textual version",
+        "delete": "Delete",
+        "menuAria": "Actions for {{name}}"
+      },
+      "deleteConfirm": {
+        "title": "Delete attachment?",
+        "description": "Permanently delete \"{{name}}\"? The file will be removed from the platform and Mistral.",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      },
+      "ocr": {
+        "loading": "OCR in progress, this may take a while…",
+        "dialogTitle": "Textual version — {{name}}",
+        "download": "Download"
+      },
+      "toasts": {
+        "uploaded": "Attachment added",
+        "deleted": "Attachment deleted",
+        "enabledUpdated": "Attachment updated",
+        "languageUpdated": "Language updated",
+        "spreadsheetWarning": "Excel files are not OCR-compatible; extracted text may be unusable."
+      }
+    },
+    "llmSettings": {
+      "title": "LLM settings",
+      "sidebarItem": "LLM settings",
+      "description": "Model and temperatures applied to LLM calls. Global settings, applied immediately.",
+      "model": {
+        "label": "Model",
+        "tiers": {
+          "SMALL": "Small",
+          "MEDIUM": "Medium",
+          "LARGE": "Large"
+        }
+      },
+      "modelTemperature": {
+        "label": "Set the model temperature",
+        "unsetHint": "Unset: no temperature sent (model default)."
+      },
+      "searchTemperature": {
+        "label": "Web search temperature"
+      }
+    }
+  },
+  "productCatalog": {
+    "loading": "Loading catalog…",
+    "loadingMore": "Loading…",
+    "empty": "No products in the catalog.",
+    "emptySearch": "No products match your search.",
+    "error": "Error: {{message}}",
+    "colName": "Name",
+    "colCategory": "Category",
+    "sortCategory": "Sort by category",
+    "colAvailableForAnalysis": "Visible",
+    "colAvailableForSalonPriorities": "Salon priorities",
+    "colStockDisponible": "Available stock"
+  },
+  "recoJobs": {
+    "title": "Recommendations computation",
+    "subtitle": "Trigger a recompute (datalake → scores), track progress and download the produced CSVs.",
+    "trigger": "Recompute recommendations",
+    "running": "Computing…",
+    "triggered": "Computation triggered.",
+    "renderedAt": "Completed {{date}}",
+    "downloadReco": "Download recommendations.csv",
+    "downloadPrio": "Download priorisation.csv",
+    "colStatus": "Status",
+    "colTriggeredBy": "Triggered by",
+    "colCreated": "Created",
+    "colRendered": "Completed",
+    "colDownload": "Downloads",
+    "colExhibitors": "Exhibitors",
+    "colRecommendations": "Recommendations",
+    "empty": "No computations recorded.",
+    "status": {
+      "PENDING": "Pending",
+      "RUNNING": "Running",
+      "DONE": "Done",
+      "ERROR": "Error"
+    },
+    "triggeredByValue": {
+      "CRON": "Automatic",
+      "ADMIN": "Manual"
+    },
+    "steps": {
+      "sfTasks": "Salesforce task generation"
+    },
+    "sfSyncError": "SF task sync failed"
+  }
+}

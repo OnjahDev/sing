@@ -1,0 +1,12 @@
+{
+  "descriptionFr": "Valorisez votre marque ou célébrez un événement spécial en organisant une soirée ou un événement privé au sein du salon. Ces offres incluent l'accès prolongé à votre stand, la présence d'un gardien pour assurer la sécurité, le maintien des sanitaires et des navettes gratuites selon les horaires adaptés à votre événement. Une solution clé en main pour des moments d'exception, sur devis ou selon les formules disponibles.",
+  "descriptionEn": "Enhance your brand image or celebrate a special event by organizing a private evening or event at the trade show. These offers include extended access to your booth, security presence, maintained restrooms and free shuttle services according to schedules tailored to your event. A turnkey solution for exceptional moments, available on request or through predefined packages.",
+  "confidence": "high",
+  "productCodes": [
+    "PRODSPEC_001",
+    "PRODSPEC_003",
+    "PRODSPEC_005",
+    "PUBWEB_019"
+  ],
+  "cachedAt": "seed-from-enriched-csv"
+}

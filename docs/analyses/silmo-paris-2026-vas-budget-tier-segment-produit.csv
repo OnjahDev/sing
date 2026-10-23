@@ -1,0 +1,68 @@
+budget_tier,Fidélité,Code marketing,Nom du produit,catalog_product_id,nb_exposants_acheteurs,ca_vas_total_segment_produit
+high_budg,Abandonniste,BSGKK01,Kakémono (4m x 2m),5c46ab53-854b-f011-a8d8-005056ace99d,1,2800
+high_budg,Fidèle (Ancien Exposant),VOPDD01,DROIT DE DEAMBULATION,61c79b5f-854b-f011-a8d8-005056ace99d,1,1800
+high_budg,Fidèle (Ancien Exposant),EEVPR02,Soirée jusqu'à 21h,eec69b5f-854b-f011-a8d8-005056ace99d,1,1200
+high_budg,Fidèle (Ancien Exposant),BLBLC01,Lecteur de badge + licence de lecteur de,05c79b5f-854b-f011-a8d8-005056ace99d,2,530
+high_budg,Fidèle (Ancien Exposant),BCDIG01,Raison sociale en gras,d286a359-854b-f011-a8d8-005056ace99d,2,120
+high_budg,Ultra fidèle,BSGKK01,Kakémono (4m x 2m),5c46ab53-854b-f011-a8d8-005056ace99d,10,56600
+high_budg,Ultra fidèle,BSGKK01,Kakémono (8m x 2m),5c46ab53-854b-f011-a8d8-005056ace99d,7,50300
+high_budg,Ultra fidèle,EEVPR02,Soirée jusqu'à minuit,eec69b5f-854b-f011-a8d8-005056ace99d,11,28900
+high_budg,Ultra fidèle,EEVPR02,PACKAGE SOIREE – ANNIVERSAIRE,eec69b5f-854b-f011-a8d8-005056ace99d,1,24565
+high_budg,Ultra fidèle,EEVPR02,Soirée jusqu'à 21h,eec69b5f-854b-f011-a8d8-005056ace99d,14,22800
+high_budg,Ultra fidèle,BSGKK01,Kakémono (12m x 2m),5c46ab53-854b-f011-a8d8-005056ace99d,1,21500
+high_budg,Ultra fidèle,EEVPR02,Silmo Showroom : Barcelone,eec69b5f-854b-f011-a8d8-005056ace99d,11,19500
+high_budg,Ultra fidèle,VOBGV06,4ème de couverture,e9c69b5f-854b-f011-a8d8-005056ace99d,2,16500
+high_budg,Ultra fidèle,VPOSM01,Outils de visibilité ,47eec471-854b-f011-a8d8-005056ace99d,1,15000
+high_budg,Ultra fidèle,BSGPP02,Plan de visite : Dos,7aeec471-854b-f011-a8d8-005056ace99d,1,11400
+high_budg,Ultra fidèle,BSGPP04,Plan de visite: Encart intérieur,7feec471-854b-f011-a8d8-005056ace99d,3,7500
+high_budg,Ultra fidèle,EEVPR02,Silmo Showroom : Anvers,eec69b5f-854b-f011-a8d8-005056ace99d,5,7500
+high_budg,Ultra fidèle,EEVPR02,Showroom Barcelone Tarif LEOO ,eec69b5f-854b-f011-a8d8-005056ace99d,6,7200
+high_budg,Ultra fidèle,VOBGV04,2ème de couverture,9a87a359-854b-f011-a8d8-005056ace99d,1,6600
+high_budg,Ultra fidèle,VOPDD01,DROIT DE DEAMBULATION,61c79b5f-854b-f011-a8d8-005056ace99d,2,3600
+high_budg,Ultra fidèle,VOPDE01,Echantillonnage,8287a359-854b-f011-a8d8-005056ace99d,1,3300
+high_budg,Ultra fidèle,BCDIG01,Raison sociale en gras,d286a359-854b-f011-a8d8-005056ace99d,15,1930
+high_budg,Ultra fidèle,VOBGV02,1/8ème de page de publicité,9587a359-854b-f011-a8d8-005056ace99d,2,1650
+high_budg,Ultra fidèle,BLBLC01,Lecteur de badge + licence de lecteur de,05c79b5f-854b-f011-a8d8-005056ace99d,3,1590
+high_budg,Ultra fidèle,VDCEM01,Newsletter promotionnelle groupée,5eeec471-854b-f011-a8d8-005056ace99d,1,1091
+high_budg,Ultra fidèle,VMGZI01,Trends by SILMO - Page Sept 2023,677f6bc0-9e45-ef11-a8d1-005056ace99d,1,950
+high_budg,Ultra fidèle,VOBGV02,Votre publicité sur 1/8ème page quadri,9587a359-854b-f011-a8d8-005056ace99d,1,600
+high_budg,Ultra fidèle,BLBLC01,Licence Exhilead lecteur de badge,05c79b5f-854b-f011-a8d8-005056ace99d,3,480
+low_budg,Fidèle (Ancien Exposant),VOBGV02,Votre publicité sur 1/8ème page quadri,9587a359-854b-f011-a8d8-005056ace99d,1,650
+low_budg,Fidèle (Ancien Exposant),VDCEM01,Newsletter promotionnelle groupée,5eeec471-854b-f011-a8d8-005056ace99d,1,559
+low_budg,Fidèle (Ancien Exposant),BCDIG01,Raison sociale en gras,d286a359-854b-f011-a8d8-005056ace99d,2,190
+low_budg,Nouveau,VOBGV02,Votre publicité sur 1/8ème page quadri,9587a359-854b-f011-a8d8-005056ace99d,3,1050
+low_budg,Nouveau,VOBGV02,1/8ème de page de publicité,9587a359-854b-f011-a8d8-005056ace99d,1,600
+low_budg,Nouveau,BCDIG01,Raison sociale en gras,d286a359-854b-f011-a8d8-005056ace99d,4,280
+low_budg,Ultra fidèle,VOBGV02,Votre publicité sur 1/8ème page quadri,9587a359-854b-f011-a8d8-005056ace99d,10,5150
+low_budg,Ultra fidèle,VDCEM01,Newsletter promotionnelle groupée,5eeec471-854b-f011-a8d8-005056ace99d,7,4923
+low_budg,Ultra fidèle,EEVPR02,Silmo Showroom : Barcelone,eec69b5f-854b-f011-a8d8-005056ace99d,2,4500
+low_budg,Ultra fidèle,VOBGV05,3ème de couverture du guide de visite,9f87a359-854b-f011-a8d8-005056ace99d,1,4400
+low_budg,Ultra fidèle,EEVPR02,Soirée jusqu'à 21h,eec69b5f-854b-f011-a8d8-005056ace99d,1,3650
+low_budg,Ultra fidèle,BCDIG01,Raison sociale en gras,d286a359-854b-f011-a8d8-005056ace99d,21,2130
+low_budg,Ultra fidèle,VOBGV02,1/8ème de page de publicité,9587a359-854b-f011-a8d8-005056ace99d,2,1150
+low_budg,Ultra fidèle,BLBLC01,Licence Exhilead lecteur de badge,05c79b5f-854b-f011-a8d8-005056ace99d,2,320
+low_budg,Ultra fidèle,BLBLC01,Lecteur de badge + licence de lecteur de,05c79b5f-854b-f011-a8d8-005056ace99d,1,265
+medium_budg,Abandonniste,BCDIG01,Raison sociale en gras,d286a359-854b-f011-a8d8-005056ace99d,1,70
+medium_budg,Fidèle (Ancien Exposant),BLBLC01,Lecteur de badge + licence de lecteur de,05c79b5f-854b-f011-a8d8-005056ace99d,2,530
+medium_budg,Fidèle (Ancien Exposant),VOBGV02,Votre publicité sur 1/8ème page quadri,9587a359-854b-f011-a8d8-005056ace99d,1,350
+medium_budg,Fidèle (Ancien Exposant),BCDIG01,Raison sociale en gras,d286a359-854b-f011-a8d8-005056ace99d,4,250
+medium_budg,Fidèle (Ancien Exposant),BLBLC01,Licence Exhilead lecteur de badge,05c79b5f-854b-f011-a8d8-005056ace99d,1,160
+medium_budg,Nouveau,VOBGV02,Votre publicité sur 1/8ème page quadri,9587a359-854b-f011-a8d8-005056ace99d,2,700
+medium_budg,Nouveau,BCDIG01,Raison sociale en gras,d286a359-854b-f011-a8d8-005056ace99d,3,280
+medium_budg,Ultra fidèle,EEVPR02,Silmo Showroom : Barcelone,eec69b5f-854b-f011-a8d8-005056ace99d,8,13500
+medium_budg,Ultra fidèle,VDCEM01,CAMPAGNE EMAILING,5eeec471-854b-f011-a8d8-005056ace99d,2,6400
+medium_budg,Ultra fidèle,BSGKK01,Kakémono (4m x 2m),5c46ab53-854b-f011-a8d8-005056ace99d,1,5600
+medium_budg,Ultra fidèle,BSGPP04,Plan de visite: Encart intérieur,7feec471-854b-f011-a8d8-005056ace99d,2,4500
+medium_budg,Ultra fidèle,VOBGV02,1/8ème de page de publicité,9587a359-854b-f011-a8d8-005056ace99d,4,3950
+medium_budg,Ultra fidèle,VOBGV02,1/2 page de publicité,9587a359-854b-f011-a8d8-005056ace99d,2,3900
+medium_budg,Ultra fidèle,VDCEM01,Newsletter promotionnelle groupée,5eeec471-854b-f011-a8d8-005056ace99d,5,3778
+medium_budg,Ultra fidèle,EEVPR02,Showroom Barcelone Tarif LEOO ,eec69b5f-854b-f011-a8d8-005056ace99d,3,3600
+medium_budg,Ultra fidèle,EEVPR02,Silmo Showroom : Anvers,eec69b5f-854b-f011-a8d8-005056ace99d,2,3000
+medium_budg,Ultra fidèle,VOBGV02,Votre publicité sur 1/8ème page quadri,9587a359-854b-f011-a8d8-005056ace99d,5,2800
+medium_budg,Ultra fidèle,BDDWB01,BANNIERE PAGES GENERALES,6feec471-854b-f011-a8d8-005056ace99d,1,2700
+medium_budg,Ultra fidèle,BLBLC01,Lecteur de badge + licence de lecteur de,05c79b5f-854b-f011-a8d8-005056ace99d,4,2650
+medium_budg,Ultra fidèle,BCDIG01,Raison sociale en gras,d286a359-854b-f011-a8d8-005056ace99d,23,2590
+medium_budg,Ultra fidèle,BLBLC01,Licence Exhilead lecteur de badge,05c79b5f-854b-f011-a8d8-005056ace99d,4,1920
+medium_budg,Ultra fidèle,VOPDD01,DROIT DE DEAMBULATION,61c79b5f-854b-f011-a8d8-005056ace99d,1,1800
+medium_budg,Ultra fidèle,EEVPR02,Soirée jusqu'à minuit,eec69b5f-854b-f011-a8d8-005056ace99d,1,1700
+medium_budg,Ultra fidèle,EEVPR02,Soirée jusqu'à 21h,eec69b5f-854b-f011-a8d8-005056ace99d,1,1200

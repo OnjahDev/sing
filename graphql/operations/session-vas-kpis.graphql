@@ -1,0 +1,14 @@
+query SessionVasPenetration($sessionId: ID!) {
+  sessionVasPenetration(sessionId: $sessionId) {
+    session
+    penetrationRate
+  }
+}
+
+query SessionVasAverageBasket($sessionId: ID!) {
+  sessionVasAverageBasket(sessionId: $sessionId) {
+    session
+    averageBasketHt
+    currency
+  }
+}

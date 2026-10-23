@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Optez pour une visibilité stratégique dans le plan de visite officiel du salon, distribué à tous les participants. Idéal pour renforcer votre présence et guider les visiteurs vers votre stand.",
+  "descriptionEn": "Enhance your visibility with a strategic placement in the official show map, distributed to all attendees. Perfect for boosting your presence and directing visitors to your booth.",
+  "confidence": "high",
+  "productCodes": [
+    "PUBEDIT_011"
+  ],
+  "cachedAt": "2026-06-15T14:27:56.850Z",
+  "groupKey": "plan-de-visite",
+  "nameFr": "Plan de visite",
+  "nameEn": "Show map: Inside insert",
+  "primaryProductCode": "PUBEDIT_011",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Business",
+  "sousSousFamille": "Signalétique d'orientation intérieure",
+  "sortOrder": 11,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

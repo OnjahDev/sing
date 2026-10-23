@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Solutions de communication personnalisées adaptées à vos besoins spécifiques, conçues et chiffrées sur devis. Idéales pour des projets nécessitant une approche sur mesure et un accompagnement dédié.",
+  "descriptionEn": "Customized communication solutions tailored to your specific needs, designed and quoted on request. Perfect for projects requiring a bespoke approach and dedicated support.",
+  "confidence": "high",
+  "productCodes": [
+    "PRODSPEC_084"
+  ],
+  "cachedAt": "2026-06-19T14:27:35.857Z",
+  "groupKey": "outils-de-communication-sur-devis",
+  "nameFr": "Outils de communication sur devis",
+  "nameEn": "Communication tools on quotation",
+  "primaryProductCode": "PRODSPEC_084",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Visibilité",
+  "sousSousFamille": "Partenaire Officiel (sur-mesure)",
+  "sortOrder": 47,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

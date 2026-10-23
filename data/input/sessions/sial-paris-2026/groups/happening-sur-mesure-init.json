@@ -1,0 +1,23 @@
+{
+  "descriptionFr": "Offrez une expérience mémorable à vos clients ou prospects lors du salon avec des événements sur mesure. Bénéficiez d'animations, de décoration, de restauration et d'une mise en avant de votre marque pour créer un moment unique et impactant. Des options de bons d'achat sont également disponibles pour des prestations ciblées.",
+  "descriptionEn": "Create a memorable experience for your clients or prospects during the trade show with customized events. Enjoy entertainment, décor, catering, and brand showcasing to design a unique and impactful moment. Vouchers are also available for targeted services.",
+  "confidence": "medium",
+  "productCodes": [
+    "PRODSPEC_035",
+    "PRODSPEC_036",
+    "PRODSPEC_071",
+    "PRODSPEC_072",
+    "PUBWEB_049"
+  ],
+  "cachedAt": "2026-06-19T14:25:33.938Z",
+  "groupKey": "happening-sur-mesure",
+  "nameFr": "Happening sur mesure",
+  "nameEn": "Personnalized Happening",
+  "primaryProductCode": "PRODSPEC_035",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Expérience",
+  "sousSousFamille": "Organisation d’évènements",
+  "sortOrder": 21,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

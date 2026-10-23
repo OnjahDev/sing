@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+tmp_*.py
+*.checkpoint.*.jsonl
+coded_dictionary.csv
+checkpoints/

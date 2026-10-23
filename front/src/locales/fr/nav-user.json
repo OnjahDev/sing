@@ -1,0 +1,11 @@
+{
+  "fallbackUserName": "Utilisateur",
+  "language": "Langue",
+  "theme": "Thème",
+  "localeFr": "Français",
+  "localeEn": "Anglais",
+  "themeLight": "Clair",
+  "themeDark": "Sombre",
+  "themeSystem": "Système",
+  "signOut": "Déconnexion"
+}

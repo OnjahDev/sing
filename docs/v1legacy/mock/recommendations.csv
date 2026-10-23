@@ -1,0 +1,2 @@
+id,clientId,productId,eventSlug,score,rank,source,reason,batchId
+44444444-4444-4444-4444-444444444401,11111111-1111-1111-1111-111111111101,f2c69b5f-854b-f011-a8d8-005056ace99d,silmo-2026,0.91,1,RULE_BASED,Signalétique complémentaire,batch-demo-1

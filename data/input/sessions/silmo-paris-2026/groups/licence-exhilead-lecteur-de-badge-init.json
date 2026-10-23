@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Optimisez la gestion de vos visiteurs lors d'événements avec cette licence pour lecteur de badge Exhilead. Centralisez les données des participants via un scan QR code et personnalisez les informations collectées grâce à des questions adaptées. Accédez en temps réel à vos listes de visiteurs et exportez-les simplement depuis votre espace dédié.",
+  "descriptionEn": "Enhance visitor management at your events with this Exhilead badge reader licence. Streamline participant data collection through QR code scanning and customize the information gathered with tailored questions. Access your visitor lists in real time and export them effortlessly from your dedicated space.",
+  "confidence": "high",
+  "productCodes": [
+    "LENI_LEC01"
+  ],
+  "cachedAt": "2026-06-15T14:27:50.011Z",
+  "groupKey": "licence-exhilead-lecteur-de-badge",
+  "nameFr": "Licence Exhilead lecteur de badge",
+  "nameEn": "Badge reader licence",
+  "primaryProductCode": "LENI_LEC01",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "",
+  "sousSousFamille": "",
+  "sortOrder": 9,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

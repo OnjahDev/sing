@@ -1,0 +1,32 @@
+fragment ExhibitorBriefSetFields on ExhibitorBriefSet {
+  id
+  exhibitorId
+  brief1
+  brief2
+  generatedAt
+  locale
+}
+
+query ExhibitorBriefSet($sessionId: ID!, $exhibitorId: ID!) {
+  exhibitorBriefSet(sessionId: $sessionId, exhibitorId: $exhibitorId) {
+    ...ExhibitorBriefSetFields
+  }
+}
+
+mutation EnsureExhibitorBriefSet($sessionId: ID!, $exhibitorId: ID!, $force: Boolean) {
+  ensureExhibitorBriefSet(sessionId: $sessionId, exhibitorId: $exhibitorId, force: $force) {
+    ...ExhibitorBriefSetFields
+  }
+}
+
+mutation EnsureExhibitorBrief1($sessionId: ID!, $exhibitorId: ID!, $force: Boolean) {
+  ensureExhibitorBrief1(sessionId: $sessionId, exhibitorId: $exhibitorId, force: $force) {
+    ...ExhibitorBriefSetFields
+  }
+}
+
+mutation EnsureExhibitorBrief2($sessionId: ID!, $exhibitorId: ID!, $force: Boolean) {
+  ensureExhibitorBrief2(sessionId: $sessionId, exhibitorId: $exhibitorId, force: $force) {
+    ...ExhibitorBriefSetFields
+  }
+}

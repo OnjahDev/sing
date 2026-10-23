@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Offrez à votre marque une visibilité premium en sponsorisant un quart de badge événementiel, garantissant une exposition continue et stratégique auprès de tous les participants. Cette solution exclusive renforce l'impact et la mémorisation de votre identité visuelle.",
+  "descriptionEn": "Enhance your brand's visibility with exclusive sponsorship of a quarter of the event badge, ensuring continuous and strategic exposure to all attendees. This premium solution strengthens brand recognition and impact.",
+  "confidence": "high",
+  "productCodes": [
+    "CASPONSOPAR_027"
+  ],
+  "cachedAt": "2026-06-19T14:26:41.199Z",
+  "groupKey": "sponsoring-sur-quart-de-badge-exclusif",
+  "nameFr": "Sponsoring sur quart de badge exclusif",
+  "nameEn": "Exclusive Quarter Badge sponsorship",
+  "primaryProductCode": "CASPONSOPAR_027",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Visibilité",
+  "sousSousFamille": "Sponsoring et covering d'objets",
+  "sortOrder": 35,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

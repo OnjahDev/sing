@@ -1,0 +1,20 @@
+{
+  "descriptionFr": "Valorisez votre marque dans des espaces du quotidien en habillant des éléments urbains ou fonctionnels pour une visibilité naturelle et intégrée. Cette offre permet une communication discrète mais efficace, adaptée aux lieux de passage ou de détente.",
+  "descriptionEn": "Enhance your brand visibility by integrating it into everyday urban or functional elements for a seamless yet impactful presence. This solution offers discreet but effective communication, ideal for high-traffic or relaxation areas.",
+  "confidence": "low",
+  "productCodes": [
+    "PUBSIGNAL_048",
+    "PUBSIGNAL_049"
+  ],
+  "cachedAt": "2026-06-19T14:26:22.254Z",
+  "groupKey": "habillage-des-pots-de-fleurs",
+  "nameFr": "Habillage des pots de fleurs",
+  "nameEn": "Planter cubes cover flower pots",
+  "primaryProductCode": "PUBSIGNAL_048",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Visibilité",
+  "sousSousFamille": "Sponsoring et covering d'objets",
+  "sortOrder": 29,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

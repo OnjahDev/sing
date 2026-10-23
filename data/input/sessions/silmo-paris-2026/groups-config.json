@@ -1,0 +1,17 @@
+{
+  "nomGroupeMap": {
+    "BSGKK01": "Kakémono au dessus du stand",
+    "VOBGV02": "Guide de visite",
+    "VOBGV04": "Guide de visite",
+    "VOBGV05": "Guide de visite",
+    "VOBGV06": "Guide de visite",
+    "BSGPP02": "Plan de visite",
+    "BSGPP04": "Plan de visite",
+    "EEVPR02": "Evénement"
+  },
+  "horsSalonSousSousFamilles": [
+    "Campagnes Digitales de Contenu",
+    "Catalogue digital",
+    "Campagnes digitales de Display"
+  ]
+}

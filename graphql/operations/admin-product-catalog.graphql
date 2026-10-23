@@ -1,0 +1,46 @@
+query ProductCatalogAdmin($sessionId: ID!, $first: Int, $after: String, $search: String) {
+  productCatalogAdmin(sessionId: $sessionId, first: $first, after: $after, search: $search) {
+    edges {
+      cursor
+      node {
+        id
+        code
+        nameFr
+        nameEn
+        sousFamille
+        sousSousFamille
+        availableForAnalysis
+        availableForSalonPriorities
+        stockDisponible
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+
+mutation UpdateProductCatalogSetting(
+  $sessionId: ID!
+  $productId: ID!
+  $availableForAnalysis: Boolean
+  $availableForSalonPriorities: Boolean
+) {
+  updateProductCatalogSetting(
+    sessionId: $sessionId
+    productId: $productId
+    availableForAnalysis: $availableForAnalysis
+    availableForSalonPriorities: $availableForSalonPriorities
+  ) {
+    id
+    code
+    nameFr
+    nameEn
+    sousFamille
+    sousSousFamille
+    availableForAnalysis
+    availableForSalonPriorities
+    stockDisponible
+  }
+}

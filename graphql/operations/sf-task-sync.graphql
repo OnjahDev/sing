@@ -1,0 +1,70 @@
+query SfTaskSyncPreview($sessionId: ID!) {
+  sfTaskSyncPreview(sessionId: $sessionId) {
+    sessionId
+    enabled
+    salesforceConfigured
+    eligibleExhibitorCount
+    tasksToCreate
+    tasksToUpdate
+    existingTaskCount
+  }
+}
+
+query SfTaskDeletionPreview($sessionId: ID!) {
+  sfTaskDeletionPreview(sessionId: $sessionId) {
+    sessionId
+    salesforceConfigured
+    dryRun
+    syncEnabled
+    localTaskCount
+    presentInSalesforce
+    alreadyAbsent
+    deletable
+    foreign
+    handledBySalesRep
+    byStatus {
+      status
+      count
+    }
+  }
+}
+
+fragment SfTaskDeletionJobFields on SfTaskDeletionJob {
+  id
+  sessionId
+  status
+  dryRun
+  processed
+  total
+  deleted
+  skipped
+  error
+  startedAt
+  finishedAt
+}
+
+query SfTaskDeletionJobs {
+  sfTaskDeletionJobs {
+    ...SfTaskDeletionJobFields
+  }
+}
+
+query SessionsWithOrphanSfTasks {
+  sessionsWithOrphanSfTasks {
+    sessionId
+    displayName
+    taskCount
+  }
+}
+
+mutation SetSessionSfTaskSyncEnabled($sessionId: ID!, $enabled: Boolean!) {
+  setSessionSfTaskSyncEnabled(sessionId: $sessionId, enabled: $enabled) {
+    ...ExpoSessionFields
+  }
+}
+
+mutation DeleteSessionSfTasks($sessionId: ID!) {
+  deleteSessionSfTasks(sessionId: $sessionId) {
+    ...SfTaskDeletionJobFields
+  }
+}

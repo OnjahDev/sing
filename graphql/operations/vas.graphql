@@ -1,0 +1,106 @@
+fragment VasCatalogProductFields on Product {
+  id
+  code
+  nameFr
+  nameEn
+  descriptionFr
+  descriptionEn
+  basePrice
+  currency
+  type
+  stock
+  stockDisponible
+  qteMaxi
+  dateLimiteCommandeVas
+  kpiDigitaux
+  margeInterneVas
+  primaryImageUrl
+}
+
+fragment VasCatalogGroupFields on ProductGroup {
+  id
+  key
+  nameFr
+  descriptionFr
+  descriptionEn
+  familyShort
+  sousFamille
+  sousSousFamille
+  image {
+    id
+    storageKey
+    url
+  }
+  products {
+    ...VasCatalogProductFields
+  }
+}
+
+query VasCatalogTree(
+  $sessionId: ID!
+  $category: String
+  $subFamily: String
+  $subSubFamily: String
+) {
+  vasCatalogTree(
+    sessionId: $sessionId
+    category: $category
+    subFamily: $subFamily
+    subSubFamily: $subSubFamily
+  ) {
+    familyShort
+    productCount
+    groupCount
+    subFamilies {
+      name
+      productCount
+      subSubFamilies {
+        name
+        items {
+          __typename
+          ... on ProductGroup {
+            ...VasCatalogGroupFields
+          }
+          ... on Product {
+            ...VasCatalogProductFields
+          }
+        }
+      }
+    }
+  }
+}
+
+query VasProduct($sessionId: ID!, $id: ID!) {
+  product(sessionId: $sessionId, id: $id) {
+    id
+    code
+    nameFr
+    nameEn
+    descriptionFr
+    descriptionEn
+    basePrice
+    currency
+    type
+    stock
+    stockDisponible
+    qteMaxi
+    dateLimiteCommandeVas
+    kpiDigitaux
+    margeInterneVas
+    primaryImageUrl
+    image {
+      id
+      storageKey
+      url
+    }
+  }
+}
+
+query ProductAudienceSegments($sessionId: ID!, $productId: ID!) {
+  productAudienceSegments(sessionId: $sessionId, productId: $productId) {
+    budgetTier
+    fidelity
+    segmentRevenueHt
+    rankInSegment
+  }
+}

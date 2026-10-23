@@ -1,0 +1,39 @@
+query SalespersonCommercialObjectives($sessionId: ID!) {
+  salespersonCommercialObjectives(sessionId: $sessionId) {
+    sessionId
+    session
+    revenueTargetHt
+    revenueAchievedHt
+    currency
+    updatedAt
+    salesperson {
+      id
+      email
+      name
+    }
+  }
+}
+
+mutation UpsertSalespersonCommercialObjective(
+  $sessionId: ID!
+  $salespersonId: ID!
+  $revenueTargetHt: String!
+) {
+  upsertSalespersonCommercialObjective(
+    sessionId: $sessionId
+    salespersonId: $salespersonId
+    revenueTargetHt: $revenueTargetHt
+  ) {
+    sessionId
+    session
+    revenueTargetHt
+    revenueAchievedHt
+    currency
+    updatedAt
+    salesperson {
+      id
+      email
+      name
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "descriptionFr": "Ce groupe de licences permet l'accès à un lecteur de badges pour les solutions Exhilead, offrant une gestion sécurisée et centralisée des accès physiques. Les licences sont conçues pour s'adapter aux besoins des entreprises souhaitant optimiser leur contrôle d'accès.",
+  "descriptionEn": "This group of licenses provides access to an Exhilead badge reader for secure and centralized physical access management. The licenses are designed to meet the needs of companies looking to optimize their access control.",
+  "confidence": "low",
+  "productCodes": [
+    "LENI_LEC01"
+  ],
+  "cachedAt": "seed-from-enriched-csv"
+}

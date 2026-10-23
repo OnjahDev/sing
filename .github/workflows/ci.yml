@@ -1,0 +1,95 @@
+name: CI
+
+# Équivalent GitHub Actions du .gitlab-ci.yml historique (runner self-hosted
+# cxpm-vm). `lint` et `build` sont deux jobs séparés donc tournent déjà EN
+# PARALLÈLE sur des runners GitHub-hosted (plus de dépendance à la VM).
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+env:
+  # Historique suffisant pour calculer le diff vs la branche cible (MR/PR).
+  GIT_DEPTH: 100
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: ${{ env.GIT_DEPTH }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --prefer-offline
+      # Le client Prisma est requis par les règles ESLint type-aware (sinon
+      # des milliers de faux positifs "type cannot be resolved").
+      - run: npm run prisma:generate -w back
+      - name: Lint (full sur main, diff-scopé sur les PR vers dev)
+        run: |
+          set -u
+          TARGET="${GITHUB_BASE_REF:-}"
+          if [ "${GITHUB_REF_NAME:-}" = "main" ] || [ "$TARGET" = "main" ]; then
+            echo "→ Full lint (cible main / garde-fou pré-prod)"
+            npm run lint
+            exit $?
+          fi
+          BASE="${TARGET:-dev}"
+          echo "→ Lint diff-scopé vs origin/$BASE"
+          if ! git fetch -q --depth="$GIT_DEPTH" origin "$BASE"; then
+            echo "fetch origin/$BASE impossible → full lint de secours"; npm run lint; exit $?
+          fi
+          if ! CHANGED="$(git diff --name-only --diff-filter=ACMR "origin/$BASE...HEAD" 2>/dev/null)"; then
+            echo "diff indisponible (clone shallow ?) → full lint de secours"; npm run lint; exit $?
+          fi
+          # eslint se résout par workspace : on lint chaque paquet depuis SON dossier
+          # (sinon la config/tsconfig type-aware n'est pas prise en compte).
+          BACK_FILES="$(printf '%s\n' "$CHANGED" | sed -n 's#^back/##p' | grep -E '\.ts$' || true)"
+          FRONT_FILES="$(printf '%s\n' "$CHANGED" | sed -n 's#^front/##p' | grep -E '\.(ts|tsx)$' || true)"
+          rc=0
+          if [ -n "$BACK_FILES" ]; then
+            echo "Lint back :"; printf '  %s\n' $BACK_FILES
+            ( cd back && printf '%s\n' $BACK_FILES | xargs npx eslint ) || rc=$?
+          fi
+          if [ -n "$FRONT_FILES" ]; then
+            echo "Lint front :"; printf '  %s\n' $FRONT_FILES
+            ( cd front && printf '%s\n' $FRONT_FILES | xargs npx eslint ) || rc=$?
+          fi
+          if [ -z "$BACK_FILES$FRONT_FILES" ]; then
+            echo "Aucun .ts/.tsx back/front modifié vs origin/$BASE → lint sauté"
+          fi
+          exit $rc
+        continue-on-error: true
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --prefer-offline
+      - run: npm run build
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --prefer-offline
+      # Rapport complet, non bloquant : la dette résiduelle est concentrée sur
+      # l'outillage de build (graphql-codegen, chaîne Apollo Server v4) et sur
+      # des dépendances transitives non atteignables depuis l'application.
+      - name: Rapport d'audit (informatif)
+        run: npm audit || true
+      # Garde-fou bloquant : aucune vulnérabilité critique dans ce qui est
+      # réellement embarqué en production (--omit=dev exclut l'outillage), à
+      # l'exception des avis explicitement arbitrés dans le script (raison + date).
+      - name: Vulnérabilités critiques en production (bloquant)
+        run: node .github/scripts/audit-critical.mjs

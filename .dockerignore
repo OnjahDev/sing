@@ -1,0 +1,31 @@
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.prod.example
+**/coverage
+**/.nyc_output
+**/.cache
+**/*.log
+**/.DS_Store
+.git
+.gitignore
+.gitlab-ci.yml
+.idea
+.vscode
+deploy/
+# data/ est partiellement nécessaire au build : data/seed.json + data/input/sessions/
+# (seed v2 : taxonomy.json, prompts, groups) sont COPYés dans l'image back.
+# On n'exclut que les sous-dossiers volumineux / runtime-only :
+data/input/images/
+data/input/import-report-*.json
+data/recommender/
+data/local/
+review-issue-*.md
+pat
+*.pat
+*.token
+back/prisma/generated/
+front/dist
+back/dist

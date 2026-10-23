@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Renforcez la visibilité de votre marque auprès des visiteurs en intégrant votre logo sur les plans du salon. Cette offre permet une exposition stratégique dès l’entrée, optimisant l’impact de votre présence. Idéale pour les entreprises souhaitant marquer leur territoire et guider les visiteurs vers leur stand.",
+  "descriptionEn": "Enhance your brand visibility among visitors by featuring your logo on the event’s floor plans. This offer ensures strategic exposure from the moment attendees arrive, maximizing your presence. Perfect for businesses looking to stand out and direct visitors to their booth.",
+  "confidence": "high",
+  "productCodes": [
+    "PRODSPEC_053"
+  ],
+  "cachedAt": "2026-06-19T14:26:47.398Z",
+  "groupKey": "guide-visiteur-logo-sur-plan",
+  "nameFr": "Guide visiteur : Logo sur plan",
+  "nameEn": "Visitors Guide : Logo on floor plans",
+  "primaryProductCode": "PRODSPEC_053",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Visibilité",
+  "sousSousFamille": "Catalogues et guides",
+  "sortOrder": 37,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

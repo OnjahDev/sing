@@ -1,0 +1,20 @@
+{
+  "descriptionFr": "Optez pour des badges électroniques supplémentaires ou premium pour vos exposants et invités. Ces solutions offrent un accès simplifié et personnalisé au salon, avec des options adaptées à différents niveaux de prestations, incluant des services exclusifs pour les VIP.",
+  "descriptionEn": "Choose additional or premium electronic badges for your exhibitors and guests. These solutions provide streamlined and personalized access to the trade show, with options tailored to different service levels, including exclusive VIP benefits.",
+  "confidence": "high",
+  "productCodes": [
+    "EBADGE_001",
+    "EBADGE_002"
+  ],
+  "cachedAt": "2026-06-19T14:25:39.242Z",
+  "groupKey": "e-badges-exposants-vous-avez-epuise-votre-quota-de-badges-exposants-gratuits",
+  "nameFr": "E-badges exposants (Vous avez épuisé votre quota de badges exposants gratuits ?)",
+  "nameEn": "Exhibitor E-badges (You have used up your allocation of free exhibitor badges?)",
+  "primaryProductCode": "EBADGE_001",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Expérience",
+  "sousSousFamille": "Accès et services privilégiés",
+  "sortOrder": 23,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

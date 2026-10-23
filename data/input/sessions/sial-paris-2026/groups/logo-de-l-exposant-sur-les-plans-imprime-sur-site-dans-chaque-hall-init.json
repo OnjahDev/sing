@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Renforcez votre visibilité lors de l'événement en intégrant votre logo sur les plans imprimés distribués dans tous les halls. Cette offre permet de marquer durablement votre présence et d'orienter les visiteurs vers votre stand.",
+  "descriptionEn": "Enhance your visibility during the event by featuring your logo on printed floor plans available in all halls. This offer ensures lasting exposure and helps guide visitors to your booth.",
+  "confidence": "high",
+  "productCodes": [
+    "PUBSIGNAL_066"
+  ],
+  "cachedAt": "2026-06-19T14:25:28.779Z",
+  "groupKey": "logo-de-l-exposant-sur-les-plans-imprime-sur-site-dans-chaque-hall",
+  "nameFr": "Logo de l'exposant sur les plans imprimé sur site dans chaque hall",
+  "nameEn": "Exhibitor logo on floor plans printed on site in each hall",
+  "primaryProductCode": "PUBSIGNAL_066",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Business",
+  "sousSousFamille": "Signalétique d'orientation intérieure",
+  "sortOrder": 19,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

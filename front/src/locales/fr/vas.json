@@ -1,0 +1,138 @@
+{
+  "breadcrumb": {
+    "catalogRoot": "VAS",
+    "productFallback": "Produit"
+  },
+  "catalog": {
+    "searchPlaceholder": "Rechercher par nom, description ou type…",
+    "searchAria": "Rechercher dans le catalogue produit",
+    "clearSearch": "Effacer la recherche",
+    "searchPlaceholders": [
+      "Rechercher par nom, description ou type…",
+      "Essayer un mot-clé ou un code produit…",
+      "Parcourir le catalogue VAS…"
+    ],
+    "empty": "Aucun produit.",
+    "loading": "Chargement…",
+    "error": "Erreur : {{message}}",
+    "openProductDetail": "Voir la fiche produit",
+    "viewProductCta": "Voir la fiche",
+    "cartCategory": {
+      "business": "Business",
+      "visibility": "Visibilité"
+    },
+    "productTypeLabels": {
+      "STAND": "Stand",
+      "SPONSORSHIP": "Sponsoring",
+      "SERVICE": "Service",
+      "MEDIA": "Média",
+      "OTHER": "Autre"
+    },
+    "v2": {
+      "title": "Catalogue VAS",
+      "lede": "Consultez les produits du salon, regroupés par sous-famille. Chaque produit réunit ses formats, tarifs, stock, marge et date limite de commande.",
+      "totalLabel": "produits au catalogue",
+      "searchPlaceholder": "Rechercher par nom, format, code…",
+      "sortLabel": "Trier",
+      "sort": {
+        "dlc": "Urgence DLC",
+        "price-asc": "Prix ↑",
+        "price-desc": "Prix ↓",
+        "name": "Nom (A-Z)"
+      },
+      "viewGrid": "Vue produits",
+      "viewTable": "Vue tableau",
+      "subFamilyFilterLabel": "Filtrer par sous-famille",
+      "priceMin": "Prix minimum",
+      "priceMax": "Prix maximum",
+      "priceFrom": "À partir de",
+      "priceLabel": "Prix",
+      "viewFormats": "Voir les formats & tarifs",
+      "viewDetail": "Voir le détail",
+      "formatsBadge": "{{count}} format(s)",
+      "formatsTitle": "Formats disponibles ({{count}})",
+      "detailTitle": "Détail",
+      "singleFormat": "Format unique",
+      "kpiLabel": "KPI digitaux",
+      "resultCount": "{{count}} produit(s) affiché(s)",
+      "reset": "Réinitialiser les filtres",
+      "badge": {
+        "out": "Épuisé",
+        "closed": "DLC dépassée",
+        "inCart": "Dans le panier"
+      },
+      "dlc": {
+        "label": "DLC",
+        "daysLeft": "J-{{count}}",
+        "closed": "Clôturé"
+      },
+      "stock": {
+        "out": "Épuisé",
+        "available": "{{count}} dispo",
+        "unknown": "Non géré"
+      },
+      "col": {
+        "product": "Produit",
+        "subFamily": "Sous-famille",
+        "formats": "Formats",
+        "priceFrom": "À partir de",
+        "format": "Format",
+        "price": "Prix",
+        "margin": "Marge interne",
+        "stock": "Stock",
+        "dlc": "Date limite de commande",
+        "cart": "Panier"
+      },
+      "empty": {
+        "title": "Aucun produit ne correspond",
+        "description": "Essayez d'élargir vos filtres."
+      }
+    },
+    "tree": {
+      "exploreTitle": "Explorer les offres VAS",
+      "filterCategory": "Catégorie",
+      "filterSubFamily": "Sous-famille",
+      "filterSubSubFamily": "Sous-sous-famille",
+      "badgeGroup": "Groupe",
+      "badgeProduct": "Produit",
+      "priceLabel": "Prix",
+      "categoryHint": "Parcourez les offres par famille, sous-famille et format.",
+      "subFamilyCount": "{{count}} sous-famille(s)",
+      "subSubFamilyCount": "{{count}} sous-catégorie(s)",
+      "articleCount": "{{count}} article(s)",
+      "groupCount": "{{count}} groupe(s)",
+      "productCount": "{{count}} produit(s)"
+    }
+  },
+  "scoredValueBar": {
+    "ariaLabel": "Barre de score : {{score}} sur {{max}} (remplissage relatif au maximum exposant)"
+  },
+  "detail": {
+    "notFound": "Produit introuvable ou indisponible.",
+    "type": "Type",
+    "price": "Prix",
+    "code": "Code",
+    "description": "Description",
+    "orderDeadline": "Date limite de commande",
+    "internalMargin": "Marge interne",
+    "digitalKpis": "KPI digitaux",
+    "galleryHeading": "Visuels",
+    "scoring": {
+      "title": "Scoring chez l’exposant",
+      "rank": "Rang",
+      "score": "Score",
+      "relativeToExhibitorMax": "Part du maximum",
+      "maxLabel": "Max exposant : {{max}}"
+    },
+    "segments": {
+      "title": "Segments",
+      "loading": "Chargement des segments…",
+      "error": "Erreur : {{message}}",
+      "empty": "Aucun segment pour ce produit sur la session.",
+      "colBudget": "Budget",
+      "colFidelity": "Fidélité",
+      "colSegmentRevenue": "CA segment",
+      "colRank": "Rang"
+    }
+  }
+}

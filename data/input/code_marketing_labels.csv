@@ -1,0 +1,149 @@
+code_marketing,label,label_from
+BCDIG01,Catalogue digital – Mise en avant X,BCDIG01
+BCDIG02,Catalogue digital – Publicité,BCDIG02
+BCLEVER,Newsroom & Daily,BCLEVER
+BDCAE01,Enquête et étude – Achat d'une étude,BDCAE01
+BDCPE01,Enquête et étude – Participation à une enquête,BDCPE01
+BDDAP01,Display (pub payante) – Application mobile,BDDAP01
+BDDAP02,Display (pub payante) – Sponsoring podcast,BDDAP02
+BDDAP03,Display (pub payante) – Sponsoring webinar (pub),BDDAP03
+BDDEM01,Display (pub payante) – Emails/e-newsletter – Bannière dans emailing Visiteur,BDDEM01
+BDDEM02,Display (pub payante) – Emails/e-newsletter – Bannière dans emailing Exposant,BDDEM02
+BDDMT01,"Display (pub payante) – Plateforme Matchmaking – Mise en avant dans "" exposants incontournables""",BDDMT01
+BDDMT02,Display (pub payante) – Plateforme Matchmaking – Logo sur visuel de haut de page,BDDMT02
+BDDMT03,Display (pub payante) – Plateforme Matchmaking – Logo sur visuel de page d'accueil,BDDMT03
+BDDMT04,Display (pub payante) – Plateforme Matchmaking – Logo sur visuel de page inscription,BDDMT04
+BDDMT05,Display (pub payante) – Plateforme Matchmaking – Pop-Up message push,BDDMT05
+BDDPL01,Display (pub payante) – Plan interactif – Logo sur emplacement du stand sur plan,BDDPL01
+BDDPL02,"Display (pub payante) – Plan interactif – Bannières diverses (page hall, page rubrique, page accueil)",BDDPL02
+BDDPL03,Display (pub payante) – Plan interactif – Logo sur parcours V,BDDPL03
+BDDPL04,Display (pub payante) – Plan interactif – Logo sur fiche X,BDDPL04
+BDDPL05,Display (pub payante) – Plateforme Matchmaking – Vidéos,BDDPL05
+BDDQR01,Display (pub payante) – QR Code,BDDQR01
+BDDWB01,Display (pub payante) – Web – Site web - Bannières Top pages générales,BDDWB01
+BDDWB02,Display (pub payante) – Web – Site web - Bannières Top pages thématiques,BDDWB02
+BDDWB03,Display (pub payante) – Web – Site web - Bannières home Page,BDDWB03
+BDDWB04,Display (pub payante) – Web – Site web - Bannières info pratiques,BDDWB04
+BDDWB05,Display (pub payante) – Web – Site web - Bannières page de confirmation d'enregistrement visiteurs (PE V),BDDWB05
+BDDWB06,Display (pub payante) – Web – Onglet dédié dans espace visiteur,BDDWB06
+BDDWB07,Display (pub payante) – Web – Sponso Calendrier des évènements,BDDWB07
+BDDWB08,Display (pub payante) – Web – Site web - Bannières page billetterie,BDDWB08
+BDDWB09,Display (pub payante) – Web – Site web - Logos,BDDWB09
+BDDWB10,Display (pub payante) – Web – Site web - Bannières page d'introduction pré-enregistrement (PE V) / Demande de badge V,BDDWB10
+BINVC01,"Cartes, e-cartes, badge V, codes d'invitation (au salon)",BINVC01
+BLBLC01,Lecteur de Badge – Licence,BLBLC01
+BLBML01,Lecteur de Badge – Licences + matériel,BLBML01
+BLBMT01,Lecteur de Badge – Matériel,BLBMT01
+BLCDATA,SolutionsCSE Data,BLCDATA
+BLOSR01,Salle de réunion,BLOSR01
+BLOSR02,Business Lounge (Location d'espace),BLOSR02
+BLOSR03,Zone de conférence,BLOSR03
+BMAILCE,Routage plateforme CSE (bannière et contenu),BMAILCE
+BMPES01,Market Place – E-Shop,BMPES01
+BMPHP01,Market Place – Home Page,BMPHP01
+BMPNS01,Market Place – Newsletter,BMPNS01
+BPANALY,Plateforme SIAL Analytics,BPANALY
+BRDVB01,Prise de rdv business,BRDVB01
+BSGDL01,Dalle au sol,BSGDL01
+BSGKK01,Kakémono,BSGKK01
+BSGLT01,Lettre d'allée,BSGLT01
+BSGPA01,"Panneau d'affichage, bâche, kakémono, banderole, drop, etc. (INTERIEUR)",BSGPA01
+BSGPG01,Plan – Plan d'orientation géant papier – Logo,BSGPG01
+BSGPG02,Plan – Plan d'orientation géant papier – Front de plan et bandeau,BSGPG02
+BSGPG03,Plan – Plan d'orientation géant papier – Volet gauche/droit,BSGPG03
+BSGPG04,Plan – Plan d'orientation géant papier – Raison Social gras rouge,BSGPG04
+BSGPM01,Plan – Mini plan papier – Logo sur emplacement,BSGPM01
+BSGPM02,Plan – Mini plan papier – 4ème de couv,BSGPM02
+BSGPM03,Plan – Mini plan papier – Nom et votre emplacement de stand,BSGPM03
+BSGPM04,Plan – Mini plan papier – Bandeau,BSGPM04
+BSGPP01,Plan – Plan de visite papier – Logo ou raison social en gras rouge,BSGPP01
+BSGPP02,Plan – Plan de visite papier – 1re et 4ème de couv,BSGPP02
+BSGPP03,Plan – Plan de visite papier – Page quadri (sauf 1ère et 4ème),BSGPP03
+BSGPP04,Plan – Plan de visite papier – Insertion et encart de pub,BSGPP04
+EEVPR01,Privatisation d'espace,EEVPR01
+EEVPR02,Organisation d'Events,EEVPR02
+EFORM01,Participation à une formation,EFORM01
+ERTCF01,Distribution de café,ERTCF01
+ERTTB01,Réservation table VIP dans restaurant du salon,ERTTB01
+ERVER01,"Distribution d'un cocktail, verre de vin supplémentaire",ERVER01
+ERVER02,Verre supplémentaire (option conférence masterclasse),ERVER02
+EVPBA01,Badge accès V VIP,EVPBA01
+EVPBA02,Badge accès X supplémentaires,EVPBA02
+EVPCC01,Conciergerie,EVPCC01
+EVPEV01,Invitation soirée/events VIP,EVPEV01
+EVPFP01,Fast Pass (à offrir à ses visiteurs) NEW,EVPFP01
+EVPNV01,Navette privative : aéroport/salon,EVPNV01
+EVPPC01,Pass Conférence,EVPPC01
+EVPPK01,Parking VIP,EVPPK01
+LISTC01,Fichier participants à votre conférence masterclasse,LISTC01
+PACKAGE,Pack déjà construit et défini (hors sur-mesure),PACKAGE
+REMISE,Remise VAS,REMISE
+RETROCE,Retrocession VAS,RETROCE
+VANAW01,Awards,VANAW01
+VANCF01,Conférence de presse,VANCF01
+VANTK01,Talks/conférences/plénières/ateliers,VANTK01
+VCPPP01,Catalogue Officiel Papier – Publicité,VCPPP01
+VCPPP05,Catalogue Officiel Papier – Publicité,VCPPP01
+VCPPP06,Catalogue Officiel Papier – Publicité,VCPPP01
+VCPPP07,Catalogue Officiel Papier – Publicité,VCPPP01
+VCPPP09,Catalogue Officiel Papier – Publicité,VCPPP01
+VCPPX01,Catalogue Officiel Papier – Mise en avant X,VCPPX01
+VCPPX05,Catalogue Officiel Papier – Mise en avant X,VCPPX01
+VCVBP01,Covering d'objets sur site – Covering bornes de plan interactif,VCVBP01
+VCVBR01,Covering d'objets sur site – Covering bornes de recharge téléphone,VCVBR01
+VCVBT01,Covering d'objets sur site – Covering batterie externe nomade,VCVBT01
+VCVFT01,Covering d'objets sur site – Covering Fontaine à eau,VCVFT01
+VCVOBAT,Covering d'objets sur site – Covering autres objets sur site,VCVOBAT
+VDCAP01,Application mobile,VDCAP01
+VDCEM01,Emails/e-newsletter – Visiteurs,VDCEM01
+VDCEM02,Emails/e-newsletter – Exposants,VDCEM02
+VDCLB01,Livre Blanc,VDCLB01
+VDCPD01,Podcast,VDCPD01
+VDCRS01,"Réseaux sociaux (vidéo, interview etc) – Post & story simple",VDCRS01
+VDCRS02,"Réseaux sociaux (vidéo, interview etc) – Post & story avec paid (achat d'espace)",VDCRS02
+VDCVD01,Contenu Vidéo,VDCVD01
+VDCWB01,Animation Webinar,VDCWB01
+VDVIN01,Outils de visibilité divers,VDVIN01
+VMETROP,Signalétique extérieure Zone clés (Metropole),VMETROP
+VMGZI01,Magazine,VMGZI01
+VMMAA01,Annonce audio pendant le salon (produits ou marque),VMMAA01
+VMMDI01,Dooh It (Fosfor) – Simple,VMMDI01
+VMMDI02,Dooh It (Fosfor) – 360,VMMDI02
+VMMEG01,Spot pub / Vidéo sur écran ou écran géant,VMMEG01
+VMMPG01,Playground (Fosfor),VMMPG01
+VMMPN01,Panneaux directionnels digitaux ou anneau centrale digital (écran led circulaire),VMMPN01
+VMMRF01,Roue de la fortune digital,VMMRF01
+VOBBG01,Sponsoring d'Objets sur site – Sponso e-badge / badge V – Badge V,VOBBG01
+VOBBG02,Sponsoring d'Objets sur site – Sponso e-badge / badge V – Badge Top acheteur,VOBBG02
+VOBCB01,Sponsoring d'Objets sur site – Emails/e-newsletter,VOBCB01
+VOBDV01,Sponsoring d'Objets sur site – Sponsoring autres objets promotionnels,VOBDV01
+VOBGE01,Guide des events,VOBGE01
+VOBGV01,Guide de visite – Publicité – Logo,VOBGV01
+VOBGV02,"Guide de visite – Publicité – Page intérieure : pub, encart (tous format) ou couponing",VOBGV02
+VOBGV03,Guide de visite – Publicité – 1ère de couverture du guide du visiteur : pub/encart (tous format),VOBGV03
+VOBGV04,Guide de visite – Publicité – 2ème de couverture du guide du visiteur : pub/encart (tous format),VOBGV04
+VOBGV05,Guide de visite – Publicité – 3ème de couverture du guide du visiteur : pub/encart (tous format),VOBGV05
+VOBGV06,Guide de visite – Publicité – 4ème de couverture du guide du visiteur : pub/encart (tous format),VOBGV06
+VOBGV07,Guide de visite – Publicité – Raison social gras et/ou couleur,VOBGV07
+VOBPB01,Sponsoring d'Objets sur site – Cordon Porte badge,VOBPB01
+VOBPH01,Sponsoring d'Objets sur site – Photocall,VOBPH01
+VOBPL01,Sponsoring d'Objets sur site – Plan porte-badge,VOBPL01
+VOBRT01,Sponsoring d'Objets sur site – Sponsoring supports de restauration,VOBRT01
+VOBSC01,Sponsoring d'Objets sur site – Sac officiel,VOBSC01
+VOPAS01,Asilage,VOPAS01
+VOPDD01,Droit de déambulation (sans distribution ni tractage),VOPDD01
+VOPDE01,"Distribution échantillonnages et cadeaux sur salon (flyers, goodies)",VOPDE01
+VOPDN01,Distribution de flyer dans navette aéroport,VOPDN01
+VOPEM01,Exposition matériel,VOPEM01
+VOPKT01,Placement de flyers dans kit exposants,VOPKT01
+VOPPV01,Placement de produits en club VIP,VOPPV01
+VPOSM01,Sponsoring sur-mesure,VPOSM01
+VPVISIT,Parcours de visite,VPVISIT
+VSPBL01,Business Lounge (Sponsoring espaces et évènements),VSPBL01
+VSPCK01,Sponso cocktail/soirée/gala,VSPCK01
+VSPCV01,Club VIP /Délégations officielles,VSPCV01
+VSPESAT,Sponsoring autres espaces ou évènements,VSPESAT
+VSPIS01,Evènement Innovation,VSPIS01
+VSPRT01,Restaurant,VSPRT01
+VSPVS01,Village Start Up,VSPVS01
+VSPZR01,Zone de repos,VSPZR01

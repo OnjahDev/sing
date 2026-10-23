@@ -1,0 +1,93 @@
+# Dependencies
+# Sans barre finale : `node_modules/` ne matche que les répertoires, donc un
+# node_modules *symlinké* (pratique courante dans un worktree, qui n'a pas ses propres
+# dépendances) passait au travers et se retrouvait committé comme lien absolu.
+# back/ et front/ avaient déjà la bonne forme, graphql/ et cli-admin/ non.
+node_modules
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Environment
+.env*
+!.env.example
+
+# Legacy / safety (compose prod, ne devrait plus exister depuis qu'on a back/.env.prod)
+deploy/.env.prod
+deploy/.env.prod.local
+deploy/comexposium_vas-deploy.tar.gz
+deploy/docker-compose.override.yml
+deploy/config/nginx.local.conf
+# Logs cli-admin (tee de spawnAndStream vers <repoRoot>/deploy/logs/)
+deploy/logs/
+
+# Secrets locaux
+pat
+*.pat
+*.token
+keys/
+certs/
+*.key
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Prisma
+back/prisma/*.db
+back/prisma/*.db-journal
+
+# Generated (optional: keep tracked if you prefer; we generate in CI too)
+# back/src/generated/
+# front/src/generated/
+
+# Vite
+front/dist/
+
+# Test / coverage
+coverage/
+.nyc_output/
+
+.vite
+
+dump
+
+# Archives de livraison produites par delivery/build-archive.sh
+dist-delivery/
+
+# Caches LLM descriptions groupes (data/input/sessions/<slug>/groups/) :
+#  - fichier de travail <key>.json : régénéré au runtime → NON versionné
+#  - seed <key>-init.json : snapshot de référence (fallback lecture au déploiement) → VERSIONNÉ
+data/input/sessions/*/groups/*.json
+!data/input/sessions/*/groups/*-init.json
+
+# Sorties générées par vas_recommender — non versionnées
+# Une génération par run : data/recommender/<slug>/generated/<id>/{raw,interim,processed}
+data/recommender/*/generated/
+data/jobs.json
+datascience/data/
+knowledge/datalake-multi-salon.md
+vas_recommender/docs/ANALYSE_AMELIORATIONS.md
+mockups/
+.playwright-mcp/
+dev-local.sh
+
+# Brief 2 — sorties de diagnostic régénérables (les instantanés de référence sont
+# versionnés dans knowledge/brief2-analyses/). NB : back/scripts/README.md reste suivi.
+back/scripts/brief2-funnel-*.md
+back/scripts/brief2-tier-comparison.md
+back/scripts/brief2-batch-results.txt
+back/scripts/brief2-retest-results.txt
+back/scripts/retromobile-sector-domains.json

@@ -1,0 +1,21 @@
+{
+  "descriptionFr": "Organisez un événement privatif sur votre stand ou dans un espace dédié du salon pour marquer les esprits. Ces offres incluent une extension des services (sécurité, sanitaires, navettes) pour garantir le bon déroulement de votre soirée ou célébration, adaptées à vos besoins spécifiques.",
+  "descriptionEn": "Host a private event on your stand or in a dedicated area of the trade show to make a lasting impression. These packages include extended services (security, restrooms, shuttles) to ensure your evening or celebration runs smoothly, tailored to your requirements.",
+  "confidence": "high",
+  "productCodes": [
+    "PRODSPEC_001",
+    "PRODSPEC_003",
+    "PRODSPEC_005"
+  ],
+  "cachedAt": "2026-06-15T14:27:34.496Z",
+  "groupKey": "evenement",
+  "nameFr": "Evénement",
+  "nameEn": "Private event on your stand until 21:00",
+  "primaryProductCode": "PRODSPEC_001",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Expérience",
+  "sousSousFamille": "Organisation d’évènements",
+  "sortOrder": 5,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

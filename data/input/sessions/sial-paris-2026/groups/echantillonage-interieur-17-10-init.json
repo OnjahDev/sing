@@ -1,0 +1,31 @@
+{
+  "descriptionFr": "Renforcez l'impact de votre marque lors du SIAL Paris grâce à des solutions d'échantillonnage et de distribution ciblées. Ces prestations vous permettent d'interagir directement avec un public qualifié, en distribuant vos produits ou supports promotionnels au cœur de l'événement ou à l'entrée des halls.",
+  "descriptionEn": "Enhance your brand's presence at SIAL Paris with targeted sampling and distribution solutions. These services enable direct engagement with a qualified audience by distributing your products or promotional materials at the heart of the event or at hall entrances.",
+  "confidence": "high",
+  "productCodes": [
+    "PUBOBJ_006",
+    "PUBOBJ_007",
+    "PUBOBJ_008",
+    "PUBOBJ_009",
+    "PUBOBJ_010",
+    "PUBOBJ_016",
+    "PUBOBJ_017",
+    "PUBOBJ_018",
+    "PUBOBJ_019",
+    "PUBOBJ_020",
+    "PUBOBJ_028",
+    "PUBOBJ_029",
+    "PUBOBJ_030"
+  ],
+  "cachedAt": "2026-06-19T14:27:30.800Z",
+  "groupKey": "echantillonage-interieur-17-10",
+  "nameFr": "Echantillonage intérieur 17/10",
+  "nameEn": "Indoor sampling - 17 Oct.",
+  "primaryProductCode": "PUBOBJ_006",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Visibilité",
+  "sousSousFamille": "Opération de promotion sur salon",
+  "sortOrder": 45,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

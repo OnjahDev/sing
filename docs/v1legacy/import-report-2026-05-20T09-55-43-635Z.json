@@ -1,0 +1,917 @@
+{
+  "startedAt": "2026-05-20T09:55:43.342Z",
+  "finishedAt": "2026-05-20T09:55:43.635Z",
+  "counts": {
+    "liste_exposants.csv": {
+      "ok": 455,
+      "ko": 0
+    },
+    "prio_exposants_2026-05-19.csv": {
+      "ok": 0,
+      "ko": 53
+    }
+  },
+  "errors": [
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 55,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "SESAME AI",
+        "ca_hors_vas": "44200.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "150.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "2372.561012646784",
+        "increment_vas": "1572.561012646784"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 121,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "HARALD BADER",
+        "ca_hors_vas": "5191.0",
+        "ca_vas": "1400.0",
+        "surface_stand_nu": "16.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "1400.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 152,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "ZHUHAI MOJIE TECHNOLOGY CO., LTD.",
+        "ca_hors_vas": "22600.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "72.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "1213.1194318058217",
+        "increment_vas": "413.1194318058217"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 233,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "GLASKLAR OLIVER BARTSCH GMBH",
+        "ca_hors_vas": "12596.0",
+        "ca_vas": "870.0",
+        "surface_stand_nu": "42.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "870.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 256,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "DYRKA LLC",
+        "ca_hors_vas": "15000.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "50.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "805.1677644728904",
+        "increment_vas": "5.16776447289044"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 263,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "DOCTOLIB",
+        "ca_hors_vas": "6065.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "12.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "5701.0",
+        "ca_vas_prec": "0.0",
+        "annee_participation_prec": "2023.0",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 266,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "MAXIM (HONG KONG) OPTICAL HOLDINGS CO LTD",
+        "ca_hors_vas": "3821.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "12.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "0.0",
+        "ca_vas_prec": "0.0",
+        "annee_participation_prec": "2024.0",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 270,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "RED EYE EUROPE SLU",
+        "ca_hors_vas": "7219.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "24.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 282,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "CY EYEWEAR LTD",
+        "ca_hors_vas": "7719.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "24.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 286,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "PULL UP CASE GMBH",
+        "ca_hors_vas": "6065.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "12.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "0.0",
+        "ca_vas_prec": "0.0",
+        "annee_participation_prec": "2025.0",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 291,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "MUUT CO.,LTD.",
+        "ca_hors_vas": "3965.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "12.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 323,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "CAUCHEMEZ HERVE",
+        "ca_hors_vas": "3263.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "6.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 324,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "JAYDEYE",
+        "ca_hors_vas": "5967.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "18.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 335,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "HONG KONG EVEN REALITIES LIMITED",
+        "ca_hors_vas": "14900.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "50.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 336,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "BARNER VENTURE, S.L.",
+        "ca_hors_vas": "9500.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "30.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 340,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "STILITALY SRL",
+        "ca_hors_vas": "8883.5",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "17.5",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 341,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "EYESTAR LIMITED",
+        "ca_hors_vas": "11300.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "36.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 342,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "FUTUREBLEEP TECHNOLOGY LIMITED",
+        "ca_hors_vas": "6065.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "12.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 349,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "AL HARIR FOR GLASSES TRADING & MEDICAL SUPPLIES",
+        "ca_hors_vas": "9250.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "30.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 356,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "SUPER VISION OPTICAL TECH CO, LTD",
+        "ca_hors_vas": "3965.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "12.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 363,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "OUI SRL",
+        "ca_hors_vas": "2797.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "8.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 364,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "LOOKTECH INC.",
+        "ca_hors_vas": "3965.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "12.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 368,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "OPTOHELLAS",
+        "ca_hors_vas": "6082.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "19.25",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 369,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "PORT TANGER",
+        "ca_hors_vas": "5133.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "16.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 376,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "HK YICHUAN INDUSTRIAL LIMITED",
+        "ca_hors_vas": "6065.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "12.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 387,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "ALMA",
+        "ca_hors_vas": "6065.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "12.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 397,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "F&W  FREY &  WINKLER GMBH",
+        "ca_hors_vas": "6065.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "12.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "0.0",
+        "ca_vas_prec": "0.0",
+        "annee_participation_prec": "2007.0",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 404,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "WATERLILY MIRROR UNIP IDA",
+        "ca_hors_vas": "7719.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "24.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 405,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "E-ANDRIVET",
+        "ca_hors_vas": "3381.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "10.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 420,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "LAGA EYEWEAR",
+        "ca_hors_vas": "2141.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "6.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 425,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "SOGEFAB",
+        "ca_hors_vas": "3089.0",
+        "ca_vas": "800.0",
+        "surface_stand_nu": "9.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "800.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 447,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "MOTIOBEL",
+        "ca_hors_vas": "12969.0",
+        "ca_vas": "490.0",
+        "surface_stand_nu": "1.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "696.1480491632611",
+        "increment_vas": "206.14804916326113"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 451,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "KIMYE PRODUCTS COMPANY LIMITED",
+        "ca_hors_vas": "5365.0",
+        "ca_vas": "420.0",
+        "surface_stand_nu": "1.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "0.0",
+        "ca_vas_prec": "3435.98",
+        "annee_participation_prec": "2025.0",
+        "potentiel_vas": "420.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 452,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "HONG KONG PERFECTSIGHT TECHNOLOGY LIMITED",
+        "ca_hors_vas": "7617.0",
+        "ca_vas": "420.0",
+        "surface_stand_nu": "1.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "420.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 453,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "AXESS",
+        "ca_hors_vas": "7115.0",
+        "ca_vas": "420.0",
+        "surface_stand_nu": "1.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "420.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 454,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "LUNOVATION LLC (PENNSYLVANIA LIMITED LIABILITY COMPANY)",
+        "ca_hors_vas": "7617.0",
+        "ca_vas": "420.0",
+        "surface_stand_nu": "1.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "420.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 455,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "CHEMAS OPTIK KIMYA AS",
+        "ca_hors_vas": "7365.0",
+        "ca_vas": "420.0",
+        "surface_stand_nu": "1.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "420.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 457,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "JULLIEN ALEXIS CRÉATIONS EI",
+        "ca_hors_vas": "3463.0",
+        "ca_vas": "0.0",
+        "surface_stand_nu": "1.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "185.88639789130798",
+        "increment_vas": "185.88639789130798"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 458,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "ALBA ANTEPAZO FONSECA",
+        "ca_hors_vas": "3463.0",
+        "ca_vas": "0.0",
+        "surface_stand_nu": "1.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "185.88639789130798",
+        "increment_vas": "185.88639789130798"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 461,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "IT CLASS SRL",
+        "ca_hors_vas": "3463.0",
+        "ca_vas": "0.0",
+        "surface_stand_nu": "1.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "185.88639789130798",
+        "increment_vas": "185.88639789130798"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 462,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "FACE CACHEE LUNETTERIE",
+        "ca_hors_vas": "3463.0",
+        "ca_vas": "0.0",
+        "surface_stand_nu": "1.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "185.88639789130798",
+        "increment_vas": "185.88639789130798"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 464,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "KIND SIGMA SUNGLASSES TRADING EST.",
+        "ca_hors_vas": "3463.0",
+        "ca_vas": "0.0",
+        "surface_stand_nu": "1.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "185.88639789130798",
+        "increment_vas": "185.88639789130798"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 465,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "SRL  LAURENT MARIEN",
+        "ca_hors_vas": "3463.0",
+        "ca_vas": "0.0",
+        "surface_stand_nu": "1.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "185.88639789130798",
+        "increment_vas": "185.88639789130798"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 466,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "RIMA",
+        "ca_hors_vas": "3463.0",
+        "ca_vas": "0.0",
+        "surface_stand_nu": "1.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "185.88639789130798",
+        "increment_vas": "185.88639789130798"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 467,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "KZINIX BV",
+        "ca_hors_vas": "3463.0",
+        "ca_vas": "0.0",
+        "surface_stand_nu": "1.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "185.88639789130798",
+        "increment_vas": "185.88639789130798"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 468,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "GALFERDEXIGN UG",
+        "ca_hors_vas": "3463.0",
+        "ca_vas": "0.0",
+        "surface_stand_nu": "1.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "185.88639789130798",
+        "increment_vas": "185.88639789130798"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 470,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "MOODY BOX SRL",
+        "ca_hors_vas": "3463.0",
+        "ca_vas": "0.0",
+        "surface_stand_nu": "1.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "185.88639789130798",
+        "increment_vas": "185.88639789130798"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 472,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "AZURE HERITAGE TRADING - FZCO",
+        "ca_hors_vas": "3463.0",
+        "ca_vas": "0.0",
+        "surface_stand_nu": "1.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "185.88639789130798",
+        "increment_vas": "185.88639789130798"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 473,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "HALAMBYK",
+        "ca_hors_vas": "3463.0",
+        "ca_vas": "0.0",
+        "surface_stand_nu": "1.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "185.88639789130798",
+        "increment_vas": "185.88639789130798"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 474,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "BEIJING NACAE TECHNOLOGY CO.,LTD",
+        "ca_hors_vas": "3463.0",
+        "ca_vas": "0.0",
+        "surface_stand_nu": "1.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "185.88639789130798",
+        "increment_vas": "185.88639789130798"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 475,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "SHENZHEN ENJOY DESIGN GLASSES CO.,LTD",
+        "ca_hors_vas": "3463.0",
+        "ca_vas": "0.0",
+        "surface_stand_nu": "1.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "185.88639789130798",
+        "increment_vas": "185.88639789130798"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 481,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters; ca_hors_vas_prec: Too small: expected string to have >=1 characters; ca_vas_prec: Too small: expected string to have >=1 characters; annee_participation_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "SOLID TREND S.L.",
+        "ca_hors_vas": "0.0",
+        "ca_vas": "0.0",
+        "surface_stand_nu": "0.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "",
+        "ca_vas_prec": "",
+        "annee_participation_prec": "",
+        "potentiel_vas": "0.0",
+        "increment_vas": "0.0"
+      }
+    },
+    {
+      "file": "prio_exposants_2026-05-19.csv",
+      "row": 482,
+      "reason": "surface_stand_nu_prec: Too small: expected string to have >=1 characters",
+      "data": {
+        "Compte": "TOM EYEWEAR",
+        "ca_hors_vas": "0.0",
+        "ca_vas": "0.0",
+        "surface_stand_nu": "0.0",
+        "surface_stand_nu_prec": "",
+        "ca_hors_vas_prec": "0.0",
+        "ca_vas_prec": "0.0",
+        "annee_participation_prec": "2025.0",
+        "potentiel_vas": "0.0",
+        "increment_vas": "0.0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "50m"
+    max-file: "10"
+    compress: "true"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: comexposium-vas-postgres
+    restart: unless-stopped
+    shm_size: '256mb'
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - app-network
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  back:
+    image: comexposium_vas-back:latest
+    container_name: comexposium-vas-back
+    restart: unless-stopped
+    env_file:
+      - .env.prod
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      NODE_ENV: production
+      # Chemins data vus par le back, alignés sur les montages ci-dessous. Les CSV
+      # d'entrée et les images sont exclus de l'image (.dockerignore) et fournis via
+      # bind mount → on pointe explicitement le code dessus (sinon il chercherait dans
+      # /app/data/input, vide dans l'image, et data:import échouerait).
+      COMEXPOSIUM_DATA_INPUT_DIR: /data/input
+      COMEXPOSIUM_ITEMS_IMAGE_DIR: /data/input/images
+      # Racine des générations reco, vue par le back (data:import generation-aware).
+      COMEXPOSIUM_DATA_GENERATED_DIR: /data/recommender/silmo-paris-2026/generated
+    volumes:
+      # Entrées recommender (moteur vas_recommender).
+      - ${HOST_DATA_INPUT_DIR:-../data/input}:/data/input
+      # Images produits + image_map.csv.
+      - ${HOST_ITEMS_IMAGE_DIR:-../data/input/images}:/data/input/images:ro
+      # Générations du moteur reco (recommandations / priorisation / métriques),
+      # produites par le service `reco`, lues par le back en RO pour l'import.
+      - reco_generated:/data/recommender/silmo-paris-2026/generated:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - app-network
+    logging: *default-logging
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - --quiet
+        - --tries=1
+        - --output-document=-
+        - --header=Content-Type:application/json
+        - --post-data={"query":"{__typename}"}
+        - http://127.0.0.1:3000/graphql
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  front:
+    image: comexposium_vas-front:latest
+    container_name: comexposium-vas-front
+    restart: unless-stopped
+    networks:
+      - app-network
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  reco:
+    image: comexposium_vas-reco:latest
+    container_name: comexposium-vas-reco
+    restart: unless-stopped
+    env_file:
+      - .env.prod
+    environment:
+      # Ancre tous les paths reco sous /data : inputs via bind mount RO (/data/input),
+      # générations sous /data/recommender/<slug>/generated/<id>/{raw,interim,processed}
+      # via volume nommé partagé avec le back.
+      VAS_RECOMMENDER_DATA_DIR: /data
+    volumes:
+      - ${HOST_DATA_INPUT_DIR:-../data/input}:/data/input:ro
+      - reco_generated:/data/recommender/silmo-paris-2026/generated
+    networks:
+      - app-network
+    logging: *default-logging
+    healthcheck:
+      test: ["CMD", "curl", "--silent", "--fail", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  nginx:
+    image: nginx:alpine
+    container_name: comexposium-vas-proxy
+    restart: unless-stopped
+    ports:
+      - "${NGINX_HTTP_PORT:-80}:80"
+      - "${NGINX_HTTPS_PORT:-443}:443"
+    volumes:
+      - ./config/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${SSL_DIR:-/etc/ssl/comexposium_vas}:/etc/ssl/comexposium_vas:ro
+    depends_on:
+      - back
+      - front
+    networks:
+      - app-network
+    logging: *default-logging
+
+volumes:
+  postgres_data:
+    driver: local
+  # Générations du moteur reco (data/recommender/<slug>/generated/<id>/{raw,interim,processed} :
+  # reco, prio, métriques, catalogue). Écrit par reco (rw), lu par back (ro) — data:import.
+  reco_generated:
+    driver: local
+
+networks:
+  app-network:
+    driver: bridge

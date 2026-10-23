@@ -1,0 +1,38 @@
+query LlmAttachments($sessionId: ID!) {
+  llmAttachments(sessionId: $sessionId) {
+    id
+    filename
+    mimetype
+    bytes
+    enabled
+    hasOcrCache
+    language
+    createdAt
+  }
+}
+
+mutation SetLlmAttachmentEnabled($sessionId: ID!, $id: ID!, $enabled: Boolean!) {
+  setLlmAttachmentEnabled(sessionId: $sessionId, id: $id, enabled: $enabled) {
+    id
+    enabled
+    hasOcrCache
+    language
+  }
+}
+
+mutation SetLlmAttachmentLanguage(
+  $sessionId: ID!
+  $id: ID!
+  $language: LlmAttachmentLanguage!
+) {
+  setLlmAttachmentLanguage(sessionId: $sessionId, id: $id, language: $language) {
+    id
+    language
+    enabled
+    hasOcrCache
+  }
+}
+
+mutation DeleteLlmAttachment($sessionId: ID!, $id: ID!) {
+  deleteLlmAttachment(sessionId: $sessionId, id: $id)
+}

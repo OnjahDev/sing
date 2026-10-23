@@ -1,0 +1,153 @@
+query Prompts($sessionId: ID!) {
+  prompts(sessionId: $sessionId) {
+    prompts {
+      id
+      name
+      description
+      filename
+      content
+    }
+    placeholders {
+      key
+      category
+      description
+    }
+  }
+}
+
+query PromptPlaceholders {
+  promptPlaceholders {
+    key
+    category
+    description
+  }
+}
+
+query PromptPreviewVariables($exhibitorId: ID!) {
+  promptPreviewVariables(exhibitorId: $exhibitorId) {
+    key
+    value
+    resolved
+  }
+}
+
+query AppPrompts($sessionId: ID!) {
+  appPrompts(sessionId: $sessionId) {
+    id
+    sessionId
+    type
+    name
+    description
+    content
+    isDefault
+    createdAt
+    updatedAt
+  }
+  appSettings(sessionId: $sessionId) {
+    llmMode
+    activeSystemPromptId
+    activeUserBrief1PromptId
+    activeUserBrief2PromptId
+    activeUserPitchPromptId
+    activeUserMailPromptId
+    modelTier
+    modelTemperature
+    searchTemperature
+  }
+}
+
+mutation CreateAppPrompt(
+  $sessionId: ID!
+  $type: PromptType!
+  $name: String!
+  $description: String
+  $content: String!
+) {
+  createAppPrompt(
+    sessionId: $sessionId
+    type: $type
+    name: $name
+    description: $description
+    content: $content
+  ) {
+    id
+    sessionId
+    type
+    name
+    description
+    content
+    isDefault
+    createdAt
+    updatedAt
+  }
+}
+
+mutation UpdateAppPrompt(
+  $sessionId: ID!
+  $id: ID!
+  $name: String
+  $description: String
+  $content: String
+) {
+  updateAppPrompt(
+    sessionId: $sessionId
+    id: $id
+    name: $name
+    description: $description
+    content: $content
+  ) {
+    id
+    sessionId
+    type
+    name
+    description
+    content
+    isDefault
+    createdAt
+    updatedAt
+  }
+}
+
+mutation DeleteAppPrompt($sessionId: ID!, $id: ID!) {
+  deleteAppPrompt(sessionId: $sessionId, id: $id)
+}
+
+mutation SetActiveAppPrompt($sessionId: ID!, $type: PromptType!, $id: ID!) {
+  setActiveAppPrompt(sessionId: $sessionId, type: $type, id: $id) {
+    llmMode
+    activeSystemPromptId
+    activeUserBrief1PromptId
+    activeUserBrief2PromptId
+    activeUserPitchPromptId
+    activeUserMailPromptId
+  }
+}
+
+mutation SetLlmMode($mode: LlmMode!, $sessionId: ID!) {
+  setLlmMode(mode: $mode, sessionId: $sessionId) {
+    llmMode
+    activeSystemPromptId
+    activeUserBrief1PromptId
+    activeUserBrief2PromptId
+    activeUserPitchPromptId
+    activeUserMailPromptId
+  }
+}
+
+mutation SetLlmModelSettings(
+  $modelTier: LlmModelTier!
+  $modelTemperature: Float
+  $searchTemperature: Float!
+  $sessionId: ID!
+) {
+  setLlmModelSettings(
+    modelTier: $modelTier
+    modelTemperature: $modelTemperature
+    searchTemperature: $searchTemperature
+    sessionId: $sessionId
+  ) {
+    modelTier
+    modelTemperature
+    searchTemperature
+  }
+}

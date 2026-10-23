@@ -1,0 +1,23 @@
+{
+  "title": "Sign in",
+  "description": "Email / password account or Comexposium SSO.",
+  "ssoButton": "Comexposium SSO",
+  "ssoPending": "Redirecting to Microsoft…",
+  "ssoFailureFallback": "Microsoft sign-in failed (check server configuration).",
+  "separator": "Or continue with",
+  "emailLabel": "Email",
+  "emailPlaceholder": "you@example.com",
+  "passwordLabel": "Password",
+  "forgotPassword": "Forgot password?",
+  "submit": "Sign in",
+  "submitPending": "Signing in…",
+  "toastSuccess": "Signed in successfully",
+  "toastFailureFallback": "Sign-in failed",
+  "toastNetworkError": "Network or server error",
+  "legalNotice": "By continuing, you agree to your organisation’s terms of use and privacy policy.",
+  "accessDeniedTitle": "Access denied",
+  "accessDeniedDescription": "Your account does not have access to this application. Contact an administrator to request access.",
+  "accessDeniedDescriptionWithEmail": "The account {{email}} does not have access to this application. Contact an administrator to request access.",
+  "accessDeniedSignOut": "Sign out",
+  "accessDeniedSignOutPending": "Signing out…"
+}

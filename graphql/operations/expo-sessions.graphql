@@ -1,0 +1,111 @@
+query AvailableDatalakeSessions {
+  availableDatalakeSessions {
+    dataLakeSessionLabel
+    displayName
+    salonName
+    year
+    suggestedCodeAnalytique
+    isManaged
+    managedSessionId
+  }
+}
+
+fragment ExpoSessionFields on ExpoSession {
+  id
+  dataLakeSessionLabel
+  codeAnalytique
+  salonName
+  year
+  displayName
+  isActive
+  previousSessionId
+  sector
+  newsSearchDomains
+  newsMaxAgeDays
+  newsMaxArticles
+  newsNameStopwords
+  newsMinConfidence
+  salonWebsiteUrl
+  calypsoDossierBaseUrl
+  klipsoInstance
+  gaiaEventId
+  klipsoBasicTokenConfigured
+  newsModelTier
+  sectorSourcesDiscoveredAt
+  sfTaskSyncEnabled
+  sfTaskSyncEnabledAt
+  sfTaskSyncEnabledBy
+  createdAt
+  updatedAt
+}
+
+query Sessions($activeOnly: Boolean) {
+  sessions(activeOnly: $activeOnly) {
+    ...ExpoSessionFields
+  }
+}
+
+query ExpoSessionById($id: ID!) {
+  session(id: $id) {
+    ...ExpoSessionFields
+  }
+}
+
+mutation CreateExpoSession($input: CreateExpoSessionInput!) {
+  createSession(input: $input) {
+    ...ExpoSessionFields
+  }
+}
+
+mutation UpdateExpoSession($id: ID!, $input: UpdateExpoSessionInput!) {
+  updateSession(id: $id, input: $input) {
+    ...ExpoSessionFields
+  }
+}
+
+mutation SetSessionActive($id: ID!, $isActive: Boolean!) {
+  setSessionActive(id: $id, isActive: $isActive) {
+    ...ExpoSessionFields
+  }
+}
+
+mutation DeleteExpoSession($id: ID!) {
+  deleteSession(id: $id)
+}
+
+mutation RediscoverSectorSources($sessionId: ID!) {
+  rediscoverSectorSources(sessionId: $sessionId) {
+    ...ExpoSessionFields
+  }
+}
+
+query SessionSetupStatus($sessionId: ID!) {
+  sessionSetupStatus(sessionId: $sessionId) {
+    recommender
+    taxonomy
+    groups
+  }
+}
+
+query ActiveExpoSessionSetups {
+  activeExpoSessionSetups {
+    sessionId
+    displayName
+    running
+    steps {
+      step
+      status
+      message
+      percent
+    }
+  }
+}
+
+mutation EnsureExpoSessionSetupStep($sessionId: ID!, $step: SessionSetupStep!) {
+  ensureExpoSessionSetupStep(sessionId: $sessionId, step: $step) {
+    step
+    status
+    message
+    percent
+  }
+}

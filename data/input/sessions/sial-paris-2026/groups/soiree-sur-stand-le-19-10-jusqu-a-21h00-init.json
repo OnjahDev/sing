@@ -1,0 +1,26 @@
+{
+  "descriptionFr": "Autorisation d'organiser une soirée privée sur votre stand en dehors des horaires d'ouverture du salon. Choisissez la date et l'horaire de fin adaptés à votre événement.",
+  "descriptionEn": "Authorization to host a private event on your exhibition stand after official show hours. Select the date and end time that best suits your event.",
+  "confidence": "high",
+  "productCodes": [
+    "PRODSPEC_063",
+    "PRODSPEC_064",
+    "PRODSPEC_065",
+    "PRODSPEC_066",
+    "PRODSPEC_067",
+    "PRODSPEC_068",
+    "PRODSPEC_069",
+    "PRODSPEC_070"
+  ],
+  "cachedAt": "2026-06-19T14:25:30.827Z",
+  "groupKey": "soiree-sur-stand-le-19-10-jusqu-a-21h00",
+  "nameFr": "Soirée sur stand le 19/10 jusqu'à 21h00",
+  "nameEn": "Private event on your stand, Oct 19 until 9PM",
+  "primaryProductCode": "PRODSPEC_063",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Expérience",
+  "sousSousFamille": "Organisation d’évènements",
+  "sortOrder": 20,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

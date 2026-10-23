@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Renforcez l'impact de votre marque grâce à un sponsoring exclusif lors du Meet & Match, ciblant une audience professionnelle et engagée. Bénéficiez d'une visibilité haut de gamme sur tous les supports de communication et d'opportunités d'interactions personnalisées avec les participants.",
+  "descriptionEn": "Enhance your brand's impact with exclusive sponsorship during the Meet & Match, targeting a professional and engaged audience. Enjoy premium visibility across all communication channels and opportunities for personalized interactions with attendees.",
+  "confidence": "high",
+  "productCodes": [
+    "CASPONSOPAR_025"
+  ],
+  "cachedAt": "2026-06-19T14:27:38.128Z",
+  "groupKey": "sponsoring-exclusif-du-meet-match",
+  "nameFr": "Sponsoring EXCLUSIF du Meet & Match",
+  "nameEn": "EXCLUSIVE sponsorship of the Meet & Match",
+  "primaryProductCode": "CASPONSOPAR_025",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Visibilité",
+  "sousSousFamille": "Sponsoring espaces et évènements",
+  "sortOrder": 48,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

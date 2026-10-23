@@ -1,0 +1,26 @@
+# deploy/vas-recommender-staging.service — moteur de recommandation VAS (staging).
+#
+# Installé / mis à jour par deploy/staging-refresh.sh (copié dans /etc/systemd/system/).
+# Lance le service FastAPI sur 127.0.0.1:8100 ; le back staging (:3100) le déclenche
+# (cron quotidien minuit UTC + bouton admin) et reçoit le webhook de fin.
+#
+# Env : lu depuis vas_recommender/.env (copié on-the-fly par la cli-admin depuis le clone
+# perso vas_recommender/.env.staging, comme back/.env) via python-dotenv (WorkingDirectory).
+# Prérequis : venv /opt/vas_recommender (créé par staging-refresh.sh) + ODBC Driver 18 (déjà là).
+
+[Unit]
+Description=vas_recommender (staging) — moteur de recommandation VAS
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=vas-staging
+Group=vas-staging
+WorkingDirectory=/srv/vas-staging/comexposium_vas/vas_recommender
+ExecStart=/opt/vas_recommender/bin/vas_recommender serve --host 127.0.0.1 --port 8100
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

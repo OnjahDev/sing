@@ -1,0 +1,46 @@
+{
+  "users": [
+    {
+      "email": "admin@vascockpit.com",
+      "password": "vascockpitdemo",
+      "name": "Admin Demo",
+      "role": "ADMIN"
+    },
+    {
+      "email": "manager@vascockpit.com",
+      "password": "vascockpitdemo",
+      "name": "Manager Demo",
+      "role": "MANAGER"
+    },
+    {
+      "email": "adrien.devaux.contractor@comexposium.com",
+      "name": "Adrien DEVAUX",
+      "role": "ADMIN"
+    },
+    {
+      "email": "sylvain.despas@comexposium.com",
+      "name": "Sylvain Despas",
+      "role": "ADMIN"
+    },
+    {
+      "email": "karen.galstyan@comexposium.com",
+      "name": "Karen Galstyan",
+      "role": "MANAGER"
+    },
+    {
+      "email": "eric.lenoir@comexposium.com",
+      "name": "Eric Lenoir",
+      "role": "MANAGER"
+    },
+    {
+      "email": "bettina.lancereau@comexposium.com",
+      "name": "Bettina Lancereau",
+      "role": "MANAGER"
+    },
+    {
+      "email": "fabrice.esso@comexposium.com",
+      "name": "Fabrice Esso",
+      "role": "MANAGER"
+    }
+  ]
+}

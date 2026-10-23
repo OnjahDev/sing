@@ -1,0 +1,106 @@
+fragment CommercialActionPlanContentFields on CommercialActionPlanContent {
+  schemaVersion
+  generatedAt
+  locale
+  exhibitor {
+    id
+    name
+  }
+  salesperson {
+    id
+    name
+  }
+  brief1
+  brief2
+  brief3 {
+    contact
+    callAngle
+    productPitches {
+      productId
+      name
+      argument
+    }
+  }
+}
+
+fragment CommercialActionPlanFields on CommercialActionPlan {
+  id
+  version
+  name
+  createdAt
+  content {
+    ...CommercialActionPlanContentFields
+  }
+  products {
+    id
+    productId
+    nameFr
+    nameEn
+    code
+  }
+  klipsoExport {
+    id
+    gaiaPanierId
+    noPanier
+    exportedAt
+    simulated
+    klipsoUrl
+  }
+}
+
+query CommercialActionPlans($sessionId: ID!, $exhibitorId: ID!) {
+  commercialActionPlans(sessionId: $sessionId, exhibitorId: $exhibitorId) {
+    ...CommercialActionPlanFields
+  }
+}
+
+mutation GenerateCommercialActionPlan($sessionId: ID!, $cartId: ID!) {
+  generateCommercialActionPlan(sessionId: $sessionId, cartId: $cartId) {
+    ...CommercialActionPlanFields
+  }
+}
+
+mutation RenameCommercialActionPlan($sessionId: ID!, $id: ID!, $name: String) {
+  renameCommercialActionPlan(sessionId: $sessionId, id: $id, name: $name) {
+    ...CommercialActionPlanFields
+  }
+}
+
+mutation DeleteCommercialActionPlan($sessionId: ID!, $id: ID!) {
+  deleteCommercialActionPlan(sessionId: $sessionId, id: $id)
+}
+
+mutation GenerateRelanceEmail($planId: ID!) {
+  generateRelanceEmail(planId: $planId) {
+    locale
+    subject
+    body
+    recipientEmail
+    recipientName
+  }
+}
+
+mutation ExportCommercialActionPlanToKlipso(
+  $sessionId: ID!
+  $planId: ID!
+  $simulate: Boolean
+  $exportStrategy: KlipsoBasketExportStrategy
+) {
+  exportCommercialActionPlanToKlipso(
+    sessionId: $sessionId
+    planId: $planId
+    simulate: $simulate
+    exportStrategy: $exportStrategy
+  ) {
+    skipped
+    message
+    export {
+      id
+      gaiaPanierId
+      noPanier
+      exportedAt
+      simulated
+      klipsoUrl
+    }
+  }
+}

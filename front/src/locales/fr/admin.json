@@ -1,0 +1,244 @@
+{
+  "eyebrow": "Administration",
+  "tabs": {
+    "settings": "Salons",
+    "commercialObjectives": "Objectifs commerciaux",
+    "scoreGenerations": "Générations de scores",
+    "productCatalog": "Paramètres catalogue produits",
+    "prompts": "Prompts"
+  },
+  "commercialObjectives": {
+    "title": "Objectifs commerciaux",
+    "description": "Définit l'objectif de chiffre d'affaires VAS pour la session pilote. Cette valeur alimente la barre de progression du cockpit.",
+    "sessionLabel": "Session",
+    "targetLabel": "Objectif {{salon}} (HT)",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "error": "Erreur : {{message}}",
+    "toasts": {
+      "saved": "Objectif commercial enregistré",
+      "genericError": "Une erreur est survenue"
+    },
+    "salespersonTitle": "Objectifs par commercial",
+    "salespersonDescription": "Définit l'objectif de chiffre d'affaires VAS pour chaque commercial. Par défaut, l'objectif vaut 0 € : seuls les commerciaux dont l'objectif est saisi apparaissent dans le cockpit.",
+    "salespersonLoading": "Chargement des objectifs par commercial…",
+    "salespersonEmpty": "Aucun commercial configuré.",
+    "salespersonName": "Commercial",
+    "salespersonTarget": "Objectif (HT)",
+    "salespersonToasts": {
+      "saved": "Objectif du commercial enregistré",
+      "genericError": "Une erreur est survenue"
+    }
+  },
+  "prompts": {
+    "loading": "Chargement des prompts…",
+    "error": "Erreur : {{message}}",
+    "sidebarPromptsHeader": "Prompts",
+    "sidebarPlaceholdersItem": "Placeholders disponibles",
+    "sidebarAttachmentsItem": "Pièces jointes",
+    "toggleNav": "Afficher ou masquer la navigation des prompts",
+    "copy": "Copier",
+    "copied": "Copié",
+    "simulate": {
+      "button": "Simuler…",
+      "searchPlaceholder": "Rechercher un exposant…",
+      "empty": "Aucun exposant trouvé",
+      "loading": "Chargement…",
+      "loadMore": "Chargement…",
+      "clear": "Supprimer la simulation",
+      "unresolved": "Non simulable pour cet exposant"
+    },
+    "sectionTitles": {
+      "SYSTEM": "Prompts système",
+      "USER_BRIEF1": "Prompts utilisateur — Brief 1",
+      "USER_BRIEF2": "Prompts utilisateur — Brief 2",
+      "USER_PITCH": "Prompts utilisateur — Pitch",
+      "USER_MAIL": "Prompts utilisateur — Mail"
+    },
+    "badges": {
+      "active": "Actif",
+      "default": "Défaut"
+    },
+    "llmMode": {
+      "title": "Mode LLM",
+      "description": "Mockup : sortie hardcodée. LLM : appel modèle (à venir, fallback mock pour l'instant).",
+      "options": {
+        "MOCK": "Mockup",
+        "LIVE": "LLM"
+      }
+    },
+    "types": {
+      "SYSTEM": "Prompt système",
+      "USER_BRIEF1": "Prompt utilisateur — Brief 1",
+      "USER_BRIEF2": "Prompt utilisateur — Brief 2",
+      "USER_PITCH": "Prompt utilisateur — Pitch",
+      "USER_MAIL": "Prompt utilisateur — Mail"
+    },
+    "manageVersions": "Gérer les versions",
+    "actions": {
+      "new": "Nouveau prompt",
+      "edit": "Éditer",
+      "cancel": "Annuler",
+      "setActive": "Activer",
+      "save": "Enregistrer",
+      "create": "Créer",
+      "delete": "Supprimer"
+    },
+    "versions": {
+      "title": "Versions — {{slot}}",
+      "heading": "Versions",
+      "activeBadge": "Actif",
+      "setActive": "Définir comme actif",
+      "showDiff": "Comparer avec l'actif",
+      "empty": "Aucune version"
+    },
+    "editor": {
+      "name": "Nom",
+      "description": "Description",
+      "descriptionPlaceholder": "Courte description (optionnelle)",
+      "content": "Contenu",
+      "newTitle": {
+        "SYSTEM": "Nouveau prompt système",
+        "USER_BRIEF1": "Nouveau prompt brief 1",
+        "USER_BRIEF2": "Nouveau prompt brief 2",
+        "USER_PITCH": "Nouveau prompt pitch",
+        "USER_MAIL": "Nouveau prompt mail"
+      }
+    },
+    "deleteConfirm": {
+      "title": "Supprimer le prompt ?",
+      "description": "Supprimer définitivement « {{name}} » ? Si ce prompt est actif, le défaut redevient l'actif.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer"
+    },
+    "toasts": {
+      "saved": "Prompt enregistré",
+      "created": "Prompt créé",
+      "deleted": "Prompt supprimé",
+      "activeUpdated": "Prompt actif mis à jour",
+      "versionCreated": "Nouvelle version créée et activée",
+      "llmModeUpdated": "Mode LLM mis à jour",
+      "genericError": "Une erreur est survenue",
+      "llmSettingsSaved": "Réglages LLM enregistrés"
+    },
+    "placeholdersTable": {
+      "category": "Catégorie",
+      "key": "Clé",
+      "description": "Description",
+      "simulatedValue": "Valeur simulée"
+    },
+    "categories": {
+      "salon": "Salon",
+      "exposant": "Exposant",
+      "algo": "Algo",
+      "sales": "Sales",
+      "catalogue": "Catalogue",
+      "sortie": "Sortie",
+      "briefs": "Briefs"
+    },
+    "attachments": {
+      "loading": "Chargement des pièces jointes…",
+      "empty": "Aucune pièce jointe.",
+      "table": {
+        "name": "Nom",
+        "language": "Langue",
+        "attachedToLlm": "Envoyé à l'agent",
+        "attachedToLlmAria": "Envoyer {{name}} à l'agent"
+      },
+      "language": {
+        "FR": "Français",
+        "EN": "Anglais",
+        "aria": "Langue : {{language}}"
+      },
+      "actions": {
+        "add": "Ajouter une pièce jointe",
+        "viewText": "Voir la version textuelle",
+        "delete": "Supprimer",
+        "menuAria": "Actions pour {{name}}"
+      },
+      "deleteConfirm": {
+        "title": "Supprimer la pièce jointe ?",
+        "description": "Supprimer définitivement « {{name}} » ? Le fichier sera retiré de la plateforme et de Mistral.",
+        "cancel": "Annuler",
+        "confirm": "Supprimer"
+      },
+      "ocr": {
+        "loading": "OCR en cours, cela peut prendre un moment…",
+        "dialogTitle": "Version textuelle — {{name}}",
+        "download": "Télécharger"
+      },
+      "toasts": {
+        "uploaded": "Pièce jointe ajoutée",
+        "deleted": "Pièce jointe supprimée",
+        "enabledUpdated": "Pièce jointe mise à jour",
+        "languageUpdated": "Langue mise à jour",
+        "spreadsheetWarning": "Les fichiers Excel ne sont pas OCR-isables ; le texte pourrait ne pas être exploitable."
+      }
+    },
+    "llmSettings": {
+      "title": "Réglages LLM",
+      "sidebarItem": "Réglages LLM",
+      "description": "Modèle et températures appliqués aux appels LLM. Réglages globaux, effet immédiat.",
+      "model": {
+        "label": "Modèle",
+        "tiers": {
+          "SMALL": "Small",
+          "MEDIUM": "Medium",
+          "LARGE": "Large"
+        }
+      },
+      "modelTemperature": {
+        "label": "Définir la température du modèle",
+        "unsetHint": "Non définie : aucune température envoyée (défaut du modèle)."
+      },
+      "searchTemperature": {
+        "label": "Température de la recherche web"
+      }
+    }
+  },
+  "productCatalog": {
+    "loading": "Chargement du catalogue…",
+    "loadingMore": "Chargement…",
+    "empty": "Aucun produit dans le catalogue.",
+    "emptySearch": "Aucun produit ne correspond à la recherche.",
+    "error": "Erreur : {{message}}",
+    "colName": "Nom",
+    "colCategory": "Catégorie",
+    "sortCategory": "Trier par catégorie",
+    "colAvailableForAnalysis": "Visible",
+    "colAvailableForSalonPriorities": "Priorités du Salon",
+    "colStockDisponible": "Stock disponible"
+  },
+  "recoJobs": {
+    "title": "Calcul des recommandations",
+    "subtitle": "Déclenche un recalcul (datalake → scores), suit l'avancement et télécharge les CSV produits.",
+    "trigger": "Recalculer les recommandations",
+    "running": "Calcul en cours…",
+    "triggered": "Calcul déclenché.",
+    "renderedAt": "Rendu le {{date}}",
+    "downloadReco": "Télécharger recommandations.csv",
+    "downloadPrio": "Télécharger priorisation.csv",
+    "colStatus": "Statut",
+    "colTriggeredBy": "Déclenché par",
+    "colCreated": "Créé le",
+    "colRendered": "Rendu le",
+    "colDownload": "Téléchargements",
+    "colExhibitors": "Exposants",
+    "colRecommendations": "Recommandations",
+    "empty": "Aucun calcul enregistré.",
+    "status": {
+      "PENDING": "En attente",
+      "RUNNING": "En cours",
+      "DONE": "Terminé",
+      "ERROR": "Erreur"
+    },
+    "triggeredByValue": {
+      "CRON": "Automatique",
+      "ADMIN": "Manuel"
+    },
+    "steps": {
+      "sfTasks": "Génération des tâches Salesforce"
+    },
+    "sfSyncError": "Sync tâches SF échouée"
+  }
+}

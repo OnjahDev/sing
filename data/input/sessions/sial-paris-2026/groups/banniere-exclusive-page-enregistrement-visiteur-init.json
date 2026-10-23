@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Optimisez votre visibilité auprès d'une audience ciblée en affichant une bannière exclusive lors de l'enregistrement des visiteurs, un moment stratégique pour capter leur attention. Cette offre permet de renforcer votre notoriété auprès d'utilisateurs engagés dans une démarche active.",
+  "descriptionEn": "Enhance your brand visibility with an exclusive banner displayed during visitor registration, a strategic moment to capture engaged users' attention. This offer helps strengthen your presence among actively involved audiences.",
+  "confidence": "high",
+  "productCodes": [
+    "PUBWEB_002"
+  ],
+  "cachedAt": "2026-06-19T14:25:10.784Z",
+  "groupKey": "banniere-exclusive-page-enregistrement-visiteur",
+  "nameFr": "Bannière EXCLUSIVE page enregistrement visiteur",
+  "nameEn": "EXCLUSIVE banner on visitor inscription site",
+  "primaryProductCode": "PUBWEB_002",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Business",
+  "sousSousFamille": "Campagnes digitales de Display",
+  "sortOrder": 12,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

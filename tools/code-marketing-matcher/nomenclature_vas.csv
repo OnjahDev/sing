@@ -1,0 +1,144 @@
+SOUS-FAMILLE,SOUS-SOUS FAMILLE,TYPE DE PRODUIT,PRODUIT,DECLINAISON PRODUIT,CODE MARKETING PRODUIT
+BUSINESS,Catalogue digital,Mise en avant X,"MEA dans liste exposants, marques et produits : nom de l'X, raison sociale en gras et couleur, logo, place dans le moteur de recherche, texte etc.",,BCDIG01
+BUSINESS,Catalogue digital,Publicité,"Pavé, pub ou bannières sur moteurs de recherche dans les 3 listes : exposants, des marques, des produits",,BCDIG02
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Web,Site web - Bannières Top pages générales,BDDWB01
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Web,Site web - Bannières Top pages thématiques,BDDWB02
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Web,Site web - Bannières home Page ,BDDWB03
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Web,Site web - Bannières info pratiques,BDDWB04
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Web,Site web - Bannières page de confirmation d'enregistrement visiteurs (PE V),BDDWB05
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Web,Onglet dédié dans espace visiteur,BDDWB06
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Web,Sponso Calendrier des évènements,BDDWB07
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Emails/e-newsletter ,Bannière dans emailing Visiteur,BDDEM01
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Emails/e-newsletter ,Bannière dans emailing Exposant,BDDEM02
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Plan interactif,Logo sur emplacement du stand sur plan,BDDPL01
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Plan interactif,"bannières diverses (page hall, page rubrique, page accueil)",BDDPL02
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Plan interactif,logo sur parcours V,BDDPL03
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Plan interactif,logo sur fiche X,BDDPL04
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Plateforme Matchmaking,"Mise en avant dans "" exposants incontournables""",BDDMT01
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Plateforme Matchmaking,Logo sur visuel de haut de page,BDDMT02
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Plateforme Matchmaking,Logo sur visuel de page d'accueil,BDDMT03
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Plateforme Matchmaking,logo sur visuel de page inscription,BDDMT04
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Plateforme Matchmaking,Pop-Up message push,BDDMT05
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Plateforme Matchmaking,Vidéos,BDDPL05
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),QR Code,"Qleads, Qr Code présent sur différent support présentant l'entreprise et son stand sur le salon",BDDQR01
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Application mobile,Sponsoring,BDDAP01
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Sponsoring podcast,Sponsoring,BDDAP02
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Sponsoring webinar (pub),Sponsoring,BDDAP03
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Web,Site web - Bannières page billetterie,BDDWB08
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Web,Site web - Logos,BDDWB09
+BUSINESS,Campagnes digitales de Display,DISPLAY (pub payante),Web,Site web - Bannières page d'introduction pré-enregistrement (PE V) / Demande de badge V,BDDWB10
+BUSINESS,Campagnes digitales de Display,Enquête et étude,participation à une enquête,,BDCPE01
+BUSINESS,Campagnes digitales de Display,Enquête et étude,achat d'une étude,,BDCAE01
+BUSINESS,Signalétique d'orientation intérieure,PLAN,Plan de visite papier,Logo ou raison social en gras rouge,BSGPP01
+BUSINESS,Signalétique d'orientation intérieure,PLAN,Plan de visite papier,1re et 4ème de couv,BSGPP02
+BUSINESS,Signalétique d'orientation intérieure,PLAN,Plan de visite papier,Page quadri (sauf 1ère et 4ème),BSGPP03
+BUSINESS,Signalétique d'orientation intérieure,PLAN,Plan de visite papier,Insertion et encart de pub,BSGPP04
+BUSINESS,Signalétique d'orientation intérieure,PLAN,Plan d'orientation géant papier,logo,BSGPG01
+BUSINESS,Signalétique d'orientation intérieure,PLAN,Plan d'orientation géant papier,Front de plan​ et bandeau,BSGPG02
+BUSINESS,Signalétique d'orientation intérieure,PLAN,Plan d'orientation géant papier,Volet gauche​/droit,BSGPG03
+BUSINESS,Signalétique d'orientation intérieure,PLAN,Plan d'orientation géant papier,Raison Social gras rouge,BSGPG04
+BUSINESS,Signalétique d'orientation intérieure,PLAN,mini plan papier,Logo sur emplacement,BSGPM01
+BUSINESS,Signalétique d'orientation intérieure,PLAN,mini plan papier,4ème de couv,BSGPM02
+BUSINESS,Signalétique d'orientation intérieure,PLAN,mini plan papier,nom et votre emplacement de stand ,BSGPM03
+BUSINESS,Signalétique d'orientation intérieure,PLAN,mini plan papier,bandeau,BSGPM04
+BUSINESS,Signalétique d'orientation intérieure,Dalle au sol,,,BSGDL01
+BUSINESS,Signalétique d'orientation intérieure,Lettre d'allée,,,BSGLT01
+BUSINESS,Signalétique d'orientation intérieure,"Panneau d'affichage, bâche, kakémono, banderole, drop, etc.  (INTERIEUR)",,,BSGPA01
+BUSINESS,Signalétique d'orientation intérieure,Kakémono,,,BSGKK01
+BUSINESS,Lecteur de Badge,licences + matériel,,,BLBML01
+BUSINESS,Lecteur de Badge,Licence,,,BLBLC01
+BUSINESS,Lecteur de Badge,Matériel,,,BLBMT01
+BUSINESS,Invitations,"Cartes, e-cartes, badge V, codes d'invitation (au salon)",,,BINVC01
+BUSINESS,Location d'espace,salle de réunion,,,BLOSR01
+BUSINESS,Location d'espace,Business Lounge,,,BLOSR02
+BUSINESS,Location d'espace,Zone de conférence,,,BLOSR03
+BUSINESS,Rdv professionnels,Prise de rdv business,,,BRDVB01
+BUSINESS,Newsroom & Daily by cleverdis,Newsroom & Daily,,,BCLEVER
+BUSINESS,Routage emailing ,Routage plateforme CSE (bannière et contenu),,,BMAILCE
+BUSINESS,Location de bases de données,SolutionsCSE Data,,,BLCDATA
+VISIBILITE,Sponsoring et covering d'objets ,Sponsoring d'Objets sur site,Emails/e-newsletter ,Logo,VOBCB01
+VISIBILITE,Sponsoring et covering d'objets ,Sponsoring d'Objets sur site,Cordon Porte badge,Logo,VOBPB01
+VISIBILITE,Sponsoring et covering d'objets ,Sponsoring d'Objets sur site,Plan porte-badge,Logo,VOBPL01
+VISIBILITE,Sponsoring et covering d'objets ,Sponsoring d'Objets sur site,Sac officiel,1er couv,VOBSC01
+VISIBILITE,Sponsoring et covering d'objets ,Sponsoring d'Objets sur site,Sponso e-badge / badge V,Badge V,VOBBG01
+VISIBILITE,Sponsoring et covering d'objets ,Sponsoring d'Objets sur site,,Badge Top acheteur,VOBBG02
+VISIBILITE,Sponsoring et covering d'objets ,Sponsoring d'Objets sur site,Photocall,,VOBPH01
+VISIBILITE,Sponsoring et covering d'objets ,Sponsoring d'Objets sur site,Sponsoring supports de restauration,,VOBRT01
+VISIBILITE,Sponsoring et covering d'objets ,Sponsoring d'Objets sur site,sponsoring autres objets promotionnels : ,"Stylo, t-shirt, stylo, bracelet etc.",VOBDV01
+VISIBILITE,Sponsoring et covering d'objets ,Covering d'objets sur site,Covering bornes de recharge téléphone,,VCVBR01
+VISIBILITE,Sponsoring et covering d'objets ,Covering d'objets sur site,Covering bornes de plan interactif,,VCVBP01
+VISIBILITE,Sponsoring et covering d'objets ,Covering d'objets sur site,Covering Fontaine à eau,,VCVFT01
+VISIBILITE,Sponsoring et covering d'objets ,Covering d'objets sur site,Covering batterie externe nomade,,VCVBT01
+VISIBILITE,Sponsoring et covering d'objets ,Covering d'objets sur site,Covering autres objets sur site,,VCVOBAT
+VISIBILITE,Catalogues et guides,Catalogue Officiel Papier,Mise en avant X,"Index/liste alphabétique des exposants et marques :  logo, nom en gras/couleur, texte, traduction, recherche agent, ordre d'apparition, photo produits, codes, QR code, etc.",VCPPX01
+VISIBILITE,Catalogues et guides,Catalogue Officiel Papier,Publicité,"Pages de publicité diverses (tous formats), rabat, encart etc",VCPPP01
+VISIBILITE,Catalogues et guides,Guide des events,,,VOBGE01
+VISIBILITE,Catalogues et guides,Guide de visite ,Publicité,Logo,VOBGV01
+VISIBILITE,Catalogues et guides,Guide de visite ,Publicité,Raison social gras et/ou couleur,VOBGV07
+VISIBILITE,Catalogues et guides,Guide de visite ,Publicité,"Page intérieure : pub, encart (tous format) ou couponing",VOBGV02
+VISIBILITE,Catalogues et guides,Guide de visite ,Publicité,1ère de couverture du guide du visiteur : pub/encart (tous format),VOBGV03
+VISIBILITE,Catalogues et guides,Guide de visite ,Publicité,2ème de couverture  du guide du visiteur : pub/encart (tous format),VOBGV04
+VISIBILITE,Catalogues et guides,Guide de visite ,Publicité,3ème de couverture du guide du visiteur : pub/encart (tous format),VOBGV05
+VISIBILITE,Catalogues et guides,Guide de visite ,Publicité,4ème de couverture du guide du visiteur : pub/encart (tous format),VOBGV06
+VISIBILITE,Catalogues et guides,Parcours de visite ,"Bannières, pub, logo etc sur plan de visite",,VPVISIT
+VISIBILITE,Catalogues et guides,Magazine,"Article, vidéo ou publicité (page quadri etc) dans magazine ou guide spécifique salon web ou papier",,VMGZI01
+VISIBILITE,Publicité multimedia sur salon,Panneaux directionnels digitaux ou anneau centrale digital (écran led circulaire),,,VMMPN01
+VISIBILITE,Publicité multimedia sur salon,Spot pub / Vidéo sur écran ou écran géant,,,VMMEG01
+VISIBILITE,Publicité multimedia sur salon,Dooh It (Fosfor),Simple,,VMMDI01
+VISIBILITE,Publicité multimedia sur salon,,360,,VMMDI02
+VISIBILITE,Publicité multimedia sur salon,Playground (Fosfor),,,VMMPG01
+VISIBILITE,Publicité multimedia sur salon,Annonce audio pendant le salon (produits ou marque),,,VMMAA01
+VISIBILITE,Publicité multimedia sur salon,Roue de la fortune digital,,,VMMRF01
+VISIBILITE,Opération de promotion sur salon,Droit de déambulation (sans distribution ni tractage),,,VOPDD01
+VISIBILITE,Opération de promotion sur salon,Placement de flyers dans kit exposants,,,VOPKT01
+VISIBILITE,Opération de promotion sur salon,Asilage,,,VOPAS01
+VISIBILITE,Opération de promotion sur salon,"Distribution échantillonnages et cadeaux sur salon (flyers, goodies)",,,VOPDE01
+VISIBILITE,Opération de promotion sur salon,Distribution de flyer dans navette aéroport,,,VOPDN01
+VISIBILITE,Opération de promotion sur salon,Exposition matériel,,,VOPEM01
+VISIBILITE,Opération de promotion sur salon,Placement de produits en club VIP,,,VOPPV01
+VISIBILITE,Sponsoring espaces et évènements,Club VIP /Délégations officielles,,,VSPCV01
+VISIBILITE,Sponsoring espaces et évènements,Business Lounge,,,VSPBL01
+VISIBILITE,Sponsoring espaces et évènements,Evènement Innovation,,,VSPIS01
+VISIBILITE,Sponsoring espaces et évènements,Village Start Up,,,VSPVS01
+VISIBILITE,Sponsoring espaces et évènements,zone de repos,,,VSPZR01
+VISIBILITE,Sponsoring espaces et évènements,Restaurant,,,VSPRT01
+VISIBILITE,Sponsoring espaces et évènements,Sponso cocktail/soirée/gala,,,VSPCK01
+VISIBILITE,Sponsoring espaces et évènements,Sponsoring autres espaces ou évènements,,,VSPESAT
+VISIBILITE,Participation à une animation,Awards,,,VANAW01
+VISIBILITE,Participation à une animation,Talks/conférences/plénières/ateliers,,,VANTK01
+VISIBILITE,Participation à une animation,Conférence de presse,,,VANCF01
+VISIBILITE,Affichage parc expo,Signalétique extérieure Zone clés (Metropole),"Cube Géant, Anneaux centrale, Pneumatique géant,  Abribus, Baches Parking, Panneaux extérieur, vitrophanie,…)",,VMETROP
+VISIBILITE,Partenaire Officiel (sur-mesure),Sponsoring sur-mesure,,,VPOSM01
+VISIBILITE,Campagnes Digitales de Contenu,"Réseaux sociaux (vidéo, interview etc)",post & story simple,,VDCRS01
+VISIBILITE,Campagnes Digitales de Contenu,"Réseaux sociaux (vidéo, interview etc)",post & story avec paid  (achat d'espace),,VDCRS02
+VISIBILITE,Campagnes Digitales de Contenu,Emails/e-newsletter,Visiteurs,,VDCEM01
+VISIBILITE,Campagnes Digitales de Contenu,Emails/e-newsletter,Exposants,,VDCEM02
+VISIBILITE,Campagnes Digitales de Contenu,Application mobile,Contenu,,VDCAP01
+VISIBILITE,Campagnes Digitales de Contenu,Podcast,Interview X podcast,,VDCPD01
+VISIBILITE,Campagnes Digitales de Contenu,Contenu Vidéo,Contenu Vidéo réalisé pour l'exposant,,VDCVD01
+VISIBILITE,Campagnes Digitales de Contenu,Animation Webinar,slot de webinar : organisation du webinar de l'X,,VDCWB01
+VISIBILITE,Campagnes Digitales de Contenu,Livre Blanc,Livre Blanc conçu par l'X et diffusé sur site web du salon,,VDCLB01
+EXPERIENCE,Accès et services privilégiés,Badge accès V VIP,,,EVPBA01
+EXPERIENCE,Accès et services privilégiés,Badge accès X supplémentaires,,,EVPBA02
+EXPERIENCE,Accès et services privilégiés,Pass Conférence,,,EVPPC01
+EXPERIENCE,Accès et services privilégiés,Fast Pass (à offrir à ses visiteurs) NEW,,,EVPFP01
+EXPERIENCE,Accès et services privilégiés,Parking VIP,,,EVPPK01
+EXPERIENCE,Accès et services privilégiés,Navette privative : aéroport/salon,,,EVPNV01
+EXPERIENCE,Accès et services privilégiés,Conciergerie,,,EVPCC01
+EXPERIENCE,Accès et services privilégiés,Invitation soirée/events VIP,,,EVPEV01
+EXPERIENCE,Restauration,Distribution de café,,,ERTCF01
+EXPERIENCE,Restauration,Réservation table VIP dans restaurant du salon​,,,ERTTB01
+EXPERIENCE,Organisation d'évènements,Privatisation d'espace,,,EEVPR01
+EXPERIENCE,Organisation d'évènements,Organisation d'Events,,,EEVPR02
+EXPERIENCE,Formation,Participation à une formation,,,EFORM01
+PACKAGES,Pack communication,Pack déjà construit et défini (hors sur-mesure),,,PACKAGE
+RETROCESSIONS,Retrocession VAS,,,,RETROCE
+BUSINESS,Market Place,Home Page,,,BMPHP01
+BUSINESS,Market Place,E-Shop,,,BMPES01
+BUSINESS,Market Place,Newsletter,,,BMPNS01
+BUSINESS,plateforme SIAL Analytics,,,,BPANALY
+BUSINESS,Fichier participants à votre conférence masterclasse,,,,LISTC01
+VISIBILITE,Agence DIVINO - Wine Paris,Outils de visibilité divers,,,VDVIN01
+EXPERIENCE,Restauration,"Distribution d'un cocktail, verre de vin supplémentaire",,,ERVER01
+EXPERIENCE,Restauration,Verre supplémentaire (option conférence masterclasse),,,ERVER02
+REMISES,Remise VAS,,,,REMISE

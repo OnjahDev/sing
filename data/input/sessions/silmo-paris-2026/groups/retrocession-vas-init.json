@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Cette offre permet la rétrocession de services à valeur ajoutée (VAS) pour optimiser la gestion des partenariats et des flux commerciaux. Idéale pour les entreprises cherchant à externaliser ou redistribuer des prestations spécifiques tout en garantissant une traçabilité et une efficacité accrues.",
+  "descriptionEn": "This offer enables the retrocession of value-added services (VAS) to streamline partnership management and commercial flows. Perfect for businesses looking to outsource or redistribute specific services while ensuring enhanced traceability and efficiency.",
+  "confidence": "high",
+  "productCodes": [
+    "RETROC_002"
+  ],
+  "cachedAt": "2026-06-19T05:47:06.250Z",
+  "groupKey": "retrocession-vas",
+  "nameFr": "Rétrocession VAS",
+  "nameEn": "Rétrocession VAS",
+  "primaryProductCode": "RETROC_002",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "",
+  "sousSousFamille": "",
+  "sortOrder": 15,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

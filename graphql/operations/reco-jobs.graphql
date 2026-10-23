@@ -1,0 +1,47 @@
+fragment RecoJobFields on RecoJob {
+  id
+  sessionId
+  status
+  triggeredBy
+  phase
+  percent
+  message
+  error
+  createdAt
+  startedAt
+  finishedAt
+  importedAt
+  productScoreGenerationId
+  exhibitorCount
+  recommendationCount
+  recommendationsDownloadUrl
+  priorisationDownloadUrl
+  sfSyncStatus
+  sfSyncMessage
+  sfSyncStartedAt
+  sfSyncFinishedAt
+  sfTasksCreated
+  sfTasksUpdated
+  sfTasksSkipped
+}
+
+query RecoJobs($sessionId: ID!, $first: Int, $after: String) {
+  recoJobs(sessionId: $sessionId, first: $first, after: $after) {
+    edges {
+      cursor
+      node {
+        ...RecoJobFields
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+
+mutation TriggerRecoComputation($sessionId: ID!) {
+  triggerRecoComputation(sessionId: $sessionId) {
+    ...RecoJobFields
+  }
+}

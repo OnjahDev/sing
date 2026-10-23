@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Offre d'échantillonnage permettant de distribuer des documents ou produits promotionnels aux visiteurs lors d'un salon. Cette prestation inclut le droit de distribution dans des zones dédiées, sous réserve de validation des modalités par l'organisateur.",
+  "descriptionEn": "Sampling offer enabling the distribution of promotional materials or products to visitors during a trade show. This service includes distribution rights in designated areas, subject to approval by the event organizer.",
+  "confidence": "high",
+  "productCodes": [
+    "PUBOBJ_001"
+  ],
+  "cachedAt": "2026-06-15T14:27:29.563Z",
+  "groupKey": "echantillonnage",
+  "nameFr": "Echantillonnage",
+  "nameEn": "Distribution of flyers and samples",
+  "primaryProductCode": "PUBOBJ_001",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Visibilité",
+  "sousSousFamille": "Opération de promotion sur salon",
+  "sortOrder": 4,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

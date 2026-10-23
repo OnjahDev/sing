@@ -1,0 +1,14 @@
+query Me {
+  me {
+    id
+    email
+    name
+    role
+    salesperson {
+      id
+      email
+      name
+      assignedExhibitorCount
+    }
+  }
+}

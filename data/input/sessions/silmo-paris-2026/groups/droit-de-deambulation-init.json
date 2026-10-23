@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Cette offre permet à votre équipe de promouvoir activement votre entreprise et vos produits en se déplaçant dans les espaces communs des halls, dans le respect des règles de circulation et d'interaction.",
+  "descriptionEn": "This offer grants your team the opportunity to actively promote your company and products by moving through common areas of the halls, while adhering to circulation and interaction guidelines.",
+  "confidence": "high",
+  "productCodes": [
+    "PUBOBJ_002"
+  ],
+  "cachedAt": "2026-06-15T14:27:25.170Z",
+  "groupKey": "droit-de-deambulation",
+  "nameFr": "DROIT DE DEAMBULATION",
+  "nameEn": "AISLE WALKING ADVERTISING RIGHTS",
+  "primaryProductCode": "PUBOBJ_002",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Visibilité",
+  "sousSousFamille": "Opération de promotion sur salon",
+  "sortOrder": 3,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

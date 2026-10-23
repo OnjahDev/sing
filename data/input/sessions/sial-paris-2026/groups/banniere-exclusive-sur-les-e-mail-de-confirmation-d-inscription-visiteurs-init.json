@@ -1,0 +1,20 @@
+{
+  "descriptionFr": "Renforcez votre visibilité auprès des visiteurs en intégrant votre marque dans les e-mails officiels de confirmation d'inscription ou de communication. Cette offre permet d'associer votre image à des moments clés du parcours visiteur, avec une exposition ciblée et exclusive.",
+  "descriptionEn": "Enhance your brand visibility by integrating your message into official visitor registration confirmation or communication emails. This offer ensures targeted and exclusive exposure at key moments in the visitor journey.",
+  "confidence": "high",
+  "productCodes": [
+    "PUBWEB_001",
+    "PUBWEB_013"
+  ],
+  "cachedAt": "2026-06-19T14:24:40.971Z",
+  "groupKey": "banniere-exclusive-sur-les-e-mail-de-confirmation-d-inscription-visiteurs",
+  "nameFr": "Bannière EXCLUSIVE sur les e-mail de confirmation d'inscription VISITEURS",
+  "nameEn": "Visitor e-mail banner",
+  "primaryProductCode": "PUBWEB_001",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Business",
+  "sousSousFamille": "Campagnes digitales de Display",
+  "sortOrder": 1,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

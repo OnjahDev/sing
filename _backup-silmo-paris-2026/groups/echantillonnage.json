@@ -1,0 +1,9 @@
+{
+  "descriptionFr": "Prestation d'échantillonnage et de distribution de supports publicitaires ou d'échantillons aux entrées des halls d'exposition. Cette offre permet de cibler efficacement le public en mobilisant des équipes dédiées pour une visibilité optimale, sous réserve de validation des conditions par l'organisateur de l'événement.",
+  "descriptionEn": "Sampling and distribution service for flyers or product samples at exhibition hall entrances. This offer enables targeted outreach by deploying dedicated teams for maximum visibility, subject to validation of conditions by the event organizer.",
+  "confidence": "high",
+  "productCodes": [
+    "PUBOBJ_001"
+  ],
+  "cachedAt": "seed-from-enriched-csv"
+}

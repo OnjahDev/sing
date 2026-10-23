@@ -1,0 +1,52 @@
+{
+  "name": "comexposium_vas",
+  "private": true,
+  "workspaces": [
+    "back",
+    "front",
+    "graphql",
+    "cli-admin"
+  ],
+  "scripts": {
+    "admin": "npm run --silent admin -w cli-admin",
+    "admin:build": "npm run build -w cli-admin",
+    "deliver": "bash delivery/build-archive.sh",
+    "dist-check": "bash delivery/dist-check.sh",
+    "codegen": "npm run codegen -w @comexposium_vas/graphql",
+    "build": "npm run codegen && npm run build -w back && npm run build -w front && npm run build -w cli-admin",
+    "dev:back": "npm run start:dev -w back",
+    "dev:front": "npm run dev -w front",
+    "dev": "concurrently -n back,front -c blue,green \"npm run dev:back\" \"npm run dev:front\"",
+    "lint": "npm run lint -w back --if-present && npm run lint -w front --if-present",
+    "db:migrate": "npm run db:migrate -w back",
+    "db:seed": "npm run db:seed -w back",
+    "db:reset": "npm run db:reset -w back",
+    "data:import": "npm run data:import -w back --",
+    "data:create-session": "npm run data:create-session -w back --",
+    "data:provision-session": "npm run data:provision-session -w back --",
+    "data:extract-groups": "npm run data:extract-groups -w back --",
+    "data:import-vas-analysis": "npm run data:import-vas-analysis -w back --",
+    "data:export-prompts": "npm run data:export-prompts -w back --",
+    "data:import-prompts": "npm run data:import-prompts -w back --",
+    "data:export-attachments": "npm run data:export-attachments -w back --",
+    "data:import-attachments": "npm run data:import-attachments -w back --",
+    "data:export-action-plans": "npm run data:export-action-plans -w back --",
+    "data:import-action-plans": "npm run data:import-action-plans -w back --",
+    "azure:sql": "npm run azure:sql -w back --",
+    "task:create-rich": "npm run task:create-rich -w back --",
+    "task:create": "npm run task:create -w back --",
+    "task:read": "npm run task:read -w back --",
+    "task:edit": "npm run task:edit -w back --",
+    "task:rm": "npm run task:rm -w back --",
+    "task:update-sf": "npm run task:update-sf -w back --"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.4"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "overrides": {
+    "deepmerge-ts": "^8.0.2"
+  }
+}

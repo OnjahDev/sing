@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Offre de visibilité premium via le sponsoring de zones de repos stratégiques, permettant de renforcer la notoriété de votre marque auprès d’un public captif. Inclut la mise en place de supports de communication personnalisés et des opportunités d’interaction directe avec les usagers.",
+  "descriptionEn": "Premium visibility offer through the sponsorship of strategic rest areas, enhancing brand awareness among a captive audience. Includes customized advertising materials and opportunities for direct engagement with users.",
+  "confidence": "high",
+  "productCodes": [
+    "CASPONSOPAR_001"
+  ],
+  "cachedAt": "2026-06-19T14:27:53.251Z",
+  "groupKey": "sponsoring-zones-de-repos",
+  "nameFr": "Sponsoring zones de repos",
+  "nameEn": "Resting areas sponsoring",
+  "primaryProductCode": "CASPONSOPAR_001",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Visibilité",
+  "sousSousFamille": "Sponsoring espaces et évènements",
+  "sortOrder": 53,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

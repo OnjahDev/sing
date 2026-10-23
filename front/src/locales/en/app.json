@@ -1,0 +1,13 @@
+{
+  "breadcrumb": {
+    "application": "Application",
+    "cockpit": "Cockpit",
+    "admin": "Admin",
+    "vasCatalog": "VAS",
+    "myAccounts": "Accounts",
+    "salespeopleCatalog": "Sales team"
+  },
+  "salesHome": {
+    "noSalespersonLinked": "No sales representative is linked to your account. Contact an administrator."
+  }
+}

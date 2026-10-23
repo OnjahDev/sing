@@ -1,0 +1,388 @@
+{
+  "sessionId": "silmo-paris-2026",
+  "generatedAt": "2026-06-15T14:26:38.571Z",
+  "dimensions": {
+    "IMPLANTATION": [
+      {
+        "code": "DIVERS_OPTIQUE_H6",
+        "labelFr": "Divers (Optique) - H6",
+        "labelEn": "Miscellaneous (Optics) - H6",
+        "sortOrder": 0,
+        "needsReview": false,
+        "source": "datalake"
+      },
+      {
+        "code": "DIVERS_OPTIQUE_H7",
+        "labelFr": "Divers (Optique) - H7",
+        "labelEn": "Miscellaneous (Optics) - H7",
+        "sortOrder": 1,
+        "needsReview": false,
+        "source": "datalake"
+      },
+      {
+        "code": "ENSEIGNES_OPTIQUE_OPTICIEN_CONNECTE",
+        "labelFr": "Enseignes (Optique) - Opticien connecté",
+        "labelEn": "Optical Retailers - Connected Optician",
+        "sortOrder": 2,
+        "needsReview": false,
+        "source": "datalake"
+      },
+      {
+        "code": "EQUIPEMENTS_POUR_POINT_DE_VENTE_OPTICIEN_CONNECTE",
+        "labelFr": "Equipements pour point de vente- Opticien connecté",
+        "labelEn": "Retail Equipment - Connected Optician",
+        "sortOrder": 3,
+        "needsReview": false,
+        "source": "datalake"
+      },
+      {
+        "code": "FABRICATION_OPTIQUE_ABFABLAB_MONTURES",
+        "labelFr": "Fabrication (Optique) - AbFabLab Montures",
+        "labelEn": "Manufacturing (Optics) - Eyewear FabLab",
+        "sortOrder": 4,
+        "needsReview": false,
+        "source": "datalake"
+      },
+      {
+        "code": "FABRICATION_OPTIQUE_ABFABLAB_VERRES",
+        "labelFr": "Fabrication (Optique) - AbFabLab Verres",
+        "labelEn": "Optical Manufacturing - Glass FabLab",
+        "sortOrder": 5,
+        "needsReview": false,
+        "source": "datalake"
+      },
+      {
+        "code": "MATERIEL_OUTILLAGE_OPTIQUE_MATERIEL_OPTICIEN",
+        "labelFr": "Matériel - Outillage (Optique) - Materiel opticien",
+        "labelEn": "Equipment - Tools (Optical) - Optician Equipment",
+        "sortOrder": 6,
+        "needsReview": false,
+        "source": "datalake"
+      },
+      {
+        "code": "MONTURES_1_LICENCE_FASHION",
+        "labelFr": "Montures 1 - Licence, Fashion",
+        "labelEn": "Eyewear 1 - Licensing, Fashion",
+        "sortOrder": 7,
+        "needsReview": false,
+        "source": "datalake"
+      },
+      {
+        "code": "MONTURES_2_SPORT",
+        "labelFr": "Montures 2 - Sport",
+        "labelEn": "Sports Eyewear Frames",
+        "sortOrder": 8,
+        "needsReview": false,
+        "source": "datalake"
+      },
+      {
+        "code": "MONTURES_3_FABRICANTS_PAVILLONS",
+        "labelFr": "Montures 3 - Fabricants, pavillons",
+        "labelEn": "Eyewear Frames - Manufacturers, Pavilions",
+        "sortOrder": 9,
+        "needsReview": false,
+        "source": "datalake"
+      },
+      {
+        "code": "MONTURES_4_OEM",
+        "labelFr": "Montures 4 - OEM",
+        "labelEn": "Frames 4 - OEM",
+        "sortOrder": 10,
+        "needsReview": false,
+        "source": "datalake"
+      },
+      {
+        "code": "MONTURES_5",
+        "labelFr": "Montures 5 -",
+        "labelEn": "Eyewear Frames",
+        "sortOrder": 11,
+        "needsReview": false,
+        "source": "datalake"
+      },
+      {
+        "code": "MONTURES_6_FASHION_DESIGN",
+        "labelFr": "Montures 6 - Fashion design",
+        "labelEn": "Eyewear - Fashion Design",
+        "sortOrder": 12,
+        "needsReview": false,
+        "source": "datalake"
+      },
+      {
+        "code": "MONTURES_7_ARTISAN",
+        "labelFr": "Montures 7 - Artisan",
+        "labelEn": "Handcrafted Frames",
+        "sortOrder": 13,
+        "needsReview": false,
+        "source": "datalake"
+      },
+      {
+        "code": "MONTURES_8_LUXE",
+        "labelFr": "Montures 8 - Luxe",
+        "labelEn": "Luxury Eyewear Frames",
+        "sortOrder": 14,
+        "needsReview": false,
+        "source": "datalake"
+      },
+      {
+        "code": "MONTURES_9_NICHE_DESIGN",
+        "labelFr": "Montures 9 - Niche design",
+        "labelEn": "Montures 9 - Niche design",
+        "sortOrder": 15,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "OPTIQUE_DE_CONTACT_BASSE_VISION_AUDIOLOGIE",
+        "labelFr": "Optique de contact - Basse Vision/Audiologie",
+        "labelEn": "Optique de contact - Basse Vision/Audiologie",
+        "sortOrder": 16,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "OPTIQUE_DE_CONTACT_CONTACTOLOGIE",
+        "labelFr": "Optique de contact - Contactologie",
+        "labelEn": "Optique de contact - Contactologie",
+        "sortOrder": 17,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "START_UP",
+        "labelFr": "Start Up",
+        "labelEn": "Start Up",
+        "sortOrder": 18,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "VERRES_5_H7",
+        "labelFr": "Verres 5 - H7",
+        "labelEn": "Verres 5 - H7",
+        "sortOrder": 19,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "VERRES_6_H6",
+        "labelFr": "Verres 6 - H6",
+        "labelEn": "Verres 6 - H6",
+        "sortOrder": 20,
+        "needsReview": true,
+        "source": "datalake"
+      }
+    ],
+    "ACTIVITY_CATEGORY": [
+      {
+        "code": "AUDIOLOGIE_ET_BASSE_VISION",
+        "labelFr": "Audiologie et Basse vision",
+        "labelEn": "Audiologie et Basse vision",
+        "sortOrder": 0,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "ECOLES_FORMATIONS",
+        "labelFr": "Ecoles - Formations",
+        "labelEn": "Ecoles - Formations",
+        "sortOrder": 1,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "ENSEIGNES_CENTRALES_D_ACHAT_DE_REFERENCEMENT",
+        "labelFr": "Enseignes, centrales d'achat, de référencement",
+        "labelEn": "Enseignes, centrales d'achat, de référencement",
+        "sortOrder": 2,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "EQUIPEMENTS_POUR_POINT_DE_VENTE",
+        "labelFr": "Equipements pour point de vente",
+        "labelEn": "Equipements pour point de vente",
+        "sortOrder": 3,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "INSTRUMENTS_MATERIELS_ET_ACCESSOIRES_DESTINES_A_LA_VENTE_AU_PUBLIC",
+        "labelFr": "Instruments, matériels et accessoires destinés à la vente au public",
+        "labelEn": "Instruments, matériels et accessoires destinés à la vente au public",
+        "sortOrder": 4,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "LUNETTES",
+        "labelFr": "Lunettes",
+        "labelEn": "Lunettes",
+        "sortOrder": 5,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "MATERIELS_ET_COMPOSANTS_POUR_LA_FABRICATION",
+        "labelFr": "Matériels et composants pour la fabrication",
+        "labelEn": "Matériels et composants pour la fabrication",
+        "sortOrder": 6,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "MATERIELS_ET_OUTILLAGES_POUR_OPTICIEN_ET_OPTOMETRISTE",
+        "labelFr": "Matériels et outillages pour opticien et optométriste",
+        "labelEn": "Matériels et outillages pour opticien et optométriste",
+        "sortOrder": 7,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "OPTIQUE_DE_CONTACT",
+        "labelFr": "Optique de Contact",
+        "labelEn": "Optique de Contact",
+        "sortOrder": 8,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "ORGANISMES_PROFESSIONNELS_SALONS_D_OPTIQUE",
+        "labelFr": "Organismes professionnels - Salons d'Optique",
+        "labelEn": "Organismes professionnels - Salons d'Optique",
+        "sortOrder": 9,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "PRESSE_PROFESSIONNELLE",
+        "labelFr": "Presse Professionnelle",
+        "labelEn": "Presse Professionnelle",
+        "sortOrder": 10,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "SERVICES_AUX_OPTICIENS",
+        "labelFr": "Services aux opticiens",
+        "labelEn": "Services aux opticiens",
+        "sortOrder": 11,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "VERRES",
+        "labelFr": "Verres",
+        "labelEn": "Verres",
+        "sortOrder": 12,
+        "needsReview": true,
+        "source": "datalake"
+      }
+    ],
+    "ACTIVITY_DOMAIN": [
+      {
+        "code": "AUDIOLOGIE",
+        "labelFr": "Audiologie",
+        "labelEn": "Audiologie",
+        "sortOrder": 0,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "ECOLES_FORMATION",
+        "labelFr": "Ecoles - Formation",
+        "labelEn": "Ecoles - Formation",
+        "sortOrder": 1,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "ENSEIGNES_CENTRALES_D_ACHAT_DE_REFERENCEMENT",
+        "labelFr": "Enseignes, centrales d'achat, de référencement",
+        "labelEn": "Enseignes, centrales d'achat, de référencement",
+        "sortOrder": 2,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "EQUIPEMENTS_POUR_POINT_DE_VENTE",
+        "labelFr": "Equipements pour point de vente",
+        "labelEn": "Equipements pour point de vente",
+        "sortOrder": 3,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "INSTRUMENTS_DESTINES_A_LA_VENTE_AU_PUBLIC",
+        "labelFr": "Instruments destinés à la vente au public",
+        "labelEn": "Instruments destinés à la vente au public",
+        "sortOrder": 4,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "LUNETTES",
+        "labelFr": "Lunettes",
+        "labelEn": "Lunettes",
+        "sortOrder": 5,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "MATERIELS_ET_COMPOSANTS_POUR_LA_FABRICATION",
+        "labelFr": "Matériels et composants pour la fabrication",
+        "labelEn": "Matériels et composants pour la fabrication",
+        "sortOrder": 6,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "MATERIELS_ET_OUTILLAGES_POUR_OPTICIEN_ET_OPTOMETRISTE",
+        "labelFr": "Matériels et outillages pour opticien et optométriste",
+        "labelEn": "Matériels et outillages pour opticien et optométriste",
+        "sortOrder": 7,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "OPTIQUE_DE_CONTACT",
+        "labelFr": "Optique de contact",
+        "labelEn": "Optique de contact",
+        "sortOrder": 8,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "ORGANISMES_PROFESSIONNELS_SALONS_D_OPTIQUE",
+        "labelFr": "Organismes professionnels - Salons d'Optique",
+        "labelEn": "Organismes professionnels - Salons d'Optique",
+        "sortOrder": 9,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "PRESSE_PROFESSIONNELLE",
+        "labelFr": "Presse Professionnelle",
+        "labelEn": "Presse Professionnelle",
+        "sortOrder": 10,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "SERVICES_AUX_OPTICIENS",
+        "labelFr": "Services aux opticiens",
+        "labelEn": "Services aux opticiens",
+        "sortOrder": 11,
+        "needsReview": true,
+        "source": "datalake"
+      },
+      {
+        "code": "VERRES",
+        "labelFr": "Verres",
+        "labelEn": "Verres",
+        "sortOrder": 12,
+        "needsReview": true,
+        "source": "datalake"
+      }
+    ]
+  }
+}

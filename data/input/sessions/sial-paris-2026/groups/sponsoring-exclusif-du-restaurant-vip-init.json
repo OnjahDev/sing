@@ -1,0 +1,19 @@
+{
+  "descriptionFr": "Offrez à votre marque une visibilité premium en devenant le sponsor exclusif du restaurant VIP. Bénéficiez d'une présence renforcée sur l'ensemble des supports de communication dédiés, ainsi que d'une intégration stratégique de votre logo dans l'espace VIP.",
+  "descriptionEn": "Enhance your brand's prestige with exclusive sponsorship of the VIP restaurant. Gain prominent visibility across all dedicated communication channels and strategic logo placement within the VIP area.",
+  "confidence": "high",
+  "productCodes": [
+    "CASPONSOPAR_005"
+  ],
+  "cachedAt": "2026-06-19T14:27:46.727Z",
+  "groupKey": "sponsoring-exclusif-du-restaurant-vip",
+  "nameFr": "Sponsoring EXCLUSIF du restaurant VIP",
+  "nameEn": "VIP Restaurant exclusive Sponsor",
+  "primaryProductCode": "CASPONSOPAR_005",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "",
+  "sousSousFamille": "",
+  "sortOrder": 51,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

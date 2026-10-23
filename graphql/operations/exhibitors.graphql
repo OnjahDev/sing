@@ -1,0 +1,306 @@
+query VasExhibitors(
+  $sessionId: ID!
+  $first: Int
+  $after: String
+  $search: String
+  $sort: ExhibitorPrioritizedSortInput
+  $filter: ExhibitorPrioritizedFilter
+) {
+  exhibitors(sessionId: $sessionId, first: $first, after: $after, search: $search, sort: $sort, filter: $filter) {
+    edges {
+      cursor
+      rank
+      node {
+        id
+        companyName
+        fidelity
+        nbEditions
+        salespersonId
+        salesRepEmail
+        salesRepName
+        registrationDate
+        implantationSectors
+        activityCategory
+        activityDomain
+        country
+        affiliatedCountry
+        sfStatus
+        prospectionState
+        requestedSurfaceSqm
+        prioRank
+        caHorsVas
+        caVas
+        surfaceStandNu
+        surfaceStandNuPrec
+        surfaceDelta
+        caHorsVasPrec
+        caVasPrec
+        anneeParticipationPrec
+        potentielVas
+        incrementVas
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+
+query ExhibitorFilterOptions($sessionId: ID!, $salespersonId: ID) {
+  exhibitorFilterOptions(sessionId: $sessionId, salespersonId: $salespersonId) {
+    countries
+  }
+}
+
+query VasExhibitor($sessionId: ID!, $id: ID!) {
+  exhibitor(sessionId: $sessionId, id: $id) {
+    id
+    companyName
+    fidelity
+    salespersonId
+    salesRepEmail
+    salesRepName
+    registrationDate
+    implantationSectors
+    activityCategory
+    activityDomain
+    country
+    affiliatedCountry
+    contactFirstName
+    contactLastName
+    contactEmail
+    contactJobTitle
+    calypsoDossierId
+    managedByAgency
+    opportunityOwnerName
+    opportunityOwnerEmail
+    caVas
+    caVasPrec
+    caHorsVas
+    caHorsVasPrec
+    surfaceStandNu
+    surfaceStandNuPrec
+    surfaceDelta
+    requestedSurfaceSqm
+    prospectionState
+    potentielVas
+    anneeParticipationPrec
+    incrementVas
+  }
+}
+
+query ExhibitorScoredProductsAll(
+  $sessionId: ID!
+  $exhibitorId: ID!
+  $productScoreGenerationId: ID
+  $search: String
+) {
+  exhibitorScoredProductsAll(
+    sessionId: $sessionId
+    exhibitorId: $exhibitorId
+    productScoreGenerationId: $productScoreGenerationId
+    search: $search
+  ) {
+    maxScore
+    edges {
+      cursor
+      score
+      logic
+      sousFamille
+      sousSousFamille
+      product {
+        id
+        code
+        nameFr
+        nameEn
+        descriptionFr
+        descriptionEn
+        basePrice
+        currency
+        type
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+
+query ExhibitorRecommendedItems(
+  $sessionId: ID!
+  $exhibitorId: ID!
+  $productScoreGenerationId: ID
+  $search: String
+) {
+  exhibitorRecommendedItems(
+    sessionId: $sessionId
+    exhibitorId: $exhibitorId
+    productScoreGenerationId: $productScoreGenerationId
+    search: $search
+  ) {
+    maxScore
+    items {
+      __typename
+      ... on ExhibitorRecommendedProductItem {
+        rank
+        score
+        logic
+        familyShort
+        sousFamille
+        sousSousFamille
+        product {
+          ...VasCatalogProductFields
+        }
+      }
+      ... on ExhibitorRecommendedGroupItem {
+        rank
+        score
+        logic
+        familyShort
+        sousFamille
+        sousSousFamille
+        scoredProductIds
+        group {
+          ...VasCatalogGroupFields
+        }
+      }
+    }
+  }
+}
+
+query ExhibitorScoredProducts(
+  $sessionId: ID!
+  $exhibitorId: ID!
+  $productScoreGenerationId: ID
+  $first: Int
+  $after: String
+  $search: String
+) {
+  exhibitorScoredProducts(
+    sessionId: $sessionId
+    exhibitorId: $exhibitorId
+    productScoreGenerationId: $productScoreGenerationId
+    first: $first
+    after: $after
+    search: $search
+  ) {
+    maxScore
+    edges {
+      cursor
+      score
+      codeMarketingEnriched
+      frequency
+      recency
+      logic
+      sousFamille
+      sousSousFamille
+      product {
+        id
+        code
+        nameFr
+        nameEn
+        descriptionFr
+        descriptionEn
+        basePrice
+        currency
+        type
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+
+query ExhibitorFinancialProfile($sessionId: ID!, $exhibitorId: ID!) {
+  exhibitorFinancialProfile(sessionId: $sessionId, exhibitorId: $exhibitorId) {
+    exhibitorId
+    fidelity
+    distinctSessionCount
+    totalRevenueHt
+    budgetTierCurrentEdition
+    hasHistoricalVasPurchase
+    participationObjective
+  }
+}
+
+query ExhibitorSessionPurchaseRollups(
+  $sessionId: ID!
+  $exhibitorId: ID!
+  $first: Int
+  $after: String
+) {
+  exhibitorSessionPurchaseRollups(
+    sessionId: $sessionId
+    exhibitorId: $exhibitorId
+    first: $first
+    after: $after
+  ) {
+    edges {
+      cursor
+      node {
+        session
+        lineCount
+        revenueHt
+        vasRevenueHt
+        nonVasRevenueHt
+        vasLineCount
+        nonVasLineCount
+        standSurfaceSqm
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+
+query ExhibitorSessionLineItems(
+  $sessionId: ID!
+  $exhibitorId: ID!
+  $session: String
+  $vasFilter: VasLineFilter
+  $first: Int
+  $after: String
+) {
+  exhibitorSessionLineItems(
+    sessionId: $sessionId
+    exhibitorId: $exhibitorId
+    session: $session
+    vasFilter: $vasFilter
+    first: $first
+    after: $after
+  ) {
+    edges {
+      cursor
+      node {
+        productName
+        marketingCode
+        orderedQuantity
+        unitPrice
+        orderDate
+        revenueHt
+        isVas
+      }
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+
+query ExhibitorCurrentEditionNonVas($sessionId: ID!, $exhibitorId: ID!) {
+  exhibitorCurrentEditionNonVas(sessionId: $sessionId, exhibitorId: $exhibitorId) {
+    sessionCurrent
+    nonVasLineCount
+    nonVasRevenueHt
+    previousSession
+    nonVasRevenueHtPrevious
+    revenueYoYRatio
+  }
+}

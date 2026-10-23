@@ -1,0 +1,138 @@
+{
+  "breadcrumb": {
+    "catalogRoot": "VAS",
+    "productFallback": "Product"
+  },
+  "catalog": {
+    "searchPlaceholder": "Search by name, description, or type…",
+    "searchAria": "Search the product catalog",
+    "clearSearch": "Clear search",
+    "searchPlaceholders": [
+      "Search by name, description, or type…",
+      "Try a keyword or product code…",
+      "Browse the VAS catalog…"
+    ],
+    "empty": "No products.",
+    "loading": "Loading…",
+    "error": "Error: {{message}}",
+    "openProductDetail": "View product details",
+    "viewProductCta": "View details",
+    "cartCategory": {
+      "business": "Business",
+      "visibility": "Visibility"
+    },
+    "productTypeLabels": {
+      "STAND": "Stand",
+      "SPONSORSHIP": "Sponsorship",
+      "SERVICE": "Service",
+      "MEDIA": "Media",
+      "OTHER": "Other"
+    },
+    "v2": {
+      "title": "VAS Catalog",
+      "lede": "Browse the show's products, grouped by sub-family. Each product gathers its formats, prices, stock, margin and order deadline.",
+      "totalLabel": "products in the catalog",
+      "searchPlaceholder": "Search by name, format, code…",
+      "sortLabel": "Sort",
+      "sort": {
+        "dlc": "Deadline urgency",
+        "price-asc": "Price ↑",
+        "price-desc": "Price ↓",
+        "name": "Name (A-Z)"
+      },
+      "viewGrid": "Card view",
+      "viewTable": "Table view",
+      "subFamilyFilterLabel": "Filter by sub-family",
+      "priceMin": "Minimum price",
+      "priceMax": "Maximum price",
+      "priceFrom": "From",
+      "priceLabel": "Price",
+      "viewFormats": "View formats & prices",
+      "viewDetail": "View details",
+      "formatsBadge": "{{count}} format(s)",
+      "formatsTitle": "Available formats ({{count}})",
+      "detailTitle": "Details",
+      "singleFormat": "Single format",
+      "kpiLabel": "Digital KPIs",
+      "resultCount": "{{count}} product(s) shown",
+      "reset": "Reset filters",
+      "badge": {
+        "out": "Out of stock",
+        "closed": "Deadline passed",
+        "inCart": "In cart"
+      },
+      "dlc": {
+        "label": "Deadline",
+        "daysLeft": "D-{{count}}",
+        "closed": "Closed"
+      },
+      "stock": {
+        "out": "Out of stock",
+        "available": "{{count}} available",
+        "unknown": "Not tracked"
+      },
+      "col": {
+        "product": "Product",
+        "subFamily": "Sub-family",
+        "formats": "Formats",
+        "priceFrom": "From",
+        "format": "Format",
+        "price": "Price",
+        "margin": "Internal margin",
+        "stock": "Stock",
+        "dlc": "Order deadline",
+        "cart": "Cart"
+      },
+      "empty": {
+        "title": "No product matches",
+        "description": "Try broadening your filters."
+      }
+    },
+    "tree": {
+      "exploreTitle": "Explore VAS offers",
+      "filterCategory": "Category",
+      "filterSubFamily": "Sub-family",
+      "filterSubSubFamily": "Sub-sub-family",
+      "badgeGroup": "Group",
+      "badgeProduct": "Product",
+      "priceLabel": "Price",
+      "categoryHint": "Browse offers by family, sub-family, and format.",
+      "subFamilyCount": "{{count}} sub-family(ies)",
+      "subSubFamilyCount": "{{count}} sub-categories",
+      "articleCount": "{{count}} item(s)",
+      "groupCount": "{{count}} group(s)",
+      "productCount": "{{count}} product(s)"
+    }
+  },
+  "scoredValueBar": {
+    "ariaLabel": "Score bar: {{score}} of {{max}} (fill relative to exhibitor maximum)"
+  },
+  "detail": {
+    "notFound": "Product not found or unavailable.",
+    "type": "Type",
+    "price": "Price",
+    "code": "Code",
+    "description": "Description",
+    "orderDeadline": "Order deadline",
+    "internalMargin": "Internal margin",
+    "digitalKpis": "Digital KPIs",
+    "galleryHeading": "Gallery",
+    "scoring": {
+      "title": "Scoring at this exhibitor",
+      "rank": "Rank",
+      "score": "Score",
+      "relativeToExhibitorMax": "Share of maximum",
+      "maxLabel": "Exhibitor max: {{max}}"
+    },
+    "segments": {
+      "title": "Segments",
+      "loading": "Loading segments…",
+      "error": "Error: {{message}}",
+      "empty": "No segment for this product on the selected session.",
+      "colBudget": "Budget",
+      "colFidelity": "Loyalty",
+      "colSegmentRevenue": "Segment revenue",
+      "colRank": "Rank"
+    }
+  }
+}

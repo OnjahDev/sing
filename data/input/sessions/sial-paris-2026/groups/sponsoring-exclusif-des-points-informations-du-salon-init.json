@@ -1,0 +1,30 @@
+{
+  "descriptionFr": "Renforcez la visibilité et l'impact de votre marque en associant votre entreprise aux espaces stratégiques et événements phares du salon. Ces offres de sponsoring exclusif ou ciblé vous permettent de toucher un public professionnel influent, d'accroître votre notoriété et de générer des opportunités commerciales, avant, pendant et après l'événement.",
+  "descriptionEn": "Enhance your brand’s visibility and impact by associating your company with the salon’s key strategic spaces and flagship events. These exclusive or targeted sponsorship offers enable you to reach an influential professional audience, boost brand awareness, and generate business opportunities before, during, and after the event.",
+  "confidence": "high",
+  "productCodes": [
+    "CASPONSOPAR_008",
+    "CASPONSOPAR_009",
+    "CASPONSOPAR_011",
+    "CASPONSOPAR_013",
+    "CASPONSOPAR_014",
+    "CASPONSOPAR_015",
+    "CASPONSOPAR_017",
+    "CASPONSOPAR_018",
+    "CASPONSOPAR_019",
+    "CASPONSOPAR_020",
+    "CASPONSOPAR_026",
+    "PUBSIGNAL_068"
+  ],
+  "cachedAt": "2026-06-19T14:27:44.273Z",
+  "groupKey": "sponsoring-exclusif-des-points-informations-du-salon",
+  "nameFr": "Sponsoring EXCLUSIF des points informations du salon",
+  "nameEn": "Sponsoring - Information points",
+  "primaryProductCode": "CASPONSOPAR_008",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Visibilité",
+  "sousSousFamille": "Sponsoring espaces et évènements",
+  "sortOrder": 50,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

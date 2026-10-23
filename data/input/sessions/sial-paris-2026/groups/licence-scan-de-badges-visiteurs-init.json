@@ -1,0 +1,20 @@
+{
+  "descriptionFr": "Optez pour une solution complète de gestion des badges visiteurs, incluant la licence de scan et les outils nécessaires pour accéder aux profils et personnaliser les données collectées. Conçue pour une utilisation simple et sécurisée, cette offre garantit la conformité avec le RGPD.",
+  "descriptionEn": "Choose a comprehensive visitor badge management solution, including a scanning license and tools to access profiles and customize collected data. Designed for ease of use and security, this offer ensures compliance with GDPR regulations.",
+  "confidence": "high",
+  "productCodes": [
+    "LENI_LEC01_001",
+    "LENI_LEC01_002"
+  ],
+  "cachedAt": "2026-06-19T14:25:16.390Z",
+  "groupKey": "licence-scan-de-badges-visiteurs",
+  "nameFr": "Licence scan de badges visiteurs",
+  "nameEn": "Licence for scan of the visitors badges",
+  "primaryProductCode": "LENI_LEC01_001",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Business",
+  "sousSousFamille": "Lecteur de Badge",
+  "sortOrder": 14,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

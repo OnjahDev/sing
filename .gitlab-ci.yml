@@ -1,0 +1,78 @@
+# CI v2 — optimisée pour le runner self-hosted (cxpm-vm, executor docker).
+#
+# Choix de design :
+# - Un seul stage `verify` : `lint` et `build` tournent EN PARALLÈLE (jobs
+#   concurrents du runner) au lieu de séquentiellement. Wall-clock ≈ max(lint, build).
+# - Lint diff-scopé hors `main` : sur les branches/MR vers `dev`, on ne lint que
+#   les fichiers .ts/.tsx modifiés vs la branche cible → rapide, et la dette
+#   pré-existante des autres ne bloque pas. Sur `main` (porte d'entrée prod),
+#   lint FULL pour garder une couverture complète avant déploiement.
+# - `allow_failure` conservé sur lint : il reste informatif tant que la dette
+#   de lint historique n'est pas épongée.
+
+stages:
+  - verify
+
+default:
+  image: node:22-bookworm
+
+variables:
+  FF_USE_FASTZIP: "true"
+  # Profondeur de clone suffisante pour calculer le diff vs la branche cible.
+  GIT_DEPTH: "100"
+
+cache:
+  key:
+    files:
+      - package-lock.json
+  paths:
+    - .npm/
+
+before_script:
+  - npm ci --cache .npm --prefer-offline
+
+lint:
+  stage: verify
+  allow_failure: true
+  script:
+    # Le client Prisma est requis par les règles ESLint type-aware (sinon des
+    # milliers de faux positifs "type cannot be resolved").
+    - npm run prisma:generate -w back
+    - |
+      set -u
+      TARGET="${CI_MERGE_REQUEST_TARGET_BRANCH_NAME:-}"
+      if [ "${CI_COMMIT_REF_NAME:-}" = "main" ] || [ "$TARGET" = "main" ]; then
+        echo "→ Full lint (cible main / garde-fou pré-prod)"
+        npm run lint
+        exit $?
+      fi
+      BASE="${TARGET:-dev}"
+      echo "→ Lint diff-scopé vs origin/$BASE"
+      if ! git fetch -q --depth=100 origin "$BASE"; then
+        echo "fetch origin/$BASE impossible → full lint de secours"; npm run lint; exit $?
+      fi
+      if ! CHANGED="$(git diff --name-only --diff-filter=ACMR "origin/$BASE...HEAD" 2>/dev/null)"; then
+        echo "diff indisponible (clone shallow ?) → full lint de secours"; npm run lint; exit $?
+      fi
+      # eslint se résout par workspace : on lint chaque paquet depuis SON dossier
+      # (sinon la config/tsconfig type-aware n'est pas prise en compte).
+      BACK_FILES="$(printf '%s\n' "$CHANGED" | sed -n 's#^back/##p' | grep -E '\.ts$' || true)"
+      FRONT_FILES="$(printf '%s\n' "$CHANGED" | sed -n 's#^front/##p' | grep -E '\.(ts|tsx)$' || true)"
+      rc=0
+      if [ -n "$BACK_FILES" ]; then
+        echo "Lint back :"; printf '  %s\n' $BACK_FILES
+        ( cd back && printf '%s\n' $BACK_FILES | xargs npx eslint ) || rc=$?
+      fi
+      if [ -n "$FRONT_FILES" ]; then
+        echo "Lint front :"; printf '  %s\n' $FRONT_FILES
+        ( cd front && printf '%s\n' $FRONT_FILES | xargs npx eslint ) || rc=$?
+      fi
+      if [ -z "$BACK_FILES$FRONT_FILES" ]; then
+        echo "Aucun .ts/.tsx back/front modifié vs origin/$BASE → lint sauté"
+      fi
+      exit $rc
+
+build:
+  stage: verify
+  script:
+    - npm run build

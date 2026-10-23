@@ -1,0 +1,24 @@
+{
+  "descriptionFr": "Augmentez votre visibilité lors du salon grâce à une publicité ciblée dans le guide de visite officiel, distribué gratuitement à tous les participants. Différents formats de pages intérieures ou de couvertures exclusives sont disponibles pour maximiser l'impact de votre message auprès des visiteurs.",
+  "descriptionEn": "Enhance your visibility at the trade show with targeted advertising in the official visitor guide, distributed free of charge to all attendees. Various formats for inner pages or exclusive cover placements are available to maximize the impact of your message.",
+  "confidence": "high",
+  "productCodes": [
+    "PUBEDIT_003",
+    "PUBEDIT_004",
+    "PUBEDIT_005",
+    "PUBEDIT_006",
+    "PUBEDIT_007",
+    "PUBEDIT_008"
+  ],
+  "cachedAt": "2026-06-15T14:27:37.125Z",
+  "groupKey": "guide-de-visite",
+  "nameFr": "Guide de visite",
+  "nameEn": "Full inner page advertisement in the visitor guide",
+  "primaryProductCode": "PUBEDIT_004",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Visibilité",
+  "sousSousFamille": "Catalogues et guides",
+  "sortOrder": 6,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}

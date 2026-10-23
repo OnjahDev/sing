@@ -1,0 +1,39 @@
+{
+  "pageHeading": "VAS steering · {{salon}}",
+  "commercialTarget": {
+    "sectionTitle": "{{salon}} target",
+    "revenueLabel": "VAS revenue {{salon}}",
+    "targetLine": "Revenue target:",
+    "progressLabel": "Progress",
+    "remainingLine": "Remaining to generate: {{amount}}",
+    "progressToward": "Progress toward target",
+    "progressCaption": "{{current}} / {{target}}",
+    "progressAria": "VAS revenue progress toward commercial target",
+    "targetAxisPrefix": "Target",
+    "perSalespersonToggle": "Target by salesperson",
+    "perSalespersonLoading": "Loading salesperson targets…",
+    "perSalespersonError": "Error: {{message}}",
+    "perSalespersonEmpty": "No salesperson configured.",
+    "perSalespersonName": "Salesperson",
+    "perSalespersonTarget": "Target",
+    "perSalespersonAchieved": "Progress",
+    "perSalespersonAchievedCaption": "{{achieved}} / {{target}}",
+    "segmentOthers": "Others",
+    "segmentAria": "Share of achieved VAS revenue: {{label}}",
+    "perSalespersonOpen": "Open {{name}} profile"
+  },
+  "powerBiReport": {
+    "eyebrow": "Power BI dashboard",
+    "title": "VAS dashboard",
+    "loading": "Loading report…",
+    "errorTitle": "The Power BI report cannot be displayed",
+    "errorGeneric": "Could not load the Power BI report. Check the server logs for details.",
+    "errorServiceUnavailable": "The server is temporarily unavailable (502 reverse-proxy). Please try again in a moment.",
+    "errorUnauthorized": "Session expired or access denied. Please sign in again.",
+    "errorMicrosoftRequired": "The Power BI report requires signing in with Microsoft.",
+    "errorMicrosoftSignInFailed": "Could not start Microsoft sign-in.",
+    "signInMicrosoft": "Sign in with Microsoft",
+    "errorMeta": "Step: {{step}} · HTTP {{status}} · Power BI: {{code}}",
+    "retry": "Retry"
+  }
+}

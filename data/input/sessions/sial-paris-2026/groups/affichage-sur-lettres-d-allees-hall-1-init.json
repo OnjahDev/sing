@@ -1,0 +1,29 @@
+{
+  "descriptionFr": "Visibilité optimale pour votre marque grâce à un affichage suspendu dans les allées des halls d'exposition. Inclut la mise en avant de votre logo et de votre numéro de stand sur un espace dédié.",
+  "descriptionEn": "Enhance your brand visibility with suspended advertising in the exhibition hall aisles. Includes displaying your logo and stand number in a dedicated space.",
+  "confidence": "high",
+  "productCodes": [
+    "PUBSIGNAL_009",
+    "PUBSIGNAL_010",
+    "PUBSIGNAL_011",
+    "PUBSIGNAL_012",
+    "PUBSIGNAL_013",
+    "PUBSIGNAL_014",
+    "PUBSIGNAL_015",
+    "PUBSIGNAL_016",
+    "PUBSIGNAL_017",
+    "PUBSIGNAL_018",
+    "PUBSIGNAL_077"
+  ],
+  "cachedAt": "2026-06-19T14:25:23.292Z",
+  "groupKey": "affichage-sur-lettres-d-allees-hall-1",
+  "nameFr": "Affichage sur lettres d'allées Hall 1",
+  "nameEn": "Advertising on Aisles banners Hall 1",
+  "primaryProductCode": "PUBSIGNAL_009",
+  "familyShort": "Communication et Promotion",
+  "sousFamille": "Business",
+  "sousSousFamille": "Signalétique d'orientation intérieure",
+  "sortOrder": 17,
+  "needsReview": "false",
+  "descriptionSource": "LLM"
+}
