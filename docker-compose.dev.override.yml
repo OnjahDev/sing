@@ -1,0 +1,16 @@
+# Ajouts optionnels à docker-compose.dev.yml : Adminer (interface web pour la base).
+# Chargé automatiquement par le Makefile s'il est présent.
+#
+# http://localhost:8080 — Système PostgreSQL, serveur `postgres`, utilisateur/mot de passe/base `vas`.
+
+services:
+  adminer:
+    image: adminer:latest
+    container_name: comexposium-vas-adminer
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy

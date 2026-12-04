@@ -1,0 +1,15 @@
+# Image Node de développement local (back, front, outillage). Le code n'est pas copié :
+# docker-compose.dev.yml monte le dépôt dans /app, pour garder le rechargement à chaud.
+# Les images de prod sont back/Dockerfile et front/Dockerfile.
+FROM node:22-bookworm-slim
+
+# openssl : requis par les moteurs Prisma. ca-certificates : téléchargement des moteurs.
+RUN apt-get update -qq \
+ && apt-get install -y --no-install-recommends openssl ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
+# Utilisateur `node` (uid 1000) : les fichiers créés dans le dépôt monté restent à vous.
+USER node
+# Créé à l'avance pour que le volume nommé monté ici appartienne à `node`.
+RUN mkdir -p /home/node/.cache
+WORKDIR /app

@@ -23,6 +23,8 @@ npm run db:seed
 npm run db:reset       # local only
 ```
 
+Local dev is fully dockerized (`docker-compose.dev.yml` + `Dockerfile.dev`, Adminer in `docker-compose.dev.override.yml`), driven by the root `Makefile` (run `make` to list targets). The repo is bind-mounted into the Node containers, so hot reload works and `node_modules` is shared with the host. Ports: front 5173, back 3000, Postgres 5434 (user/password/db `vas`), Adminer 8080, reco 8001 (profile `reco`). Key targets: `make setup` (first time), `make up` / `down` / `logs`, `make migrate` (non-interactive `migrate deploy`), `make migration` (`migrate dev`, to create one), `make seed`, `make test`. Tooling targets run in a throwaway container (`docker compose run --rm --no-deps back …`); inside containers the DB host is `postgres:5432`, not `localhost:5434`.
+
 Tests per workspace:
 
 ```bash

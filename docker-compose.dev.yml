@@ -1,0 +1,122 @@
+# Environnement de développement local entièrement dockerisé. Piloté par le Makefile.
+#   make up     → postgres + back (:3000) + front (:5173) (+ adminer :8080 via l'override)
+# Le dépôt est monté dans /app : rechargement à chaud côté back (nest --watch) et front (Vite).
+# node_modules est celui du dépôt, installé par le service `deps` (même plateforme Linux
+# que l'hôte, donc utilisable des deux côtés).
+# La stack de prod est dans deploy/docker-compose.yml.
+
+name: comexposium-vas-dev
+
+x-node: &node
+  build:
+    context: .
+    dockerfile: Dockerfile.dev
+  image: comexposium-vas-node-dev
+  volumes:
+    - .:/app
+    # Moteurs Prisma téléchargés une fois et conservés entre deux conteneurs.
+    - node_cache:/home/node/.cache
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: comexposium-vas-pg-local
+    environment:
+      POSTGRES_DB: vas
+      POSTGRES_USER: vas
+      POSTGRES_PASSWORD: vas
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vas -d vas"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+  # Tâche ponctuelle : dépendances, codegen GraphQL et client Prisma, avant back et front.
+  # --no-save : ne réécrit jamais package-lock.json.
+  deps:
+    <<: *node
+    container_name: comexposium-vas-deps
+    command: >
+      sh -c "npm install --no-save --no-audit --no-fund
+      && npm run codegen
+      && npm run prisma:generate -w back"
+
+  back:
+    <<: *node
+    container_name: comexposium-vas-back
+    working_dir: /app
+    command: sh -c "npm run prisma:migrate -w back && npm run start:dev -w back"
+    env_file:
+      - path: back/.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://vas:vas@postgres:5432/vas?schema=public
+      BETTER_AUTH_URL: http://localhost:3000
+      FRONTEND_URL: http://localhost:5173
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      deps:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://localhost:3000/graphql',{method:'POST',headers:{'content-type':'application/json'},body:'{\"query\":\"{ health }\"}'}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 5s
+      timeout: 5s
+      retries: 60
+      start_period: 20s
+
+  front:
+    <<: *node
+    container_name: comexposium-vas-front
+    working_dir: /app/front
+    command: ["npm", "run", "dev"]
+    environment:
+      VITE_HOST: 0.0.0.0
+      VITE_PORT: "5173"
+      VITE_STRICT_PORT: "true"
+      VITE_PROXY_API: http://back:3000
+    ports:
+      - "127.0.0.1:5173:5173"
+    depends_on:
+      deps:
+        condition: service_completed_successfully
+      back:
+        condition: service_started
+
+  # Moteur de recommandation (profil `reco`, `make up-reco`). Inutile sans les
+  # identifiants DATALAKE_SQL_* dans vas_recommender/.env. Pour que le back le pilote,
+  # renseigner dans back/.env : VAS_RECOMMENDER_URL=http://reco:8000 et
+  # VAS_RECOMMENDER_CALLBACK_URL=http://back:3000/api/internal/reco-jobs/callback
+  reco:
+    build:
+      context: .
+      dockerfile: vas_recommender/Dockerfile
+    image: comexposium-vas-reco-dev
+    container_name: comexposium-vas-reco
+    profiles: [reco]
+    env_file:
+      - path: vas_recommender/.env
+        required: false
+    environment:
+      VAS_RECOMMENDER_DATA_DIR: /data
+    volumes:
+      - ./data:/data
+    ports:
+      - "127.0.0.1:8001:8000"
+
+volumes:
+  postgres_data:
+    # Nom fixe : réutilise le volume existant, les données survivent à `down`.
+    name: comexposium-vas-pg-local
+  node_cache:
+    name: comexposium-vas-node-cache
